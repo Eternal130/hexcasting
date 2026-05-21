@@ -32,8 +32,8 @@ blink        // [entity, 8] → []  // 施法者沿视线方向传送 8 格
 
 ```
 get_caster entity_pos/eye
-get_caster get_entity_look 2 mul_dot
-320
+get_caster get_entity_look \2 mul_dot
+\320
 hexal:wisp/summon/projectile
 charge_media
 ```
@@ -44,9 +44,9 @@ get_caster              // [] → [entity(caster)]
 entity_pos/eye          // [entity] → [vector(eye_pos)]
 get_caster              // [vector] → [vector, entity]
 get_entity_look         // [vector, entity] → [vector, vector(look)]
-2                       // [vector, vector] → [vector, vector, 2]
+\2                      // [vector, vector] → [vector, vector, 2]  // 考察 + 裸数字 = 2 个 iota
 mul_dot                 // [vector, vector, 2] → [vector, vector(scaled)]  // 速度向量 = 视线 × 2
-320                     // [vector, vector(scaled)] → [vector, vector(scaled), 320]
+\320                    // [vector, vector(scaled)] → [vector, vector(scaled), 320]
 hexal:wisp/summon/projectile  // [origin, velocity, 320] → [wisp]  // 召唤飞弹
 charge_media            // [wisp] → [wisp]  // 补充飞弹媒质
 ```
@@ -58,10 +58,10 @@ charge_media            // [wisp] → [wisp]  // 补充飞弹媒质
 效果：在准星指向的位置产生 1.5 强度爆炸，先放水再爆。
 
 ```
-5 duplicate_n
+\5 duplicate_n
 break_block
 create_water
-1.5 explode
+\1.5 explode
 conjure_block
 break_block
 ```
@@ -69,11 +69,11 @@ break_block
 ```
 // 栈追踪：初始 []
 // 此法术使用 duplicate_n 产生占位元素用于控制执行次数等
-5              // [] → [5]
+\5             // [] → [5]  // 考察 + 裸数字 = 2 个 iota
 duplicate_n    // [5] → [5, ...]  // 复制栈顶 N 次（用于后续图案的参数）
 break_block    // [...] → [...]  // 破坏准星处方块
 create_water   // [...] → [...]  // 在该位置放水
-1.5            // [...] → [..., 1.5]
+\1.5           // [...] → [..., 1.5]  // 考察 + 裸数字
 explode        // [..., 1.5] → [...]  // 1.5 强度爆炸
 conjure_block  // [...] → [...]  // 构筑方块填补
 break_block    // [...] → [...]  // 再破坏
@@ -109,14 +109,14 @@ craft/battery    // [entity] → []  // 将目标实体的意识封入充电瓶
 效果：判断施法者是否正在潜行（蹲下）。常作为条件分支的前置。
 
 ```
-get_caster get_entity_height 1.75 less
+get_caster get_entity_height num_1.75 less
 ```
 
 ```
 // 栈追踪：初始 []
 get_caster          // [] → [entity(caster)]
 get_entity_height   // [entity] → [num(height)]
-1.75                // [num] → [num, 1.75]
+num_1.75               // [num] → [num, 1.75]  // Numerical Reflection 图案
 less                // [num, 1.75] → [bool]  // 身高 < 1.75 说明正在潜行
 ```
 
@@ -146,9 +146,9 @@ print                  // [string] → []  // 输出到聊天栏
 效果：潜行时记录目标位置，站立时将视线对准的实体传送到记录位置。
 
 ```
-get_caster get_entity_height 1.75 less  comment_check-sneaking
+get_caster get_entity_height num_1.75 less  comment_check-sneaking
 (  // shift: 记录目标到 mind_stack
-    mind_stack/size 0 greater
+    mind_stack/size num_0 greater
     ( (mind_stack/pop) splat; mind_stack/size duplicate_n mind_stack/size last_n_list eval sentinel/destroy )
     ( get_caster entity_pos/foot duplicate sentinel/create mind_stack/push )
     if eval
@@ -164,7 +164,7 @@ if eval
 // 栈追踪（简化）：
 // [] → get_caster → [entity]
 // → get_entity_height → [1.8]（站立时）
-// → 1.75 → [1.8, 1.75]
+// → num_1.75 → [1.8, 1.75]
 // → less → [false]
 // → if eval → 执行第二个分支（传送）
 
@@ -179,9 +179,9 @@ if eval
 效果：先闪现 2 次（每次 8 格），然后在旧位置产生多次爆炸。
 
 ```
-get_caster 8 blink get_caster 8 blink
-( get_caster 5 blink get_caster entity_pos/foot 10 splat explode )
-null 10 duplicate_n 10 last_n_list
+get_caster num_8 blink get_caster num_8 blink
+( get_caster num_5 blink get_caster entity_pos/foot (10) splat explode )
+null num_10 duplicate_n num_10 last_n_list
 for_each
 ```
 
@@ -189,18 +189,18 @@ for_each
 // 栈追踪：
 // 第一阶段：闪现 ×2
 get_caster  // [] → [entity]
-8           // [entity] → [entity, 8]
+num_8       // [entity] → [entity, 8]
 blink       // [entity, 8] → []  // 闪现 8 格
 get_caster  // [] → [entity]
-8           // [entity] → [entity, 8]
+num_8       // [entity] → [entity, 8]
 blink       // [entity, 8] → []  // 再闪现 8 格（共 16 格）
 
 // 第二阶段：在旧位置爆炸
-( get_caster 5 blink ... explode )  // [] → [lambda]  // 爆炸 lambda
+( get_caster num_5 blink ... explode )  // [] → [lambda]  // 爆炸 lambda
 null            // [lambda] → [lambda, null]
-10              // [lambda, null] → [lambda, null, 10]
+num_10          // [lambda, null] → [lambda, null, 10]
 duplicate_n     // 复制 10 份 null
-10 last_n_list  // 取栈顶 10 个 null 组成列表 → [lambda, [null×10]]
+num_10 last_n_list  // 取栈顶 10 个 null 组成列表 → [lambda, [null×10]]
 for_each        // 对列表每个元素执行 lambda → []  // 爆炸 10 次
 ```
 
@@ -217,7 +217,7 @@ for_each        // 对列表每个元素执行 lambda → []  // 爆炸 10 次
 )
 type/entity_item
 get_caster entity_pos/foot
-20
+\20
 zone_entity/type
 for_each
 ```
@@ -234,7 +234,7 @@ type/entity_item    // [lambda] → [lambda, entity_type(item)]
 // 步骤3：获取搜索中心和范围
 get_caster          // [lambda, entity_type] → [lambda, entity_type, entity]
 entity_pos/foot     // [lambda, entity_type, entity] → [lambda, entity_type, vector(pos)]
-20                  // [lambda, entity_type, vector] → [lambda, entity_type, vector, 20]
+\20                 // [lambda, entity_type, vector] → [lambda, entity_type, vector, 20]  // 考察 + 裸数字
 
 // 步骤4：区域查询
 zone_entity/type    // [lambda, entity_type, vector, 20] → [lambda, [entity...]]  // 20格内所有掉落物品
@@ -340,8 +340,8 @@ if eval
 ```
 // 获取范围内所有非玩家活体
 get_caster entity_pos/eye duplicate
-30 zone_entity/not_player swap
-30 zone_entity/living
+\30 zone_entity/not_player swap
+\30 zone_entity/living
 and_bit
 
 // 锥形过滤 + 击杀
@@ -350,15 +350,15 @@ and_bit
     get_caster entity_pos/eye sub
     duplicate abs_len div_cross
     get_caster get_entity_look mul_dot
-    0.5 less
+    \0.5 less
     \[ pop ]
-    \[ 100 punch_entity ]
+    \[ \100 punch_entity ]
     if eval
 \] swap for_each pop
 
 // 拾取掉落物
 get_caster entity_pos/eye
-30 zone_entity/not_living
+\30 zone_entity/not_living
 \[ ... \] swap for_each
 ```
 
@@ -453,7 +453,7 @@ sentinel/destroy
     \] eval
     \[] comment_pos6-quine-entry duplicate
     comment_WHILE
-    duplicate num_1 index duplicate 200 less
+    duplicate num_1 index duplicate \200 less
     \[\[ num_1 add num_1 swap replace num_6 swap replace eval \] mask_vvv \] splat if eval
 \] remove_comments
 duplicate num_6 swap replace eval
@@ -502,7 +502,7 @@ get_caster entity_pos/eye
 get_caster get_entity_look
 num_2 last_n_list write/local
 
-get_caster get_entity_height 1.75 less
+get_caster get_entity_height num_1.75 less
 ( read/local splat raycast duplicate mind_stack/push )
 ( read/local splat raycast/entity
   mind_stack/pop 2dup brainsweep brainsweep )
@@ -518,7 +518,7 @@ num_2 last_n_list                   // [[eye, look]]
 write/local                         // []  // 保存到 local[2]
 
 // 检测潜行
-get_caster get_entity_height 1.75 less  // [bool]
+get_caster get_entity_height num_1.75 less  // [bool]
 
 // 潜行：选择方块位置
 read/local splat                    // [vector(eye), vector(look)]

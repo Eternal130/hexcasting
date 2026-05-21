@@ -53,13 +53,13 @@ get_caster get_entity_look
 
 ```
 // 输出 bool：是否正在潜行（蹲下）
-get_caster get_entity_height 1.75 less
+get_caster get_entity_height num_1.75 less
 ```
 
 常用作条件分支前置：
 
 ```
-get_caster get_entity_height 1.75 less
+get_caster get_entity_height num_1.75 less
 ( ... // 潜行时执行的代码 )
 ( ... // 站立时执行的代码 )
 if eval
@@ -73,9 +73,9 @@ if eval
 
 ```
 // 闪现 N 格
-get_caster <N> blink
+get_caster num_<N> blink
 // 例：闪现 8 格
-get_caster 8 blink
+get_caster num_8 blink
 ```
 
 签名：`blink` in: `entity, number` → 消耗约每 2 格 1 紫水晶碎片
@@ -117,7 +117,7 @@ swap entity_pos/foot sub teleport
 ( duplicate duplicate entity_pos/foot <TARGET_POS> swap sub teleport )
 type/entity_item
 get_caster entity_pos/foot
-20
+num_20
 zone_entity/type
 for_each
 ```
@@ -131,8 +131,8 @@ for_each
 ```
 // 对准星命中的实体发射闪电飞弹（需要 hexal）
 get_caster entity_pos/eye
-get_caster get_entity_look 2 mul_dot
-320
+get_caster get_entity_look \2 mul_dot
+\320
 hexal:wisp/summon/projectile
 charge_media
 ```
@@ -141,10 +141,10 @@ charge_media
 
 ```
 // 在指定位置产生强度 N 的爆炸
-<POS_VECTOR> <N> explode
+<POS_VECTOR> num_<N> explode
 // 例：准星处爆炸
 get_caster entity_pos/eye get_caster get_entity_look raycast
-4 explode
+num_4 explode
 ```
 
 签名：`explode` in: `vector, number`
@@ -153,14 +153,14 @@ get_caster entity_pos/eye get_caster get_entity_look raycast
 
 ```
 // 同爆炸但带火焰
-<POS_VECTOR> <N> explode/fire
+<POS_VECTOR> num_<N> explode/fire
 ```
 
 ### 3.4 给实体伤害
 
 ```
 // 造成 N 点伤害
-<ENTITY> <N> punch_entity
+<ENTITY> num_<N> punch_entity
 ```
 
 签名：`punch_entity` in: `entity, number`
@@ -170,17 +170,17 @@ get_caster entity_pos/eye get_caster get_entity_look raycast
 ```
 // 对视线前方锥形范围内的实体造成伤害
 get_caster entity_pos/eye duplicate
-<RANGE> zone_entity/not_player swap
-<RANGE> zone_entity/living
+num_<RANGE> zone_entity/not_player swap
+num_<RANGE> zone_entity/living
 and_bit
 \[
     duplicate entity_pos/eye
     get_caster entity_pos/eye sub
     duplicate abs_len div_cross
     get_caster get_entity_look mul_dot
-    <COS_THRESHOLD> less
+    num_<COS_THRESHOLD> less
     \[ pop \]
-    \[ <DAMAGE> punch_entity \]
+    \[ num_<DAMAGE> punch_entity \]
     if eval
 \] swap for_each pop
 ```
@@ -260,12 +260,12 @@ and_bit
 // 按类型获取范围内实体
 <ENTITY_TYPE>           // 如 type/entity_item
 <POS_VECTOR>            // 搜索中心
-<RANGE>                 // 搜索半径（如 20）
+num_<RANGE>             // 搜索半径（如 num_20）
 zone_entity/type        // → [entity_list]
 
 // 获取非玩家活体
-<POS_VECTOR> <RANGE> zone_entity/not_player
-<POS_VECTOR> <RANGE> zone_entity/living
+<POS_VECTOR> num_<RANGE> zone_entity/not_player
+<POS_VECTOR> num_<RANGE> zone_entity/living
 and_bit                 // 取交集
 ```
 
@@ -286,7 +286,7 @@ zone_entity 变体：`zone_entity/type`, `zone_entity/not_player`, `zone_entity/
 ( duplicate duplicate entity_pos/foot <TARGET_POS> swap sub teleport )
 type/entity_item
 get_caster entity_pos/foot
-20
+num_20
 zone_entity/type
 for_each
 ```
@@ -320,9 +320,9 @@ entity_health/max     // entity → num(max_health)
 
 ```
 // 生成 [0, 1, 2, ..., N-1]
-0 empty_list swap
+num_0 empty_list swap
 ( mask_vvv ( duplicate num_1 add rotate_reverse append swap ) splat )
-<N> duplicate_n <N> last_n_list for_each eval mask_v
+num_<N> duplicate_n num_<N> last_n_list for_each eval mask_v
 ```
 
 ### 6.3 生成 3D 偏移列表
@@ -417,10 +417,10 @@ if eval
 
 ```
 // 写入 local（索引 N）
-<VALUE> <N> write/local
+<VALUE> num_<N> write/local
 
 // 读取 local（索引 N）
-<N> read/local
+num_<N> read/local
 
 // 常用模式：存储多个值
 get_caster entity_pos/eye get_caster get_entity_look
@@ -534,14 +534,14 @@ get_caster entity_pos/eye get_caster get_entity_look raycast/entity
 ### 10.5 "重复执行 N 次"
 
 ```
-null <N> duplicate_n <N> last_n_list
+null num_<N> duplicate_n num_<N> last_n_list
 ( <操作> ) swap for_each mask_v
 ```
 
 ### 10.6 "延时后执行"（需要 hex_playground）
 
 ```
-( <lambda体> ) <TICKS> mind_env/schedule
+( <lambda体> ) num_<TICKS> mind_env/schedule
 // 20 ticks = 1 秒
 ```
 
@@ -612,7 +612,7 @@ raycast              // 或 raycast/entity
 
 ```
 // 适用：两种模式（潜行/站立各一种效果）
-get_caster get_entity_height 1.75 less
+get_caster get_entity_height num_1.75 less
 ( ... // 潜行时操作 )
 ( ... // 站立时操作 )
 if eval
@@ -625,7 +625,7 @@ if eval
 ( duplicate <操作> pop )              // lambda
 <ENTITY_TYPE>                          // 实体过滤器（或偏移列表）
 get_caster entity_pos/foot             // 搜索中心
-<RANGE>                                // 搜索半径
+num_<RANGE>                            // 搜索半径
 zone_entity/type                       // 区域查询
 for_each                               // 批量执行
 ```

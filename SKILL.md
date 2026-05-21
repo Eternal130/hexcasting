@@ -35,7 +35,7 @@ description: "Generate HexParse spell code from natural language. Triggers on he
 get_caster blink    // blink 需要 (entity, number)，缺少 number 参数
 
 正确示范：
-get_caster 8 blink  // get_caster→[entity], 8→[entity,8], blink→[]
+get_caster num_8 blink  // get_caster→[entity], num_8→[entity,8], blink→[]
 ```
 
 **禁止**：
@@ -59,7 +59,10 @@ break_block             // [vector] → []
 
 - 图案用注册 ID：`get_caster`、`entity_pos/eye`、`raycast`
 - 命名空间 `hexcasting:` 省略
-- 数字常量直接写：`3.14`、`-5`
+- **数字常量必须用 `num_` 前缀**：`num_3.14`、`num_-5`、`num_0`
+  - `num_N` 输出 PatternIota（Numerical Reflection 图案），可被 eval 执行
+  - 裸数字 `N` 输出 DoubleIota，**不能被 eval 执行**，会导致"本应运行一个图案"报错
+  - 生成的法术都要通过书吏之策略写入物品、赫尔墨斯之策略执行，**禁止使用裸数字**
 - 向量用 `vec_X_Y_Z`：`vec_1_2_3`
 - 布尔用 `true`/`false`
 - 列表用 `[` `]`
@@ -91,6 +94,28 @@ break_block             // [vector] → []
 - `hex_playground`：mind_stack、mind_env/schedule
 - `hexflow`：for_range/cube、copy_mask
 
+### 规则 6：eval 兼容性
+
+所有生成的法术代码都会被写入物品后通过 eval（赫尔墨斯之策略）执行。因此：
+
+- **每个元素必须是 PatternIota 或 ListIota**
+- 禁止裸数字（`2`、`3.14`）→ 会产生 DoubleIota，eval 时报错
+- 必须使用 `num_` 前缀（`num_2`、`num_3.14`）→ 产生 PatternIota，可被 eval
+- `\2`（考察 + 裸数字）虽然也能通过 eval，但占 2 个 iota 位置，不如 `num_2` 高效，不推荐
+- 布尔 `true`/`false`、空值 `null`、向量 `vec_X_Y_Z` 等常量不受影响
+
+### 规则 7：默认写入文件
+
+生成法术后，**必须**将法术的 HexParse 代码、栈追踪和备注一起写入文件，文件名由法术功能命名，后缀为 `.hexParse`。
+
+- 文件名使用英文或拼音，简洁明了，如 `blink_to_target.hexParse`、`auto_farm.hexParse`
+- 文件内容包含完整的 HexParse 代码、栈追踪和备注信息
+- 写入文件后，告知用户导入方式：
+  1. 复制 `.hexParse` 文件中的 HexParse 代码到剪贴板
+  2. 在 Minecraft 中手持核心（Focus）、法术书（Spellbook）、结念绳（Artifact）或造物后（Scroll）
+  3. 执行 `/hexParse clipboard` 命令导入
+- 如果用户明确要求只输出代码不写文件（如"直接给我代码"），则遵循用户要求
+
 ## 输出格式
 
 每个法术回复必须包含以下部分：
@@ -103,13 +128,16 @@ break_block             // [vector] → []
 前置条件：需要的模组 / 游戏内进度（如无则写"无"）
 
 ```hexparse
-// HexParse 代码
+// HexParse 代码（同步写入 <文件名>.hexParse）
 ```
 
 // 栈追踪：初始 []
 ...
 
 > 备注：额外注意事项（如安全警告、使用技巧等）
+
+📁 已写入 `<文件名>.hexParse`
+导入方式：复制文件中的 HexParse 代码到剪贴板，游戏内手持核心/法术书/结念绳/造物后，执行 `/hexParse clipboard`
 ```
 
 ## 常见需求快速对照
@@ -131,6 +159,7 @@ break_block             // [vector] → []
 
 - **禁止编造图案** — 不在 YAML 签名表中的图案绝对不可使用
 - **禁止猜测栈行为** — 每个图案的 in/out 必须从 YAML 确认
+- **禁止使用裸数字** — 必须使用 `num_` 前缀，裸数字会导致 eval 报错
 - **禁止使用宏/方言** — 用户可能未定义，代码不可移植
 - **禁止省略栈追踪** — 即使简单法术也必须追踪
 - **禁止忽略类型错误** — 栈不平衡的法术在游戏中会崩溃
