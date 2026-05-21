@@ -72,19 +72,27 @@ aqawed
 
 ### 1.7 嵌套列表
 
+列表用 `[` `]`，lambda 用 `(` `)`，**两对分隔符必须各自配对**，不可混用。
+
 ```
-[ get_caster entity_pos/eye )
+[ get_caster entity_pos/eye ]
 ```
 
 - `[` 开始列表，`]` 结束列表
+- `(` 开始 lambda，`)` 结束 lambda
 - 可任意深度嵌套
 - 通常与 `eval`、`for_each` 等图案配合使用
-- 列表内的非功能性图案用 `)` 而非 `]` — 注意：**列表的右边界永远是 `]`，lambda 的右边界用 `)` 关闭后再用 `]` 关闭列表**
 
-示例 — 定义一个 lambda 并立即执行：
+示例 — 列表内嵌套 lambda 并立即执行：
 
 ```
-[ get_caster entity_pos/eye ) eval
+[ ( get_caster entity_pos/eye ) eval ]
+```
+
+示例 — 用 lambda 定义循环体：
+
+```
+( get_caster entity_pos/eye raycast break_block ) swap for_each
 ```
 
 ---
