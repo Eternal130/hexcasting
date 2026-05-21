@@ -1,0 +1,1487 @@
+2dup:
+  en: Dioscuri Gambit
+  zh: 狄俄斯库里之策略
+  in:
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 复制栈顶的两个 iota。[0, 1] 变为 [0, 1, 0, 1]。
+abs:
+  en: Length Purification
+  zh: 长度之纯化
+  in:
+  - dict
+  out:
+  - num
+  cost: 0
+  desc: 返回字典的条目数。
+add:
+  en: Additive Distillation
+  zh: 加法之馏化
+  in:
+  - set
+  - set
+  out:
+  - set
+  cost: 0
+  desc: 移除栈顶集合，再将其中所有元素插入此时栈顶的集合。两集合类型必须匹配。
+add_motion:
+  en: Impulse
+  zh: 驱动
+  in:
+  - entity
+  - vector
+  cost: 0
+  desc: |-
+    移除栈顶的实体和表示方向的向量，然后将所给实体沿所给方向推动出去。驱动力的强度由向量的模长决定。
+    消耗向量模长的平方个紫水晶粉。除对某实体第一次使用外，其他情况额外消耗 1 个。
+akashic/read:
+  en: Akasha's Distillation
+  zh: 阿卡夏之馏化
+  in:
+  - vector
+  - pattern
+  out:
+  - any
+  cost: 10000
+  desc: 在阿卡夏记录处从阿卡夏图书馆中读出所给图案对应的 iota。没有读取距离限制。消耗大约 1 个紫水晶粉。
+akashic/write:
+  en: Akasha's Gambit
+  zh: 阿卡夏之策略
+  in:
+  - vector
+  - pattern
+  - any
+  cost: 0
+  desc: 在阿卡夏图书馆的记录处将 iota 和所给图案对应起来。有存储距离限制。消耗大约 1 个紫水晶粉。
+and:
+  en: Conjunction Distillation
+  zh: 合取之馏化
+  in:
+  - set
+  - set
+  out:
+  - set
+  cost: 0
+  desc: 取两集合的交集。新集合将只包含两集合共有的元素。两集合类型必须匹配。
+append:
+  en: Integration Distillation
+  zh: 整合之馏化
+  in:
+  - set
+  - (num|vec|entity)
+  out:
+  - set
+  cost: 0
+  desc: 移除栈顶元素，将其插入栈顶集合。该 iota 的类型必须符合集合类型。
+arccos:
+  en: Inverse Cosine Purification
+  zh: 反余弦之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给数（绝对值小于 1）的反余弦，也即余弦为该值的角。与 π 和 τ 的值有关。
+arcsin:
+  en: Inverse Sine Purification
+  zh: 反正弦之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给数（绝对值小于 1）的反正弦，也即正弦为该值的角。与 π 和 τ 的值有关。
+arctan:
+  en: Inverse Tangent Purification
+  zh: 反正切之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给数的反正切，也即正切为该值的角。与 π 和 τ 的值有关。
+arctan2:
+  en: Inverse Tangent Distillation
+  zh: 反正切之馏化
+  in:
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给纵坐标与横坐标的反正切，也即计算 X 轴正向，与原点至所给坐标的射线间的夹角。
+beep:
+  en: Make Note
+  zh: 弹奏音符
+  in:
+  - vector
+  - number
+  - number
+  cost: 0
+  desc: 移除栈顶的一个向量和两个数。在指定位置以指定乐器（由第一个数决定）弹奏一个音（由第二个数决定）。消耗极少量媒质。
+blink:
+  en: Blink
+  zh: 闪现
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: |-
+    移除栈顶的实体和表示长度的数，然后将所给实体沿其视线方向向前传送所给长度格。
+    每传送两格消耗大约 1 个紫水晶碎片。
+bonemeal:
+  en: Overgrow
+  zh: 催生
+  in:
+  - vector
+  cost: 0
+  desc: 使目标位置的植物或树苗更快成长，就像对其施以骨粉一样。消耗略多于 1 个紫水晶粉。
+bool_coerce:
+  en: Augur's Purification
+  zh: 占卜师之纯化
+  in:
+  - any
+  out:
+  - bool
+  cost: 0
+  desc: 将参数变换为布尔值。数 0、Null、False，以及空列表会变为 False。其余所有则变为 True。
+brainsweep:
+  en: Flay Mind
+  zh: 剥离意识
+  in:
+  - entity
+  - vector
+  cost: 0
+  desc: 我搞不懂这个法术……说实话，我也不清楚我到底想不想搞懂。
+break_block:
+  en: Break Block
+  zh: 破坏方块
+  in:
+  - vector
+  cost: 0
+  desc: |-
+    移除一个位置向量，然后破坏给定位置的方块。此法术能破坏几乎所有钻石镐能破坏的方块。
+    消耗大约 1/8 个紫水晶粉。破坏构筑的方块或构筑的光源时仅消耗极少量媒质。
+ceil:
+  en: Ceiling Purification
+  zh: 取顶之纯化
+  in:
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 对一个数取顶，也即将小数部分不为零的数换为大于其的最小整数。或对向量的每个分量取顶。
+circle/bounds/max:
+  en: Greater Fold Reflection
+  zh: 主要折角之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回该法术环影响范围的东南靠上转角的位置。
+circle/bounds/min:
+  en: Lesser Fold Reflection
+  zh: 次要折角之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回该法术环影响范围的西北靠下转角的位置。
+circle/impetus_dir:
+  en: Lodestone Reflection
+  zh: 磁石之精思
+  out:
+  - vector
+  cost: 0
+  desc: 以单位向量返回该法术环的促动石的面朝方向。
+circle/impetus_pos:
+  en: Waystone Reflection
+  zh: 指路石之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回该法术环的促动石的位置。
+coerce_axial:
+  en: Axial Purification
+  zh: 轴向之纯化
+  in:
+  - vec|num
+  out:
+  - vec|num
+  cost: 0
+  desc: 若栈顶为向量，则返回与其夹角最小的轴向单位向量；零向量不受影响。若栈顶为数，则返回该数的符号；所给数为正则返回 1，为负则返回 -1，0 不受影响。
+colorize:
+  en: Internalize Pigment
+  zh: 内化染色剂
+  cost: 0
+  desc: 施法时需要在另一只手中持有染色剂。施法后，染色剂将被消耗，而我意识的颜色也将永久改变（至少是在再次施法前）。消耗大约 1 个紫水晶粉。
+conjure_block:
+  en: Conjure Block
+  zh: 构筑方块
+  in:
+  - vector
+  cost: 0
+  desc: 在给定位置构筑一个空灵缥缈却坚硬可触的，闪着光的方块。消耗大约 1 个紫水晶粉。
+conjure_light:
+  en: Conjure Light
+  zh: 构筑光源
+  in:
+  - vector
+  cost: 0
+  desc: 在给定位置构筑一个发着我染色剂颜色的光的魔法光源。消耗大约 1 个紫水晶粉。
+const/double/e:
+  en: Euler's Reflection
+  zh: 欧拉之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回 e，也即自然对数的底。
+const/double/phi:
+  en: Harmony Reflection
+  zh: 和谐之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回 φ，也即黄金比例。得出该比例的两值 A、B 满足 (A+B)/A = A/B。
+const/double/pi:
+  en: Arc's Reflection
+  zh: 弧之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回 π，也即半圆的弧度。
+const/double/tau:
+  en: Circle's Reflection
+  zh: 圆之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回 τ，也即圆的弧度。
+const/false:
+  en: False Reflection
+  zh: 假之精思
+  out:
+  - bool
+  cost: 0
+  desc: 返回 False。
+const/null:
+  en: Nullary Reflection
+  zh: 空元之精思
+  out:
+  - 'null'
+  cost: 0
+  desc: 返回 Null 这一虚指。
+const/true:
+  en: True Reflection
+  zh: 真之精思
+  out:
+  - bool
+  cost: 0
+  desc: 返回 True。
+const/vec/0:
+  en: Vector Reflection Zero
+  zh: 向量之精思，零型
+  out:
+  - vector
+  cost: 0
+  desc: 返回 (0, 0, 0)。
+const/vec/nx:
+  en: Vector Reflection -X
+  zh: 向量之精思，-X型
+  cost: 0
+  desc: ''
+const/vec/ny:
+  en: Vector Reflection -Y
+  zh: 向量之精思，-Y型
+  cost: 0
+  desc: ''
+const/vec/nz:
+  en: Vector Reflection -Z
+  zh: 向量之精思，-Z型
+  cost: 0
+  desc: ''
+const/vec/px:
+  en: Vector Reflection +X
+  zh: 向量之精思，+X型
+  cost: 0
+  desc: ''
+const/vec/py:
+  en: Vector Reflection +Y
+  zh: 向量之精思，+Y型
+  cost: 0
+  desc: ''
+const/vec/pz:
+  en: Vector Reflection +Z
+  zh: 向量之精思，+Z型
+  cost: 0
+  desc: ''
+construct:
+  en: Speaker's Distillation
+  zh: 演讲者之馏化
+  in:
+  - jump
+  - jump
+  out:
+  - jump
+  cost: 0
+  desc: 移除栈顶跳转 iota，再将其顶部帧加到此时栈顶跳转 iota 的顶部。
+construct_vec:
+  en: Vector Exaltation
+  zh: 向量之提整
+  in:
+  - num
+  - num
+  - num
+  out:
+  - vector
+  cost: 0
+  desc: 将三个数作为向量的 X，Y，Z 分量组合（自底向上排列）。
+cos:
+  en: Cosine Purification
+  zh: 余弦之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给角（弧度制）的余弦，也即该角在单位圆上的横坐标。与 π 和 τ 的值有关。
+craft/artifact:
+  en: Craft Artifact
+  zh: 制作造物
+  in:
+  - entity
+  - '[pattern]'
+  cost: 0
+  desc: 消耗大约 10 个充能紫水晶。
+craft/battery:
+  en: Craft Phial
+  zh: 制作试剂瓶
+  in:
+  - entity
+  cost: 0
+  desc: 将媒质注入一个玻璃瓶，从而制成试剂瓶。
+craft/cypher:
+  en: Craft Cypher
+  zh: 制作杂件
+  in:
+  - entity
+  - '[pattern]'
+  cost: 0
+  desc: 消耗大约 1 个充能紫水晶。
+craft/trinket:
+  en: Craft Trinket
+  zh: 制作缀品
+  in:
+  - entity
+  - '[pattern]'
+  cost: 0
+  desc: 消耗大约 5 个充能紫水晶。
+create_lava:
+  en: Create Lava
+  zh: 制造熔岩
+  in:
+  - vector
+  cost: 0
+  desc: 在给定位置生成一格熔岩（或给流体容器注入至多一桶熔岩）。消耗大约 1 个充能紫水晶。
+create_water:
+  en: Create Water
+  zh: 制造水源
+  in:
+  - vector
+  cost: 0
+  desc: 在给定位置生成一格水（或给流体容器注入至多一桶水）。消耗大约 1 个紫水晶粉。
+cycle_variant:
+  en: Caster's Glamour
+  zh: 施法者之魅力
+  cost: 0
+  desc: 我制造的一些物品极易受媒质的影响。另一只手持有杂件、缀品、造物、核心、法术书时，可以使用此法术更改它们的外表。消耗极少量媒质。
+deconstruct:
+  en: Speaker's Decomposition
+  zh: 演讲者之分解
+  in:
+  - jump
+  out:
+  - jump
+  - jump
+  cost: 0
+  desc: 移除栈顶跳转 iota 的顶部帧，再返回一个仅包含该栈帧本身的跳转 iota。
+deconstruct_vec:
+  en: Vector Disintegration
+  zh: 向量之拆解
+  in:
+  - vector
+  out:
+  - num
+  - num
+  - num
+  cost: 0
+  desc: 将一个向量拆分为其 X，Y，Z 分量（自底向上排列）。
+destroy_water:
+  en: Destroy Liquid
+  zh: 清除流体
+  in:
+  - vector
+  cost: 0
+  desc: 清空给定位置的流体容器，或是清除给定位置周围的液体。消耗大约 2 个充能紫水晶。
+dispel_rain:
+  en: Dispel Rain
+  zh: 驱雨
+  cost: 0
+  desc: 召雨的反面。此法术会将我所处世界的雨水驱离。消耗大约 1 个紫水晶碎片。若未在下雨就无效。
+div:
+  en: Division Distillation
+  zh: 除法之馏化
+  in:
+  - num|vec
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 执行除法或叉积。
+duplicate:
+  en: Gemini Decomposition
+  zh: 双子之分解
+  in:
+  - any
+  out:
+  - any
+  - any
+  cost: 0
+  desc: 复制栈顶的 iota。
+duplicate_n:
+  en: Gemini Gambit
+  zh: 双子之策略
+  in:
+  - any
+  - number
+  out:
+  - many
+  cost: 0
+  desc: 移除栈顶的数，然后将移除后的栈顶元素复制该数次。（若所给数为 2，则栈顶会有两个同一元素，不是三个。）
+edify:
+  en: Edify Sapling
+  zh: 启迪树苗
+  in:
+  - vector
+  cost: 0
+  desc: 将媒质强制注入目标位置的树苗，使其长为启迪树。消耗大约 1 个充能紫水晶。
+empty_list:
+  en: Vacant Reflection
+  zh: 空无之精思
+  out:
+  - list
+  cost: 0
+  desc: 压入一个空列表。
+entity_pos/eye:
+  en: Compass' Purification
+  zh: 指南针之纯化
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 将栈顶的实体变为其眼部位置。这个图案比较适用于我自己。
+entity_pos/foot:
+  en: Compass' Purification II
+  zh: 指南针之纯化，第二型
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 将栈顶的实体变为其所站位置。这个图案比较适用于其他实体。
+equals:
+  en: Equality Distillation
+  zh: 相等之馏化
+  in:
+  - any
+  - any
+  out:
+  - bool
+  cost: 0
+  desc: 如果第一个参数等于第二个（在较小误差内），返回 True。否则返回 False。
+erase:
+  en: Erase Item
+  zh: 清除物品
+  cost: 0
+  desc: 清除另一只手中写有咒术或存有 iota 的物品。每个物品消耗大约 1 个紫水晶粉。
+eval:
+  en: Hermes' Gambit
+  zh: 赫尔墨斯之策略
+  in:
+  - '[pattern] | pattern'
+  out:
+  - many
+  cost: 0
+  desc: 移除栈顶的图案列表，然后就像我用法杖施法一样依次运行（直到碰到卡戎之策略）。如果一个 iota 已用考察或类似手段作为图案加入栈中，那么该 iota
+    将在运行时被加到栈中。否则其将在非图案元素运行失败。
+eval/cc:
+  en: Iris' Gambit
+  zh: 伊里斯之策略
+  in:
+  - '[pattern] | pattern'
+  out:
+  - many
+  cost: 0
+  desc: 此图案和赫尔墨斯之策略类似，也能运行图案或依次运行图案列表，但会在开始之前将一独特的“跳转” iota 压入栈中。
+explode:
+  en: Explosion
+  zh: 爆炸
+  in:
+  - vector
+  - number
+  cost: 0
+  desc: 移除栈顶的数和向量，并在所给位置产生一次强度为所给数的爆炸。
+explode/fire:
+  en: Fireball
+  zh: 火球
+  in:
+  - vector
+  - number
+  cost: 0
+  desc: 移除栈顶的数和向量，并在所给位置产生一次强度为所给数的带火焰的爆炸。
+extinguish:
+  en: Extinguish Area
+  zh: 广域熄灭
+  in:
+  - vector
+  cost: 0
+  desc: 熄灭周围较大区域内的火焰。消耗大约 6 个紫水晶粉。
+fisherman:
+  en: Fisherman's Gambit
+  zh: 渔夫之策略
+  in:
+  - number
+  out:
+  - any
+  cost: 0
+  desc: 提出下标为所给数的元素并将其置于栈顶。
+fisherman/copy:
+  en: Fisherman's Gambit II
+  zh: 渔夫之策略，第二型
+  in:
+  - number
+  out:
+  - any
+  cost: 0
+  desc: 与渔夫之策略类似，但会复制 iota 而非将其提出。
+flight:
+  en: Altiora
+  zh: 翱翔
+  in:
+  - player
+  cost: 0
+  desc: 此法术会将一束媒质在我身旁塑成翅膀状，并赋予其足够物质性，从而允许施法者滑翔。
+flight/can_fly:
+  en: Aviator's Purification
+  zh: 飞行员之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检查玩家是否处于隐士之飞行或旅者之飞行的影响之下。
+flight/range:
+  en: Anchorite's Flight
+  zh: 隐士之飞行
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 受范围限制的飞行法术。
+flight/time:
+  en: Wayfarer's Flight
+  zh: 旅者之飞行
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 受时间限制的飞行法术。
+floor:
+  en: Floor Purification
+  zh: 取底之纯化
+  in:
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 对一个数取底，也即去掉小数部分取整。或对向量的每个分量取底。
+for_each:
+  en: Thoth's Gambit
+  zh: 托特之策略
+  in:
+  - list of patterns
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 移除栈中的一个图案列表和一个列表，然后对后一列表中的每个元素运行前一图案列表。
+get_caster:
+  en: Mind's Reflection
+  zh: 意识之精思
+  out:
+  - entity | null
+  cost: 0
+  desc: 返回我，也就是施法者。
+get_entity:
+  en: Entity Purification
+  zh: 实体之纯化
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处实体（若无则返回 Null）。
+get_entity/animal:
+  en: 'Entity Purification: Animal'
+  zh: 实体之纯化：动物
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处动物（若无则返回 Null）。
+get_entity/item:
+  en: 'Entity Purification: Item'
+  zh: 实体之纯化：物品
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处物品实体（若无则返回 Null）。
+get_entity/living:
+  en: 'Entity Purification: Living'
+  zh: 实体之纯化：生物
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处生物（若无则返回 Null）。
+get_entity/monster:
+  en: 'Entity Purification: Monster'
+  zh: 实体之纯化：怪物
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处怪物（若无则返回 Null）。
+get_entity/player:
+  en: 'Entity Purification: Player'
+  zh: 实体之纯化：玩家
+  in:
+  - vector
+  out:
+  - entity or null
+  cost: 0
+  desc: 将栈顶位置向量变为该处玩家（若无则返回 Null）。
+get_entity_height:
+  en: Stadiometer's Purification
+  zh: 测高仪之纯化
+  in:
+  - entity
+  out:
+  - num
+  cost: 0
+  desc: 将栈顶的实体变为其高度。
+get_entity_look:
+  en: Alidade's Purification
+  zh: 照准仪之纯化
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 将栈顶的实体变为其视线方向上的单位向量。
+get_entity_velocity:
+  en: Pace Purification
+  zh: 步伐之纯化
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 将栈顶的实体变为其移动方向上的向量，其模长为实体的移动速度。
+greater:
+  en: Maximus Distillation
+  zh: 至大之馏化
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个向量的长度长于第二个的，返回 True；否则返回 False。
+greater_eq:
+  en: Maximus Distillation II
+  zh: 至大之馏化，第二型
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个向量的长度长于或等于第二个的，返回 True；否则返回 False。
+halt:
+  en: Charon's Gambit
+  zh: 卡戎之策略
+  cost: 0
+  desc: 这个图案将强制停止咒术的施放。它独自出现可能没什么用，我只要不绘制图案或是放下法杖就行了。
+if:
+  en: Augur's Exaltation
+  zh: 占卜师之提整
+  in:
+  - bool
+  - any
+  - any
+  out:
+  - any
+  cost: 0
+  desc: 如果第一个参数是 True，保留第二个参数并移除第三个。否则保留第三个参数并移除第二个。
+ignite:
+  en: Ignite
+  zh: 点燃
+  in:
+  - entity | vector
+  cost: 0
+  desc: 在给定位置上方生火，或点燃给定实体，就像对其使用火焰弹一样。消耗大约 1 个紫水晶粉。
+index:
+  en: Selection Distillation
+  zh: 选择之馏化
+  in:
+  - list
+  - number
+  out:
+  - any
+  cost: 0
+  desc: 移除栈顶的数，将栈顶的列表变为其中下标为该数（就是被移除的那个数）的元素。若该数越界，则将列表换为 Null。
+index_of:
+  en: Locator's Distillation
+  zh: 定位器之馏化
+  in:
+  - dict
+  - key
+  out:
+  - any
+  cost: 0
+  desc: 返回所给键对应的值，若不具备值则返回 Null。
+interop/pehkui/get:
+  en: Gulliver's Purification
+  zh: 格列佛之纯化
+  in:
+  - entity
+  out:
+  - num
+  cost: 0
+  desc: 获取实体的大小倍数，也即当前大小和原本大小的比值。对大多数实体而言，此值为 1。
+interop/pehkui/set:
+  en: Alter Scale
+  zh: 改变大小
+  in:
+  - entity
+  - num
+  cost: 0
+  desc: 设置实体的大小倍数，需传入一个与其原本大小的比值。消耗大约 1 个紫水晶碎片。
+last_n_list:
+  en: Flock's Gambit
+  zh: 群体之策略
+  in:
+  - many
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 移除所给数个元素，将这些元素加入列表，并将所得列表压入栈顶。
+less:
+  en: Minimus Distillation
+  zh: 至小之馏化
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个向量的长度短于第二个的，返回 True；否则返回 False。
+less_eq:
+  en: Minimus Distillation II
+  zh: 至小之馏化，第二型
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个向量的长度短于或等于第二个的，返回 True；否则返回 False。
+lightning:
+  en: Summon Lightning
+  zh: 召雷
+  in:
+  - vector
+  cost: 0
+  desc: 我能命令苍穹！此法术会在我所想之处召唤一道落雷。消耗大约 3 个紫水晶碎片。
+logarithm:
+  en: Logarithmic Distillation
+  zh: 对数之馏化
+  in:
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算以栈顶元素为底的，栈顶往下第二元素为真数的对数。与 e 的值有关。
+modulo:
+  en: Modulus Distillation
+  zh: 余数之馏化
+  in:
+  - num|vec
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 取两数除法的余数。也即执行除法后剩余的数。例如，5 %% 2 得 1，5 %% 3 得 2。或对向量的每个分量执行上述操作。
+mul:
+  en: Multiplicative Distillation
+  zh: 乘法之馏化
+  in:
+  - num|vec
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 执行乘法或点积。
+not:
+  en: Negation Purification
+  zh: 取非之纯化
+  in:
+  - bool
+  out:
+  - bool
+  cost: 0
+  desc: 如果参数是 True，返回 False；如果参数是 False，返回 True。
+not_equals:
+  en: Inequality Distillation
+  zh: 不等之馏化
+  in:
+  - any
+  - any
+  out:
+  - bool
+  cost: 0
+  desc: 如果第一个参数不等于第二个（超出较小误差），返回 True。否则返回 False。
+or:
+  en: Disjunction Distillation
+  zh: 析取之馏化
+  in:
+  - bool
+  - bool
+  out:
+  - bool
+  cost: 0
+  desc: 如果至少有一个参数是 True，返回 True。否则返回 False。
+over:
+  en: Prospector's Gambit
+  zh: 勘探者之策略
+  in:
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 将栈顶往下第二元素复制至栈顶。[0, 1] 变为 [0, 1, 0]。
+place_block:
+  en: Place Block
+  zh: 放置方块
+  in:
+  - vector
+  cost: 0
+  desc: |-
+    移除一个位置向量，然后挑选一个方块并放在给定位置。
+    消耗大约 1/8 个紫水晶粉。
+potion/absorption:
+  en: Black Sun's Zenith
+  zh: 黑阳当空
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予伤害吸收。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/haste:
+  en: Red Sun's Zenith
+  zh: 红阳当空
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予急迫。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/levitation:
+  en: Blue Sun's Nadir
+  zh: 蓝阳西沉
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 给予飘浮。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/night_vision:
+  en: Blue Sun's Zenith
+  zh: 蓝阳当空
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 给予夜视。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/poison:
+  en: Red Sun's Nadir
+  zh: 红阳西沉
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予中毒。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/regeneration:
+  en: White Sun's Zenith
+  zh: 白阳当空
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予生命恢复。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/slowness:
+  en: Green Sun's Nadir
+  zh: 绿阳西沉
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予缓慢。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/strength:
+  en: Green Sun's Zenith
+  zh: 绿阳当空
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予力量。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/weakness:
+  en: White Sun's Nadir
+  zh: 白阳西沉
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予虚弱。每 10 秒持续时间的基础消耗为 1 个紫水晶粉。
+potion/wither:
+  en: Black Sun's Nadir
+  zh: 黑阳西沉
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予凋零。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+pow:
+  en: Power Distillation
+  zh: 乘方之馏化
+  in:
+  - num|vec
+  - num|vec
+  out:
+  - num|vec
+  cost: 0
+  desc: 执行乘方或向量射影。
+print:
+  en: Reveal
+  zh: 揭示
+  in:
+  - any
+  out:
+  - any
+  cost: 0
+  desc: 向我展示栈顶的 iota。
+random:
+  en: Entropy Reflection
+  zh: 熵之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回一个 0 与 1 之间的随机数。
+raycast:
+  en: Archer's Distillation
+  zh: 弓箭手之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - vector | null
+  cost: 100
+  desc: 将两个向量组合（分别表示位置和方向）并返回如下问题的答案：若我站在该位置并看向该方向，我会看到什么方块？消耗极少量媒质。
+raycast/axis:
+  en: Architect's Distillation
+  zh: 建筑师之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - vector | null
+  cost: 100
+  desc: 与弓箭手之馏化类似，但会返回如下问题的答案：我看着的是方块的哪一面？消耗极少量媒质。
+raycast/entity:
+  en: Scout's Distillation
+  zh: 侦查员之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - entity | null
+  cost: 100
+  desc: 与弓箭手之馏化类似，但会返回我所看的实体。消耗极少量媒质。
+read:
+  en: Scribe's Reflection
+  zh: 书吏之精思
+  out:
+  - any
+  cost: 0
+  desc: 复制另一只手所持物品中 iota，并将其压入栈顶。
+read/entity:
+  en: Chronicler's Purification
+  zh: 编年史家之纯化
+  in:
+  - entity
+  out:
+  - any
+  cost: 0
+  desc: 与书吏之精思类似，但会将 iota 从某实体中读出，而非手中物品。
+read/local:
+  en: Muninn's Reflection
+  zh: 雾尼之精思
+  out:
+  - any
+  cost: 0
+  desc: 将渡鸦之思中的 iota 复制出来。（也许刚刚才用福金之策略写进去。）
+readable:
+  en: Auditor's Reflection
+  zh: 审计员之精思
+  out:
+  - bool
+  cost: 0
+  desc: 如果另一只手中物品存有可被读取的 iota，返回 True。否则返回 False。
+readable/entity:
+  en: Auditor's Purification
+  zh: 审计员之纯化
+  in:
+  - entity
+  out:
+  - bool
+  cost: 0
+  desc: 与审计员之精思类似，但会检测实体可读性，而非手中物品。
+recharge:
+  en: Recharge Item
+  zh: 重新充能
+  in:
+  - entity
+  cost: 0
+  desc: 给另一只手中能装媒质的物品重新充能。每个物品消耗大约 1 个紫水晶碎片。
+remove_from:
+  en: Excisor's Distillation
+  zh: 切除器之馏化
+  in:
+  - dict
+  - key
+  out:
+  - dict
+  - any
+  cost: 0
+  desc: 从字典中移除键值对，返回移除的值，若不具备值则返回 Null。
+replace:
+  en: Surgeon's Exaltation
+  zh: 外科医师之提整
+  in:
+  - dict
+  - key
+  - any
+  out:
+  - dict
+  cost: 0
+  desc: 将 iota 置入字典中所给键处。不是所有 iota 都可用作键，禁用示例有垃圾、跳转 iota。试图设置键 Null 的值会移除该条目，方式与使用切除器之馏化一致。
+reverse:
+  en: Retrograde Purification
+  zh: 逆行之纯化
+  in:
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 倒置栈顶列表。
+rotate:
+  en: Rotation Gambit
+  zh: 轮换之策略
+  in:
+  - any
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 将栈顶往下第三元素拉至栈顶。[0, 1, 2] 变为 [1, 2, 0]。
+rotate_reverse:
+  en: Rotation Gambit II
+  zh: 轮换之策略，第二型
+  in:
+  - any
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 将栈顶元素沉至栈顶往下第三位处。[0, 1, 2] 变为 [2, 0, 1]。
+sentinel/create:
+  en: Summon Sentinel
+  zh: 召唤哨卫
+  in:
+  - vector
+  cost: 0
+  desc: 在给定位置召唤哨卫。消耗大约 1 个紫水晶粉。
+sentinel/create/great:
+  en: Summon Greater Sentinel
+  zh: 召唤卓越哨卫
+  in:
+  - vector
+  cost: 0
+  desc: 召唤一个比普通哨卫要强大的哨卫。消耗大约 2 个紫水晶粉。
+sentinel/destroy:
+  en: Banish Sentinel
+  zh: 驱除哨卫
+  cost: 0
+  desc: 将我的哨卫从世界中驱除出去。消耗极少量媒质。
+sentinel/get_pos:
+  en: Locate Sentinel
+  zh: 定位哨卫
+  out:
+  - vector
+  cost: 1000
+  desc: 将我的哨卫的位置加到栈中，若并未召唤则加入一个 Null。消耗极少量媒质。
+sentinel/wayfind:
+  en: Wayfind Sentinel
+  zh: 寻路至哨卫
+  in:
+  - vector
+  out:
+  - vector
+  cost: 1000
+  desc: 将栈顶的位置向量变为从我的位置指向哨卫的单位向量，若并未召唤则变为 Null。消耗极少量媒质。
+sin:
+  en: Sine Purification
+  zh: 正弦之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给角（弧度制）的正弦，也即该角在单位圆上的纵坐标。与 π 和 τ 的值有关。
+singleton:
+  en: Single's Purification
+  zh: 单体之纯化
+  in:
+  - any
+  out:
+  - list
+  cost: 0
+  desc: 移除栈顶元素，而后返回一个仅包含该元素的列表。
+slice:
+  en: Selection Exaltation
+  zh: 选择之提整
+  in:
+  - list
+  - num
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 移除栈顶的两个数，将栈顶的列表变为其中下标在两个数之间元素的子列表，包含下标下界，不含下标上界。例如，[0, 1, 2, 3, 4] 的 0, 2
+    子列表是 [0, 1]。
+splat:
+  en: Flock's Disintegration
+  zh: 群体之拆解
+  in:
+  - jump
+  out:
+  - many
+  cost: 0
+  desc: 移除栈顶跳转 iota，再为其中各栈帧返回一个仅包含该栈帧本身的跳转 iota。
+stack_len:
+  en: Flock's Reflection
+  zh: 群体之精思
+  out:
+  - number
+  cost: 0
+  desc: 以数的形式压入栈中元素的个数。（例如，一个形如 [0, 1] 的栈会变为 [0, 1, 2]。）
+sub:
+  en: Subtractive Distillation
+  zh: 减法之馏化
+  in:
+  - set
+  - set
+  out:
+  - set
+  cost: 0
+  desc: 移除栈顶集合，再从此时栈顶的集合中移除被移除集合的各元素。两集合类型必须匹配。
+summon_rain:
+  en: Summon Rain
+  zh: 召雨
+  cost: 0
+  desc: 我能控制云彩！此法术会在我所处世界各处召来雨水。消耗大约 1 个充能紫水晶。若已在下雨就无效。
+swap:
+  en: Jester's Gambit
+  zh: 弄臣之策略
+  in:
+  - any
+  - any
+  out:
+  - any
+  - any
+  cost: 0
+  desc: 交换栈顶两个 iota 的位置。
+swizzle:
+  en: Swindler's Gambit
+  zh: 骗徒之策略
+  in:
+  - many
+  - number
+  out:
+  - many
+  cost: 0
+  desc: 根据所给数字代码重排栈顶若干元素。
+tan:
+  en: Tangent Purification
+  zh: 正切之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 计算所给角（弧度制）的正切，也即该角在单位圆上的斜率。与 π 和 τ 的值有关。
+teleport/great:
+  en: Greater Teleport
+  zh: 卓越传送
+  in:
+  - entity
+  - vector
+  cost: 0
+  desc: 此法术比闪现更加强大，能将实体传送到世界上几乎任何一处！没有距离限制，它似乎需要消耗大约 10 个充能紫水晶。
+thanatos:
+  en: Thanatos' Reflection
+  zh: 塔纳托斯之精思
+  out:
+  - number
+  cost: 0
+  desc: 将咒术仍能运行的图案数压入列表。每运行一个图案，所得数即减少 1。
+tuck:
+  en: Undertaker's Gambit
+  zh: 送葬者之策略
+  in:
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 将栈底元素复制至栈顶往下第二元素下方。[0, 1] 变为 [1, 0, 1]。
+unappend:
+  en: Derivation Decomposition
+  zh: 派生之分解
+  in:
+  - list
+  out:
+  - list
+  - any
+  cost: 0
+  desc: 移除栈顶列表末尾的元素，将其加到栈顶。
+unique:
+  en: Uniqueness Purification
+  zh: 唯一之纯化
+  in:
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 去除列表内重复的元素。
+writable:
+  en: Assessor's Reflection
+  zh: 估价员之精思
+  out:
+  - bool
+  cost: 0
+  desc: 如果能将 iota 写入另一只手中的物品，返回 True。否则返回 False。
+writable/entity:
+  en: Assessor's Purification
+  zh: 估价员之纯化
+  in:
+  - entity
+  out:
+  - bool
+  cost: 0
+  desc: 与估价员之精思类似，但会检测实体可写性，而非手中物品。
+write:
+  en: Scribe's Gambit
+  zh: 书吏之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，并将其写入另一只手中的物品中。
+write/entity:
+  en: Chronicler's Gambit
+  zh: 编年史家之策略
+  in:
+  - entity
+  - any
+  cost: 0
+  desc: |-
+    与书吏之策略类似，但会将 iota 写入某实体，而非手中物品。
+
+    有意思的是，我似乎没法以这种手段写入我自己的真名。但我总感觉要是真这么做了我的安全就会受到严重威胁。
+write/local:
+  en: Huginn's Gambit
+  zh: 福金之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，并将其写入渡鸦之思，在施放咒术的整个过程结束之前一直存在那里。
+xor:
+  en: Exclusion Distillation
+  zh: 互斥之馏化
+  in:
+  - set
+  - set
+  out:
+  - set
+  cost: 0
+  desc: 取两集合的互斥元素。新集合将只包含仅出现于其中一个集合的元素。两集合类型必须匹配。
+zone_entity:
+  en: 'Zone Distillation: Any'
+  zh: 区域之馏化：任意
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有实体的列表。
+zone_entity/animal:
+  en: 'Zone Distillation: Animal'
+  zh: 区域之馏化：动物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有动物的列表。
+zone_entity/item:
+  en: 'Zone Distillation: Item'
+  zh: 区域之馏化：物品
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有掉落的物品的列表。
+zone_entity/living:
+  en: 'Zone Distillation: Living'
+  zh: 区域之馏化：生物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有生物的列表。
+zone_entity/monster:
+  en: 'Zone Distillation: Monster'
+  zh: 区域之馏化：怪物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有怪物的列表。
+zone_entity/not_animal:
+  en: 'Zone Distillation: Non-Animal'
+  zh: 区域之馏化：非动物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有非动物实体的列表。
+zone_entity/not_item:
+  en: 'Zone Distillation: Non-Item'
+  zh: 区域之馏化：非物品
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有非物品实体的列表。
+zone_entity/not_living:
+  en: 'Zone Distillation: Non-Living'
+  zh: 区域之馏化：非生物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有非生物实体的列表。
+zone_entity/not_monster:
+  en: 'Zone Distillation: Non-Monster'
+  zh: 区域之馏化：非怪物
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有非怪物实体的列表。
+zone_entity/not_player:
+  en: 'Zone Distillation: Non-Player'
+  zh: 区域之馏化：非玩家
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有非玩家实体的列表。
+zone_entity/player:
+  en: 'Zone Distillation: Player'
+  zh: 区域之馏化：玩家
+  in:
+  - vector
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 从栈顶获取位置及最大距离，返回该位置给定距离范围内所有玩家的列表。

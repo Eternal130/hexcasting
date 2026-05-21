@@ -1,0 +1,63 @@
+eval/control:
+  en: Arke's Gambit
+  zh: 阿尔刻之策略
+  in:
+  - '[pattern] | pattern'
+  out:
+  - many
+  cost: 0
+  desc: 运行栈中的图案或图案列表，与伊里斯之策略类似。必须绘制于忒提斯之策略内部。
+eval/control_at:
+  en: Arke's Gambit II
+  zh: 阿尔刻之策略，第二型
+  in:
+  - '[pattern] | pattern'
+  - any
+  out:
+  - many
+  cost: 0
+  desc: 与阿尔刻之策略类似，但它只会转移到闭合的忒提斯之策略，第二型，且其携带的跳转标签应匹配所给 iota。若该 iota 为 Null，则其效果与阿尔刻之策略等价。
+eval/prompt:
+  en: Thetis' Gambit
+  zh: 忒提斯之策略
+  in:
+  - '[pattern] | pattern'
+  out:
+  - many
+  cost: 0
+  desc: 运行栈中的图案或图案列表，与赫尔墨斯之策略完全一致；区别在于，其内部的阿尔刻之策略无法获取其外部的 iota。
+eval/prompt_at:
+  en: Thetis' Gambit II
+  zh: 忒提斯之策略，第二型
+  in:
+  - '[pattern] | pattern'
+  - any
+  out:
+  - many
+  cost: 0
+  desc: 与忒提斯之策略类似，但它会将当前运行的跳转标签设置至所给 iota。若该 iota 为 Null，则其效果与忒提斯之策略等价。
+read/mark/iota:
+  en: Ewer's Purification
+  zh: 壶罐之纯化
+  in:
+  - jump
+  out:
+  - any
+  cost: 0
+  desc: 和壶罐之精思类似，但会从跳转 iota 的顶部帧所对应的跳转标签中读出。
+read/mark/local:
+  en: Ewer's Reflection
+  zh: 壶罐之精思
+  out:
+  - any
+  cost: 0
+  desc: 复制当前运行所对应的跳转标签中存储的 iota，并压入栈顶。
+write/mark/local:
+  en: Ewer's Gambit
+  zh: 壶罐之策略
+  in:
+  - any
+  cost: 0
+  desc: |-
+    移除栈顶 iota，将其写入当前运行所对应的跳转标签。
+    和编年史家之策略一样，不可向其写入真名。

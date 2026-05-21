@@ -1,0 +1,33 @@
+create_property:
+  en: Schrödinger's Reflection
+  zh: 薛定谔之精思
+  out:
+  - property
+  cost: 0
+  desc: 创造一个指向随机质性的质性 iota。向宇宙蚀刻这道法则需消耗大约 5 个充能紫水晶。
+observe_property:
+  en: Observation Purification
+  zh: 观测之纯化
+  in:
+  - property
+  out:
+  - any
+  cost: 0
+  desc: 观测质性 iota 当前的值。
+readonly_property:
+  en: Schrödinger's Purification
+  zh: 薛定谔之纯化
+  in:
+  - property
+  out:
+  - property
+  cost: 0
+  desc: 以给定质性 iota 对应的质性为基础制造一个只读副本。
+set_property:
+  en: Schrödinger's Gambit
+  zh: 薛定谔之策略
+  in:
+  - property
+  - any
+  cost: 1000
+  desc: 设置质性 iota 的值。消耗大约 1/10 个紫水晶粉。

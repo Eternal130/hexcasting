@@ -1,0 +1,913 @@
+absorption_hearts:
+  en: Absorption Purification
+  zh: 吸收之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回玩家的魔法心数。使用半颗心作为单位。
+am_enlightened:
+  en: Epiphany Purification
+  zh: 显圣之纯化
+  in:
+  - player entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验所给玩家是否和我一样经过启迪。
+biome_to_villager:
+  en: Nurture Purification
+  zh: 养育之纯化
+  in:
+  - identifier
+  out:
+  - identifier/null
+  cost: 0
+  desc: 返回最适宜所给生物群系的村民文化类别，若无则返回 Null。
+block_blast_resistance:
+  en: Demoman's Purification
+  zh: 爆破兵之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 压入给定类型方块对爆炸的抗性。
+block_hardness:
+  en: Miner's Purification
+  zh: 矿工之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 压入挖掘给定类型方块的难易程度。
+block_map_color:
+  en: Cartographer's Purification
+  zh: 制图师之纯化
+  in:
+  - identifier
+  out:
+  - vector
+  cost: 0
+  desc: 返回所给方块在地图上的颜色。
+blockstate_crop:
+  en: Farmer's Purification
+  zh: 农夫之纯化
+  in:
+  - vector
+  out:
+  - number/null
+  cost: 0
+  desc: 压入一个 0 到 1 的数，对应农作物的生长进度，对蜂巢、堆肥桶、炼药锅同样有效。奇怪的是，对蛋糕也有效。
+blockstate_rotation:
+  en: Orientation Purification
+  zh: 方向之纯化
+  in:
+  - vector
+  out:
+  - vector/null
+  cost: 0
+  desc: 压入方块的朝向向量。若该类方块不区分朝向，则返回 Null。
+book_sources:
+  en: Bibliography Purification
+  zh: 书目之纯化
+  in:
+  - item
+  out:
+  - text
+  - number
+  cost: 0
+  desc: 返回书的作者及书的复制代数。
+breedable:
+  en: Reproduction Purification
+  zh: 繁衍之纯化
+  in:
+  - entity
+  out:
+  - boolean/null
+  cost: 0
+  desc: 检验动物是否处于热恋状态，准备繁衍生息；若该生物无法进行此类繁殖行为，则返回 Null。
+burning:
+  en: Inferno Purification
+  zh: 炼狱之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回实体身上的火焰距自然熄灭剩余多少秒，实体未在燃烧则返回 -1。
+cat_variant:
+  en: Feline Purification
+  zh: 猫咪之纯化
+  in:
+  - entity
+  out:
+  - identifier
+  cost: 0
+  desc: 返回猫的品种。
+classify:
+  en: Modicum Purification
+  zh: 抵量之纯化
+  in:
+  - any
+  out:
+  - identifier
+  cost: 0
+  desc: 返回 iota 的类型。可用来判断两个 iota 是否是同一类型。
+combine_text:
+  en: Collage Purification
+  zh: 拼贴之纯化
+  in:
+  - list
+  out:
+  - text
+  cost: 0
+  desc: 将列表中各元素转换为文本（原来就是文本则保留不变），并拼接结果。
+count_max_stack:
+  en: Warehouse Purification
+  zh: 库房之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品，返回其中最多可堆叠多少物品。
+count_stack:
+  en: Storage Purification
+  zh: 仓储之纯化
+  in:
+  - item
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品，返回其中物品数量。
+create_stack:
+  en: Offer Purification
+  zh: 献物之纯化
+  in:
+  - identifier
+  - number
+  out:
+  - item
+  cost: 0
+  desc: 由物品标识和组内物品数制造物品。
+create_text:
+  en: Reading Purification
+  zh: 阅读之纯化
+  in:
+  - any
+  out:
+  - text
+  cost: 0
+  desc: 接受一个 iota，返回代表其的文本 iota。如果接受的是文本 iota，则清除其样式。
+creeper_fuse:
+  en: Anger Purification
+  zh: 怒气之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回苦力怕爆炸的进度。
+damage_max_stack:
+  en: Fragility Purification
+  zh: 脆弱性之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品，返回物品的耐久度上限。
+damage_stack:
+  en: Deterioration Purification
+  zh: 损耗之纯化
+  in:
+  - item
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品，返回物品所受的损坏值。
+edible:
+  en: Edibility Purification
+  zh: 可食性之纯化
+  in:
+  - identifier
+  out:
+  - boolean
+  cost: 0
+  desc: 接受一个物品标识，检验它是否可被我食用。
+entity_name:
+  en: Name Purification
+  zh: 名称之纯化
+  cost: 0
+  desc: ''
+entity_passengers:
+  en: Jockey Purification
+  zh: 骑士之纯化
+  in:
+  - entity
+  out:
+  - list of entities
+  cost: 0
+  desc: 返回骑乘所给实体的实体列表。
+entity_vehicle:
+  en: Vehicle Purification
+  zh: 载具之纯化
+  in:
+  - entity
+  out:
+  - entity/null
+  cost: 0
+  desc: 检验所给实体是否处于骑乘状态，若未在骑乘或未乘坐载具，则返回 Null。
+entity_width:
+  en: Caliper's Purification
+  zh: 卡尺之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 类似测高仪之纯化，但返回的不是实体的高度，而是实体的宽度。
+env_ambit:
+  en: Ambit Purification
+  zh: 影响范围之纯化
+  in:
+  - entity/vector
+  out:
+  - boolean
+  cost: 0
+  desc: 检验所给位置或实体是否处于影响范围中。
+env_circle:
+  en: Constructed Reflection
+  zh: 建构之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验该图案是否由某种卓伟之作施放。
+env_media:
+  en: Media Reflection
+  zh: 媒质之精思
+  out:
+  - number
+  cost: 0
+  desc: 返回当前施放可用的媒质的量。
+env_offhand:
+  en: Dexterity Reflection
+  zh: 敏捷之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验该图案是否由施法者的主手施放。在没有手的施法者身上可能会产生奇怪的效果。
+env_packaged_hex:
+  en: Device Reflection
+  zh: 设备之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验该图案是否由任意施法物品施放。
+env_staff:
+  en: Staff Reflection
+  zh: 法杖之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验该图案是否由法杖施放。
+fluid_raycast:
+  en: Dousing Distillation
+  zh: 占水之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - vector/null
+  cost: 0
+  desc: 与弓箭手之馏化类似，但只会瞄准液体，无视其余方块。
+fluid_surface_raycast:
+  en: Lilypad Distillation
+  zh: 睡莲之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - vector/null
+  cost: 0
+  desc: 与建筑师之馏化类似，但只会瞄准液体，无视其余方块。
+get_air:
+  en: Suffocation Purification
+  zh: 窒息之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 压入实体距离窒息剩余多少秒。对脱水的海洋生物和溺水的陆地生物均有效。
+get_armor:
+  en: Aegis Purification
+  zh: 埃癸斯之纯化
+  in:
+  - entity
+  out:
+  - list of items
+  cost: 0
+  desc: 返回实体穿着的全部物品组成的列表，顺序自下向上。
+get_biome:
+  en: Geographical Purification
+  zh: 地理之纯化
+  out:
+  - identifier
+  cost: 0
+  desc: 返回给定位置向量处生物群系类别的标识。
+get_block_inventory:
+  en: Chest Purification
+  zh: 箱子之纯化
+  in:
+  - vector
+  out:
+  - list of items | null
+  cost: 0
+  desc: 返回容器装有的全部物品组成的列表；若方块无法容纳物品，则返回 Null。
+get_blockstates:
+  en: Facet Purification
+  zh: 侧征之纯化
+  in:
+  - vector
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 返回所给方块的侧征列表。
+get_chat:
+  en: Newspaper Reflection
+  zh: 报纸之精思
+  out:
+  - list of lists
+  cost: 0
+  desc: 对最近最多 32 条聊天栏消息执行新闻之精思；每个消息的执行结果各自组为列表，再将这些列表组为列表返回。
+get_comparator:
+  en: Peripheral Purification
+  zh: 外设之纯化
+  in:
+  - vector
+  out:
+  - number/null
+  cost: 0
+  desc: 返回比较器对准给定位置时会输出的红石信号强度。
+get_day:
+  en: Circadian Reflection
+  zh: 昼夜之精思
+  out:
+  - number
+  cost: 0
+  desc: 返回当天时间的进程，返回值在 0（一天刚开始）到 1（一天要结束）之间。
+get_dimension:
+  en: Plane Reflection
+  zh: 位面之精思
+  out:
+  - identifier
+  cost: 0
+  desc: 压入咒术施放时所处维度的标识。
+get_effect_amplifier:
+  en: Concentration Distillation
+  zh: 浓度之馏化
+  in:
+  - entity
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 获取实体身上某效果的强度，无给定效果则返回 Null。
+get_effect_category:
+  en: Condition Purification
+  zh: 药性之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 获取某效果对承受者造成的效应是“良性”与否。-1 为负面，0 为中性，1 为正面。
+get_effect_duration:
+  en: Clearance Distillation
+  zh: 效除之馏化
+  in:
+  - entity
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 获取效果的持续时间，以 1/20 秒计，无给定效果则返回 Null。
+get_effects_entity:
+  en: Diagnosis Purification
+  zh: 诊断之纯化
+  in:
+  - entity
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 获取实体当前状态效果组成的列表。
+get_effects_item:
+  en: Prescription Purification
+  zh: 处方之纯化
+  in:
+  - item
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 获取食物或药水提供的状态效果列表。
+get_einstein:
+  en: Distortion Reflection
+  zh: 扭曲之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验指南针和钟可否在此维度运作。
+get_enchantment_strength:
+  en: Charm Distillation
+  zh: 咒能之馏化
+  in:
+  - item
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 获取物品中给定魔咒的强度。
+get_enchantments:
+  en: Thaumaturgist's Purification
+  zh: 奇术师之纯化
+  in:
+  - item
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 获取物品上魔咒组成的列表。
+get_ender_chest:
+  en: Pocket Reflection
+  zh: 口袋之精思
+  out:
+  - list of items
+  cost: 0
+  desc: 返回我末影箱中全部物品组成的列表。
+get_health:
+  en: Vitality Purification
+  zh: 生命力之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 压入实体距离死亡还有多远。使用半颗心作为单位。
+get_hunger:
+  en: Calorie Purification
+  zh: 卡路里之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品标识，返回它为我带来的饱腹感的量。
+get_inventory:
+  en: Cart Purification
+  zh: 矿车之纯化
+  in:
+  - entity
+  out:
+  - list of items | null
+  cost: 0
+  desc: 返回实体装有的全部物品组成的列表；若实体无法容纳物品，则返回 Null。试图访问其他玩家的物品栏会招致事故。
+get_light:
+  en: Luminance Purification
+  zh: 光照之纯化
+  in:
+  - vector
+  out:
+  - number
+  cost: 0
+  desc: 返回给定位置的光照等级，返回值在 0 到 15 之间。如果位置处于不透明方块内部，返回 0。
+get_mainhand:
+  en: Tool Purification
+  zh: 工具之纯化
+  in:
+  - entity
+  out:
+  - item
+  cost: 0
+  desc: 返回实体主手的物品。
+get_max_air:
+  en: Lung Purification
+  zh: 双肺之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回给定类型实体在离开其呼吸环境后需多少秒开始窒息。
+get_max_health:
+  en: Fitness Purification
+  zh: 健康之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 压入实体处于完全健康状态时的生命值。使用半颗心作为单位。
+get_media:
+  en: Media Purification
+  zh: 媒质之纯化
+  in:
+  - entity | item | vector
+  out:
+  - number
+  cost: 0
+  desc: 返回物品中的，或生物含有的，或生物持有的，或特种媒质存储方块含有的媒质。
+get_message:
+  en: News Reflection
+  zh: 新闻之精思
+  out:
+  - text
+  - text
+  - number
+  cost: 0
+  desc: 以文本形式返回最近一次使用聊天栏的玩家，同时以文本形式返回该消息，以及发送时间距现在有多少个 1/20 秒。
+get_moon:
+  en: Lunar Reflection
+  zh: 月相之精思
+  out:
+  - number
+  cost: 0
+  desc: 返回当前的月相，返回值为可见的月亮照亮区域的占比。
+get_offhand:
+  en: Accessory Purification
+  zh: 配件之纯化
+  in:
+  - entity
+  out:
+  - item
+  cost: 0
+  desc: 返回实体副手的物品。
+get_player_hunger:
+  en: Hunger Purification
+  zh: 饥饿之纯化
+  in:
+  - player entity
+  out:
+  - number
+  cost: 0
+  desc: 返回玩家的饥饿值。使用半个火腿作为单位。
+get_player_saturation:
+  en: Stamina Purification
+  zh: 耐力之纯化
+  in:
+  - entity entity
+  out:
+  - number
+  cost: 0
+  desc: 返回玩家的饱和度。这一数据大致与饱腹感的持续时间对应。
+get_power:
+  en: Battery Purification
+  zh: 电池之纯化
+  in:
+  - vector
+  out:
+  - number
+  cost: 0
+  desc: 返回给定位置的红石信号强度。
+get_saturation:
+  en: Satiation Purification
+  zh: 饱和之纯化
+  in:
+  - identifier
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品标识，返回其饱和度。这一数据大致与饱腹感的持续时间对应。
+get_stack:
+  en: Item Purification
+  zh: 物品之纯化
+  in:
+  - entity
+  out:
+  - item
+  cost: 0
+  desc: 返回所给物品实体对应的物品。
+get_time:
+  en: Temporal Reflection
+  zh: 时间之精思
+  out:
+  - number
+  cost: 0
+  desc: 压入世界经过的时间，主要用来计时，不受睡觉等事件的影响。以 1/20 秒计。
+get_weather:
+  en: Meterologist's Reflection
+  zh: 天气学家之精思
+  out:
+  - number
+  cost: 0
+  desc: 压入一个代表天气的数。0 为晴天，1 为降雨，2 为雷暴。
+identify:
+  en: Detective's Purification
+  zh: 侦探之纯化
+  in:
+  - identifiable
+  out:
+  - identifier
+  cost: 0
+  desc: 将实体的标识或位置向量处方块的标识压入栈顶。
+is_baby:
+  en: Youth Purification
+  zh: 青春之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验活体是否处于幼年状态。奇怪的是对盔甲架也有效。
+is_brainswept:
+  en: Sentience Purification
+  zh: 感知之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验实体是否“被魔法手段去除了意识”。我总觉得它和剥离意识之间有种紧密的联系……
+is_meat:
+  en: Flesh Purification
+  zh: 肉类之纯化
+  in:
+  - identifier
+  out:
+  - boolean
+  cost: 0
+  desc: 接受一个物品标识，检验它是否是肉类，也即狼能否食用。
+is_sleeping:
+  en: Sloth's Purification
+  zh: 树懒之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验玩家、猫、狐狸、以及其他实体是否处于睡眠状态。
+is_snack:
+  en: Dessert Purification
+  zh: 甜点之纯化
+  in:
+  - identifier
+  out:
+  - boolean
+  cost: 0
+  desc: 接受一个物品标识，检验它是否算作小食。
+is_sprinting:
+  en: Racer's Purification
+  zh: 赛车手之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验玩家、猫、狐狸、以及其他实体是否在疾跑。速泳和疾跑后离地均算作疾跑。
+is_wet:
+  en: Enderman's Purification
+  zh: 末影人之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验实体是否身处雨中、水中、或气泡柱中。
+item_frame_rotation:
+  en: Showcase Purification
+  zh: 展示之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回物品展示框的旋转方向，为 0 到 7 的整数。
+item_lore:
+  en: Legacy Purification
+  zh: 传承之纯化
+  in:
+  - item
+  out:
+  - list of text
+  cost: 0
+  desc: 获取物品的说明。
+item_name:
+  en: Appellation Purification
+  zh: 称谓之纯化
+  in:
+  - item
+  out:
+  - text
+  cost: 0
+  desc: 获取物品的名称。
+item_rarity:
+  en: Collector Purification
+  zh: 收藏家之纯化
+  in:
+  - item
+  out:
+  - number
+  cost: 0
+  desc: 测量物品的稀有度，返回为数，值越大越稀有。魔咒等特殊性质可能会提升物品的稀有度。
+item_variant:
+  en: Glamour Purification
+  zh: 魅力之纯化
+  in:
+  - item
+  out:
+  - number
+  cost: 0
+  desc: 如果物品会受到施法者之魅力的影响，则返回其当前外形对应的索引；否则返回 Null。
+item_variant_max:
+  en: Glamour Purification II
+  zh: 魅力之纯化，第二型
+  in:
+  - item
+  out:
+  - number
+  cost: 0
+  desc: 如果物品会受到施法者之魅力的影响，则返回其可变化的外形总数；否则返回 Null。
+media_max_stack:
+  en: Potential Purification
+  zh: 潜能之纯化
+  in:
+  - item
+  out:
+  - number/null
+  cost: 0
+  desc: 接受一个物品实体，若其无法存储媒质，返回 Null；否则返回其媒质存储上限。
+painting_variant:
+  en: Artistic Purification
+  zh: 艺术之纯化
+  in:
+  - entity
+  out:
+  - identifier
+  cost: 0
+  desc: 返回画的类型。
+pet_owner:
+  en: Adoration Purification
+  zh: 挚宠之纯化
+  in:
+  - entity
+  out:
+  - entity/null
+  cost: 0
+  desc: 检验玩家是否驯服了所给动物，若未驯服或玩家在影响范围之外，则返回 Null。
+piercing_raycast:
+  en: Railgun Exaltation
+  zh: 轨道炮之提整
+  in:
+  - vec
+  - vec
+  - id
+  out:
+  - vec/null
+  cost: 0
+  desc: 与弓箭手之馏化类似，但会额外接受一个标识。在抵达标识对应的方块前，此操作会无视其他方块。
+piercing_surface_raycast:
+  en: Laser Exaltation
+  zh: 激光之提整
+  in:
+  - vec
+  - vec
+  - id
+  out:
+  - vec/null
+  cost: 0
+  desc: 与建筑师之馏化类似，但会额外接受一个标识。在抵达标识对应的方块前，此操作会无视其他方块。
+query_blockstate:
+  en: Facet Distillation
+  zh: 侧征之馏化
+  in:
+  - vector
+  - identifier
+  out:
+  - any
+  cost: 0
+  desc: 接收一个方块和一个侧征，返回该侧征的值。
+read_book:
+  en: Reading Purification
+  zh: 阅读之纯化
+  in:
+  - item
+  out:
+  - list of text
+  cost: 0
+  desc: 将书中记载组为文本列表返回；如所给参数不是书，则返回 Null。
+shooter:
+  en: Shooter Purification
+  zh: 射手之纯化
+  in:
+  - entity
+  out:
+  - entity/null
+  cost: 0
+  desc: 返回所给弹射物实体的发射者，若无发射者或不是弹射物，则返回 Null。如果发射者在我影响范围之外，也会返回 Null。
+split_text:
+  en: Glyph Purification
+  zh: 字符之纯化
+  in:
+  - text
+  out:
+  - list
+  cost: 0
+  desc: 将文本 iota 拆分成各个字符。
+text_bold:
+  en: Gothic Gambit
+  zh: 哥特式之策略
+  in:
+  - text
+  - boolean
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本，设置其是否为粗体。
+text_color:
+  en: Lumière Gambit
+  zh: 卢米埃尔之策略
+  in:
+  - text
+  - vector
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本 iota 和一个颜色；颜色由各分量为 0 到 1 的向量定义。返回设置为该颜色的文本。
+text_italics:
+  en: Manutius' Gambit
+  zh: 马努提乌斯之策略
+  in:
+  - text
+  - boolean
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本，设置其是否为斜体。
+text_obfuscated:
+  en: Censor's Gambit
+  zh: 屏蔽之策略
+  in:
+  - text
+  - boolean
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本，设置其是否显示为随机文本。
+text_strikethrough:
+  en: Editor's Gambit
+  zh: 编辑员之策略
+  in:
+  - text
+  - boolean
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本，设置其是否有删除线。
+text_underline:
+  en: Notetaker's Gambit
+  zh: 记录员之策略
+  in:
+  - text
+  - boolean
+  out:
+  - text
+  cost: 0
+  desc: 接受一个文本，设置其是否有下划线。
+theodolite:
+  en: Theodolite's Purification
+  zh: 经纬仪之纯化
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 类似照准仪之纯化，但返回向量并不指向实体的视线，而是自其头部指向上方。
+villager_level:
+  en: Tier Purification
+  zh: 职级之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回代表村民技艺功底和精通程度的数。
+villager_profession:
+  en: Professional Purification
+  zh: 职业之纯化
+  in:
+  - entity
+  out:
+  - identifier
+  cost: 0
+  desc: 将村民的职业返回为标识。
+villager_type:
+  en: Culture Purification
+  zh: 文化之纯化
+  in:
+  - entity
+  out:
+  - identifier
+  cost: 0
+  desc: 返回村民生长环境的文化类别，如沙漠、针叶林等。

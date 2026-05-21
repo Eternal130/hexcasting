@@ -1,0 +1,65 @@
+concrete_drier:
+  en: Concrete Drier
+  zh: 混凝土干燥器
+  in:
+  - vector
+  cost: 0
+  desc: 从目标混凝土块中提取水分，将其还原成混凝土粉末。如果目标不是混凝土，则会发生意外。需要十分之一撮紫水晶粉末。
+enlightener:
+  en: Enlighten
+  zh: 启迪
+  in:
+  - entity
+  cost: 0
+  desc: 目标将获得启迪。此奇迹仅需一块紫水晶碎片。仅对盔甲架有效。
+get_offline:
+  en: Waitlist's Reflection
+  zh: 候补名单之精思
+  out:
+  - player?
+  cost: 0
+  desc: 返回一个随机离线玩家的引用。免费。
+get_origin:
+  en: Originality's Reflection
+  zh: 原创性之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回我施放此法术的世界的起源。免费。
+get_self:
+  en: Metafold's Reflection
+  zh: 元折叠之精思
+  out:
+  - pattern
+  cost: 0
+  desc: |-
+    返回此法术图案。免费。
+    奇怪的是，我的耳朵里传来一阵微弱的嗡嗡声：也许它的发明者喜欢蜜蜂。
+get_veni:
+  en: Vici
+  zh: Vici
+  out:
+  - pattern
+  cost: 0
+  desc: 返回 Veni。免费。
+get_vici:
+  en: Vidi
+  zh: Vidi
+  out:
+  - pattern
+  cost: 0
+  desc: 返回 Vici。免费。
+get_vidi:
+  en: Veni
+  zh: Veni
+  out:
+  - pattern
+  cost: 0
+  desc: 返回 Vidi。免费。
+touch_grass:
+  en: Touch Grass
+  zh: 触摸草地
+  in:
+  - player
+  cost: 0
+  desc: 迅速让我与自然接触。10个充能紫水晶 是此壮举的价格。

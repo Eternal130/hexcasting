@@ -1,0 +1,19 @@
+listkeys:
+  en: Key Purification
+  zh: 键之纯化
+  in:
+  - entity | vec
+  out:
+  - '[string]'
+  cost: 0
+  desc: 获取给定方块或实体的所有可用键。
+readnbt:
+  en: Value Distillation
+  zh: 值之馏化
+  in:
+  - entity | vec
+  - string
+  out:
+  - string
+  cost: 0
+  desc: 读取给定实体或方块中给定键的“NBT”值。使用的时候需要万分小心，自然有可能会返回太多信息，以至于招致事故。

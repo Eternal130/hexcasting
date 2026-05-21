@@ -1,0 +1,30 @@
+get_age:
+  en: Cron's Purification
+  zh: 克朗的净化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回目标的年龄（以游戏刻为单位）。负值表示距离成年还有一段时间，正值表示繁殖冷却时间。如果目标没有常规年龄，则返回 null。
+greater_pregxxy:
+  en: Greater Breed
+  zh: 超凡生育
+  in:
+  - entity
+  cost: 0
+  desc: 立即杀死目标，将其物质和媒质分裂成两个子代。没有后代的生物会凝结成媒质。无生命实体会使法术失效。
+nurture:
+  en: Nurture
+  zh: 催生
+  in:
+  - entity
+  cost: 0
+  desc: 加速目标成长，如同喂食了合适的食物。消耗 2 个紫水晶粉。对完全成熟的目标无害，甚至毫无意义。
+pregxxy:
+  en: Breed
+  zh: 生育
+  in:
+  - entity
+  cost: 0
+  desc: 使目标进入繁殖状态。如果对无法繁殖的生物使用，则会出错。消耗​​大约一个 紫水晶碎片。

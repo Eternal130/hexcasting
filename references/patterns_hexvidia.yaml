@@ -1,0 +1,10 @@
+hexxy_intelligence_hallucinations:
+  en: Hexxy Generate
+  zh: Hexxy 生成
+  in:
+  - any
+  - vector
+  out:
+  - pattern
+  cost: 0
+  desc: 只需付出以下极低的价格：1. 任何微量元素！2. 一吨水（没错，就是一吨！）以及 12 个肾脏，你就能创造一个全新的、前所未见的、绝非抄袭的图案！

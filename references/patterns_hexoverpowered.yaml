@@ -1,0 +1,74 @@
+factor_cut:
+  en: Factor Cut
+  zh: 因数切割
+  in:
+  - living | living
+  - int
+  out:
+  - int
+  cost: 0
+  desc: |-
+    将敌人的生命值视为整数，使用输入整数进行因数分解，质因数拥有更高效率。
+    用法1：living -> int 读取实体生命值等效的待分解正整数；...
+get_personal_media:
+  en: Mana Reflection
+  zh: 法力之精思
+  out:
+  - num
+  cost: 0
+  desc: 获取我的个人媒质条中有多少媒质（以 0.0001 粉为单位）。
+get_personal_media_max:
+  en: Arcane Reflection
+  zh: 奥术之精思
+  out:
+  - num
+  cost: 0
+  desc: 获取我的个人媒质条最多可容纳多少媒质（以 0.0001 粉为单位）。
+mind_env/running_code:
+  en: Delay's Reflection
+  zh: 拖延之精思
+  out:
+  - list/null
+  cost: 0
+  desc: 获取当前环境上一次延时执行的图案列表。
+mind_env/schedule:
+  en: Delay's Gambit
+  zh: 拖延之策略
+  in:
+  - list
+  - num
+  cost: 0
+  desc: 将给定iota列表延迟给定时间（tick数）后执行；每种执行途径同时最多只能有一个延时，发起新延时将取消已有延时动作。若延时不大于0，则法术将立刻执行。
+mind_patterns:
+  en: Snapshot Reflection
+  zh: 象形之精思
+  out:
+  - list
+  cost: 0
+  desc: 获取当前法杖画布内所有图案列表，按绘制先后顺序返回。
+mind_stack/pop:
+  en: Brain-Out Gambit
+  zh: 出脑之策略
+  out:
+  - any
+  cost: 0
+  desc: 弹出玩家法杖空间栈顶的元素，放入当前栈顶。
+mind_stack/push:
+  en: Brain-In Gambit
+  zh: 入脑之策略
+  in:
+  - any
+  cost: 0
+  desc: 弹出当前栈顶的元素，放入玩家法杖空间栈顶。
+mind_stack/size:
+  en: Brain Depth's Reflection
+  zh: 脑深之精思
+  out:
+  - num
+  cost: 0
+  desc: 获取玩家法杖空间栈的元素总数。
+yjsp_media:
+  en: YJSP's Charge Media
+  zh: 沼气驱动
+  cost: 0
+  desc: 充能当前施法环境至等量于114514紫水晶粉的媒质。

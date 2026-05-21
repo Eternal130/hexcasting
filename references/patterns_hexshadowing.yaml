@@ -1,0 +1,8 @@
+shadow_item:
+  en: Shadow Item
+  zh: 影子物品
+  in:
+  - entity
+  - entity
+  cost: 0
+  desc: 在两个物品实体间建立影子链接。消耗大约 5 个充能紫水晶。

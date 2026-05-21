@@ -1,0 +1,360 @@
+cancelflight:
+  en: Terminate Flight
+  zh: 终止飞行
+  cost: 1000
+  desc: 去除当前的飞行能力，消耗 1/10 个紫水晶粉。在同一刻施放新的飞行法术可继续飞行，可借此更改参数。
+clearrevealcost:
+  en: Postman's Gambit II
+  zh: 邮递员之策略，第二型
+  cost: 1000
+  desc: 重置通过邮递员之策略向我发送信息的消耗，也即 1/10 个紫水晶粉。消耗 1/10 个紫水晶粉。
+collisionprobe:
+  en: Clearance Purification
+  zh: 空域之纯化
+  in:
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 接受一个向量，并检查该向量是否在该位置方块的内部或边缘。似乎与我在意识中见到的方框有所关联。
+dismount:
+  en: Dismount
+  zh: 离座
+  cost: 100
+  desc: 让我从施法时骑乘的实体上离开。消耗 1/100 个紫水晶粉。
+filteredentityraycast:
+  en: Scout's Exaltation
+  zh: 侦查员之提整
+  in:
+  - '[type]'
+  - vec
+  - vec
+  out:
+  - entity | NULL
+  cost: 200
+  desc: 与侦查员之馏化类似，但能够接受一个实体类型 iota 列表。类型不在该列表内的实体会被忽略。消耗的媒质量略多于上文所提图案的“极少量”。
+gaussianrand:
+  en: Entropy Reflection II
+  zh: 熵之精思，第二型
+  out:
+  - num
+  cost: 0
+  desc: 返回 0 与 1 之间的随机数，服从正态分布，其均值为 0，标准差为 1。
+getabsorption:
+  en: Ablation Purification
+  zh: 销蚀之纯化
+  in:
+  - entity
+  out:
+  - num
+  cost: 0
+  desc: 接受一个活体实体，并返回其在生命值受影响前能吸收的伤害量。
+getbystatus:
+  en: 'Zone Exaltation: Status'
+  zh: 区域之提整：状态
+  in:
+  - status
+  - vec
+  - num
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 接受一个状态效果，一个向量和一个数（n），返回该位置给定距离范围（n）内所有带有给定状态效果生物的列表。
+getbystatusinverse:
+  en: 'Zone Exaltation: Not-Status'
+  zh: 区域之提整：非状态
+  in:
+  - status
+  - vec
+  - num
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 接受一个状态效果，一个向量和一个数（n），返回该位置给定距离范围（n）内所有无给定状态效果生物的列表。
+getbystatussingle:
+  en: 'Entity Distillation: Status'
+  zh: 实体之馏化：状态
+  in:
+  - status
+  - vector
+  out:
+  - entity | NULL
+  cost: 0
+  desc: 接受一个状态效果和一个向量，并返回该处带有该状态效果的实体。
+getdurabilitymainhand:
+  en: Menderbug's Reflection
+  zh: 维修虫之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回我另一只手中物品在损毁前还能使用的次数，会影响耐久度使用的效果不计。
+getdurabilityoffhand:
+  en: Menderbug's Reflection II
+  zh: 维修虫之精思，第二型
+  out:
+  - num
+  cost: 0
+  desc: 和前页图案类似，但它会以施法用手中的物品为目标。最适合配合各种形式的延迟施法使用。
+getflight/remaining:
+  en: Aviator's Purification III
+  zh: 飞行员之纯化，第三型
+  in:
+  - player
+  out:
+  - num | null
+  cost: 0
+  desc: 返回目标距其飞行法术结束的量度，返回值的意义可变。可以是距飞行界限的距离，也可以是剩余的飞行秒数。
+getflight/type:
+  en: Aviator's Purification II
+  zh: 飞行员之纯化，第二型
+  in:
+  - player
+  out:
+  - bool | null
+  cost: 0
+  desc: 如果目标处于隐士之飞行影响下，返回 True；如果处于旅者之飞行影响下，返回 False；两者都不适用返回 Null。
+getiotasize:
+  en: Flock's Purification
+  zh: 群体之纯化
+  out:
+  - num
+  cost: 0
+  desc: 接受任意 iota，返回其总大小。
+getmount:
+  en: Equestrian Purification II
+  zh: 马术师之纯化，第二型
+  in:
+  - entity
+  out:
+  - entity
+  cost: 0
+  desc: 接受一个实体，返回其所骑乘的实体。
+getproperties:
+  en: State Purification
+  zh: 状态之纯化
+  in:
+  - vec
+  out:
+  - '[string]'
+  cost: 0
+  desc: 接受一个向量，以字符串列表形式返回该位置处方块各状态值。
+getpropertyvalue:
+  en: State Distillation
+  zh: 状态之馏化
+  in:
+  - vec
+  - string
+  out:
+  - bool|num|vec|string
+  cost: 0
+  desc: 接受一个向量和一个字符串，以该字符串为键返回目标方块的对应状态值；若无对应值则返回 Null。
+getrevealcost:
+  en: Postage Purification
+  zh: 邮递员之纯化
+  in:
+  - Player
+  out:
+  - num
+  cost: 0
+  desc: 接受一个玩家，返回紫水晶粉的数量，对应通过邮递员之策略向其发送信息的消耗，范围在 1/10 个到 10 个之间。
+getrider:
+  en: Equestrian Purification
+  zh: 马术师之纯化
+  in:
+  - entity
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 接受一个实体，返回在该实体上方落座的实体列表。
+getstacksizedeep:
+  en: Flock's Reflection II
+  zh: 群体之精思，第二型
+  out:
+  - num
+  cost: 0
+  desc: 返回我栈中所有 iota 的总大小，类列表 iota 中的各元素会拆出计算。若返回的数达到 1024，那么整个栈都将变为垃圾。
+getstatus:
+  en: Apothecary's Purification
+  zh: 药师之纯化
+  in:
+  - entity
+  out:
+  - '[status]'
+  cost: 0
+  desc: 接受一个生物，并返回目标当前所有效果组成的列表 iota。
+getstatuscategory:
+  en: Apothecary's Purification II
+  zh: 药师之纯化，第二型
+  in:
+  - status
+  out:
+  - num
+  cost: 0
+  desc: 接受一个状态效果，并根据该效果对生物产生正面、负面，或中性影响返回一个数。
+getstatusduration:
+  en: Pharmacist's Distillation
+  zh: 药剂师之馏化
+  in:
+  - entity
+  - status
+  out:
+  - num
+  cost: 0
+  desc: 接受一个实体和一个状态效果，并返回目标身上所给状态效果的持续时间，以秒计。
+getstatuslevel:
+  en: Pharmacist's Dstln. II
+  zh: 药剂师之馏化，第二型
+  in:
+  - entity
+  - status
+  out:
+  - num
+  cost: 0
+  desc: 接受一个实体和一个状态效果，并返回目标身上所给状态效果的强度。
+hash:
+  en: Hashing Purification
+  zh: 哈希之纯化
+  in:
+  - any
+  out:
+  - hash
+  cost: 0
+  desc: 接受任意 iota，转换成哈希值。
+hashbits:
+  en: undocumented hash-to-numbers pattern
+  zh: 未记录的哈希至数转换图案
+  cost: 0
+  desc: ''
+invisibility:
+  en: Hidden Sun's Zenith
+  zh: 隐阳当空
+  in:
+  - entity
+  - num
+  cost: 0
+  desc: 和其他天顶法术功能类似，给予隐形，每 3 秒持续时间消耗 1 个紫水晶粉。
+magearmor:
+  en: Instant Aegis
+  zh: 瞬时庇护
+  in:
+  - player
+  - num
+  - num
+  - status
+  - num
+  cost: 0
+  desc: 接受作为盔甲接收方的玩家，盔甲的耐久度，盔甲的护甲值（最多为 10），施加的状态效果，状态效果的等级。最后两个参数可用其他类型的 iota 代替，此时这两个参数会被忽略。
+networkindex:
+  en: Routing Distillation
+  zh: 路由之馏化
+  in:
+  - linkable
+  - iota
+  out:
+  - vec
+  cost: 5000
+  desc: 接受用于访问网络的可链接事物，以及任意 iota。如果网络中有继链器毗邻网络路由索引，且索引中存有同一 iota，则返回该继链器的位置。消耗 1/2
+    个紫水晶粉。
+networkscan:
+  en: Network Distillation
+  zh: 网络之馏化
+  in:
+  - linkable
+  - num
+  out:
+  - '[linkable]'
+  cost: 1250
+  desc: 递归扫描与输入端可链接事物相连的链接网络，最大深度为所给数（最高为 32），并返回所有可链接事物组成的列表。消耗极少量媒质。
+networktp:
+  en: Network Gateway
+  zh: 网络门径
+  in:
+  - entity
+  - linkable
+  - vec
+  cost: 0
+  desc: 接受需传送的实体，用于访问网络的可链接事物，以及目的地。如果实体位于所给可链接事物 8 格之内，且距目的地 4 格之内存在网络节点，则实体会被传送。消耗量由被传送实体的类型决定。
+'no':
+  en: 'No'
+  zh: 不
+  cost: 0
+  desc: ''
+paintconjured:
+  en: Externalize Pigment
+  zh: 外化染色剂
+  in:
+  - Vector
+  - itemtype
+  cost: 0
+  desc: 接受一个向量与代表染色剂的物品类型。如果目标为我自己的方块，消耗极少量媒质；否则消耗 1 个紫水晶粉。
+particleburst:
+  en: Particle Burst
+  zh: 粒子迸发
+  in:
+  - vec
+  - vec
+  - num
+  - num
+  cost: 100
+  desc: 接受两个向量和两个数，并由其触发一束粒子。消耗极少量媒质。
+readframerotation:
+  en: Decorator's Purification
+  zh: 装潢师之纯化
+  in:
+  - item frame
+  out:
+  - number
+  cost: 0
+  desc: 接受一个物品展示框实体，并返回其中物品的朝向，值必然在 0 到 7 之间。
+removestatus:
+  en: Cleanse Status
+  zh: 清除状态
+  in:
+  - entity
+  - status
+  cost: 0
+  desc: 接受一个实体和一个状态效果，并移除该实体身上的所给状态效果。消耗由效果自身的伤害性、强度、剩余持续时间决定。
+repair:
+  en: Induce Mending
+  zh: 咒感修补
+  in:
+  - entity
+  cost: 0
+  desc: 接受自然包含媒质的物品实体，用其修复我另一只手中的工具。
+revealtoother:
+  en: Postman's Gambit
+  zh: 邮递员之策略
+  in:
+  - Player
+  - any
+  cost: 0
+  desc: 接受一个玩家和一个长度少于 256 个字符的 iota，并向所给玩家展示该 iota，如同他们来施放揭示一般；同时也告诉他们信息的发送者。消耗与给定玩家上一次作为此法术目标后经过的时间成反比例。
+ridewisp:
+  en: Ride Wisp
+  zh: 骑乘咒灵
+  in:
+  - wisp
+  cost: 50000
+  desc: 接受一个属于我的咒灵或游走咒灵，并像乘坐矿车一样坐到其上。我必须处于咒灵的影响范围内，或距游走咒灵 4 格以内。消耗 1 个紫水晶碎片。
+setframerotation:
+  en: Decorator's Gambit
+  zh: 装潢师之策略
+  in:
+  - item frame
+  - number
+  cost: 1000
+  desc: 接受一个物品展示框实体与一个 0 到 7 的整数，并将物品朝向设置为该数。消耗极少量媒质。
+thothcount:
+  en: Seshat's Reflection
+  zh: 塞莎特之精思
+  out:
+  - num
+  cost: 0
+  desc: 返回塞莎特之策略可访问的 iota 数目。在托特之策略外部使用会返回 -1。
+thothyoink:
+  en: Seshat's Gambit
+  zh: 塞莎特之策略
+  out:
+  - any | null
+  cost: 0
+  desc: 从累积栈中弹出一个 iota 并压入当前栈。在托特之策略外部使用会招致事故。

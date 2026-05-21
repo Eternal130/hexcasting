@@ -1,0 +1,51 @@
+dismount:
+  en: Dismount Entity
+  zh: 卸下实体
+  in:
+  - entity
+  cost: 0
+  desc: 使得实体停止骑乘其坐骑。消耗大约 1 个紫水晶粉，对自己施放则仅消耗极少量媒质（但为什么要这么做）。
+getmt:
+  en: Rider's Purification
+  zh: 骑手之纯化
+  in:
+  - entity
+  out:
+  - entity | null
+  cost: 0
+  desc: 返回所给实体的坐骑。若该实体未在骑乘，则返回 Null。
+getpsgr:
+  en: Jockey's Purification
+  zh: 骑士之纯化
+  in:
+  - entity
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 返回所给实体的乘客实体列表。
+isdrvr:
+  en: Driver's Purification
+  zh: 司机之纯化
+  in:
+  - entity
+  out:
+  - bool | null
+  cost: 0
+  desc: 检验所给实体是否是其载具的“司机”。若该实体未搭乘载具，则返回 Null。
+mount:
+  en: Mount Entity
+  zh: 落座实体
+  in:
+  - entity
+  - entity
+  cost: 0
+  desc: 使得一个实体骑乘另一个实体。若栈顶是非玩家实体，消耗大约 2 个紫水晶粉；若是我自己，消耗 1 个；若是其他玩家，消耗大约 1 个紫水晶碎片。
+range:
+  en: Inclining Purification
+  zh: 上坡之纯化
+  in:
+  - int
+  out:
+  - '[int]'
+  cost: 0
+  desc: 返回小于所给数的所有非负整数组成的列表。所给数小于 0 会招致事故。

@@ -1,0 +1,48 @@
+infusion:
+  en: Infuse Will
+  zh: 融注意志
+  in:
+  - pattern
+  out:
+  - pattern
+  cost: 0
+  desc: |-
+    接受一个图案，并以此生成一个无法手动绘制的、因人而异的图案。
+    似乎会给予某些法术更多能量。
+normal:
+  en: Normals reflection
+  zh: 法向之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回法术环中媒质波所处石板的法向量。
+page/left:
+  en: Regress Gambit
+  zh: 页退之策略
+  cost: 0
+  desc: 将我所持的法术书向左翻一页。
+page/right:
+  en: Progress Gambit
+  zh: 页进之策略
+  cost: 0
+  desc: 将我所持的法术书向右翻一页。
+wave:
+  en: Wave Reflection
+  zh: 波之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回法术环中媒质波的未知。
+while:
+  en: Heket's Gambit
+  zh: 海奎特之策略
+  in:
+  - '[pattern]'
+  cost: 0
+  desc: 移除栈顶的图案列表。检视而不移除其下方的 iota，并运行被移除的图案列表，当且仅当占卜师之纯化会对被检视的 iota 返回 True。检视和运行会一直持续，直至被检视的
+    iota 不再返回 True。
+you_like_drinking_potions:
+  en: you_like_drinking_potions
+  zh: ''
+  cost: 0
+  desc: ''

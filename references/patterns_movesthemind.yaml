@@ -1,0 +1,108 @@
+create:
+  en: Summon Creature
+  zh: 召唤假人
+  in:
+  - vec
+  cost: 0
+  desc: 在给定位置指示假人出现。消耗 1 个充能紫水晶。
+destroy:
+  en: Banish Creature
+  zh: 驱除假人
+  in:
+  - player
+  cost: 0
+  desc: 驱除假人，让其消失，直至我再次召唤。消耗 1 个紫水晶碎片。
+move/attack:
+  en: 'Bid: Attack'
+  zh: 指示：攻击
+  in:
+  - player
+  - num
+  cost: 0
+  desc: 传入 0 会让其持续执行动作，如进食和三叉戟蓄力，攻击指示下则类似于挖掘。传入 -1，则使用或攻击一次即停止。
+move/drop:
+  en: 'Bid: Drop Item'
+  zh: 指示：丢下物品
+  in:
+  - player
+  cost: 0
+  desc: 指示假人丢下其主手持有的物品或物品组。甚至能让我手里的物品飞出去，这可太熟悉了。
+move/hotbar:
+  en: 'Bid: Select Toolbar'
+  zh: 指示：选择快捷栏
+  in:
+  - player
+  - num
+  cost: 0
+  desc: 接受一个 1 到 9 的数，包括 1 和 9，并指示假人选择其快捷栏中该槽位。对我也有效，但可能会打断绘制图案等事情。
+move/jump:
+  en: 'Bid: Jumping'
+  zh: 指示：跳跃
+  in:
+  - player
+  cost: 0
+  desc: 指示假人跳跃。对我自己也有效。
+move/look:
+  en: 'Bid: Looking'
+  zh: 指示：目视
+  in:
+  - player
+  - vec
+  cost: 0
+  desc: 指示假人看向某个方向。向量长度随意。在自然看来似乎对我自己也有效，不过我实际没有感受到或看见任何变化。
+move/sneak:
+  en: 'Bid: Sneaking'
+  zh: 指示：潜行
+  in:
+  - player
+  - bool
+  cost: 0
+  desc: 接受一个布尔值，指示假人开始或结束潜行。似乎对我自己也有效，只不过马上我的突触就会反应过来，让其失效。也许可以和其他指示配合？
+move/sprint:
+  en: 'Bid: Sprinting'
+  zh: 指示：疾跑
+  in:
+  - player
+  - bool
+  cost: 0
+  desc: 和前页图案一样，区别在于切换疾跑与否。假人站立不动时也会产生疾跑粒子，以表明其意图。
+move/stopall:
+  en: Halt Creature
+  zh: 暂停假人
+  in:
+  - player
+  cost: 0
+  desc: 一个重要的信号！停止假人手上的工作，持续性或是一次性工作均可。它无需消耗媒质，是前页消耗规则的特例。
+move/strafe:
+  en: 'Bid: Strafing'
+  zh: 指示：挪移
+  in:
+  - player
+  - num
+  cost: 0
+  desc: 和前页图案一样，区别在于朝左右移动。传入 1 为向左，-1 为向右。
+move/swap_hands:
+  en: 'Bid: Swap Hands'
+  zh: 指示：换手
+  in:
+  - player
+  cost: 0
+  desc: 指示假人将主手物品换至副手，反过来也行。和之前的一样，对我也有效。
+move/use:
+  en: 'Bid: Use Item'
+  zh: 指示：使用物品
+  in:
+  - player
+  - num
+  cost: 0
+  desc: |-
+    这对图案有意思。它们可让假人按所给间隔使用手持物品或用它攻击，间隔以 1/20 秒计。
+    两者对我都有效，但前者的效果比较奇怪。
+move/walk:
+  en: 'Bid: Walking'
+  zh: 指示：行走
+  in:
+  - player
+  - num
+  cost: 0
+  desc: 指示假人朝其面向的方向行走。传入 1 为向前，-1 为向后。有意思的是，传入 0 会让它停下，就好像让它暂停了一样。

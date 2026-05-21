@@ -1,0 +1,355 @@
+activateroottable:
+  en: Activate Infusion Table
+  zh: 激活融合祭坛
+  in:
+  - vec3
+  cost: 0
+  desc: 接受一个三维向量，然后会激活融合祭坛——它会施放前方 iota 容器中存储的图案列表。
+adddict:
+  en: Conflation Distillation
+  zh: 合表之馏化
+  in:
+  - dict
+  - dict
+  out:
+  - dict
+  cost: 0
+  desc: 移除两个字典，返回两者各元素合并得到的字典。
+appenddict:
+  en: Layer Distillation
+  zh: 层叠之馏化
+  in:
+  - dict
+  - any
+  - any
+  out:
+  - dict
+  cost: 0
+  desc: 移除一个字典和两个 iota，将两 iota 组成的键值对（第一个为键，第二个为值）加入字典，而后返回处理后的字典。
+castitemspell:
+  en: Automaton's Gambit
+  zh: 自动机之策略
+  in:
+  - num
+  cost: 0
+  desc: 让给定槽位中的物品以其自身 iota 施法。
+castitemwithspell:
+  en: Artificer's Gambit
+  zh: 技师之策略
+  in:
+  - num
+  - list
+  cost: 0
+  desc: 让给定槽位中的物品以所给 iota 列表施法。
+chargealtar:
+  en: Charge Infusion Table
+  zh: 融合祭坛充能
+  in:
+  - vec3
+  - entity
+  cost: 0
+  desc: 接受一个三维向量和一个物品实体，然后会根据物品实体中存储的媒质量对融合祭坛进行充能。
+chest/read:
+  en: Corsetier's Reflection
+  zh: 束腰匠之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取我上身槽物品中的主 iota 并返回。
+chest/readable:
+  en: Corsetier's Inspection
+  zh: 束腰匠之考察
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若上身槽物品可读，则返回 True；否则返回 False。
+chest/write:
+  en: Corsetier's Gambit
+  zh: 束腰匠之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，将其写入上身槽物品。
+chest/writeable:
+  en: Corsetier's Validation
+  zh: 束腰匠之校验
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若上身槽物品可写，则返回 True；否则返回 False。
+containerpos:
+  en: Container's Reflection
+  zh: 容器之精思
+  out:
+  - vec3
+  cost: 0
+  desc: 这个法术相当独特，而且在文献中被提及了很多次。它会返回施法方块的位置，或施法物品所处的位置。
+emptydict:
+  en: Uncharted Reflection
+  zh: 空章之精思
+  out:
+  - dict
+  cost: 0
+  desc: 压入一个空字典。
+evokegraspingvines:
+  en: Evoke Grasping Vines
+  zh: 唤出擒困藤
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予一个效果，基本相当于困住目标。若目标移动，此效果即会造成伤害并令其缓慢。
+evokeleechingvines:
+  en: Evoke Leeching Vines
+  zh: 唤出汲血藤
+  in:
+  - entity
+  - number
+  - number
+  cost: 0
+  desc: 给予不断造成伤害的效果，和凋零效果类似。不过和让生命力凋零不同的是，这个法术会释放生命力（也许能在其他地方用到）。
+feet/read:
+  en: Cobbler's Reflection
+  zh: 制鞋匠之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取我足部槽物品中的主 iota 并返回。
+feet/readable:
+  en: Cobbler's Inspection
+  zh: 制鞋匠之考察
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若足部槽物品可读，则返回 True；否则返回 False。
+feet/write:
+  en: Cobbler's Gambit
+  zh: 制鞋匠之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，将其写入足部槽物品。
+feet/writeable:
+  en: Cobbler's Validation
+  zh: 制鞋匠之校验
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若足部槽物品可写，则返回 True；否则返回 False。
+getindexdict:
+  en: Locator's Distillation
+  zh: 定位器之馏化
+  in:
+  - dict
+  - any
+  out:
+  - any
+  cost: 0
+  desc: 移除一个字典和一个 iota，而后以该 iota 为键，返回字典中对应的值。
+getitemslot:
+  en: Stockkeeper's Gambit
+  zh: 仓库管理员之策略
+  out:
+  - num
+  cost: 0
+  desc: 返回当前施法物品的槽位。
+getkeys:
+  en: Keymaster's Exaltation
+  zh: 钥匙大师之提整
+  in:
+  - dict
+  out:
+  - list
+  cost: 0
+  desc: 移除一个字典，返回包含所有键的列表。
+head/read:
+  en: Milliner's Reflection
+  zh: 制帽匠之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取我头部槽物品中的主 iota 并返回。
+head/readable:
+  en: Milliner's Inspection
+  zh: 制帽匠之考察
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若头部槽物品可读，则返回 True；否则返回 False。
+head/write:
+  en: Milliner's Gambit
+  zh: 制帽匠之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，将其写入头部槽物品。
+head/writeable:
+  en: Milliner's Validation
+  zh: 制帽匠之校验
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若头部槽物品可写，则返回 True；否则返回 False。
+indexdict:
+  en: Charter's Gambit
+  zh: 宪章之策略
+  in:
+  - any
+  - any
+  out:
+  - dict
+  cost: 0
+  desc: 移除两个 iota，返回使用第一个 iota 为键、第二个 iota 为值的字典。
+infusioncrafting:
+  en: Infusion Crafting
+  zh: 融合合成
+  in:
+  - '[entity]|[item]'
+  cost: 0
+  desc: 接受一个实体列表，然后会尝试将它们融合到主要物品上。
+legs/read:
+  en: Greavesmith's Reflection
+  zh: 胫甲匠之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取我下身槽物品中的主 iota 并返回。
+legs/readable:
+  en: Greavesmith's Inspection
+  zh: 胫甲匠之考察
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若下身槽物品可读，则返回 True；否则返回 False。
+legs/write:
+  en: Greavesmith's Gambit
+  zh: 胫甲匠之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，将其写入下身槽物品。
+legs/writeable:
+  en: Greavesmith's Validation
+  zh: 胫甲匠之校验
+  out:
+  - bool
+  cost: 0
+  desc: 返回一个布尔值。若下身槽物品可写，则返回 True；否则返回 False。
+mediafyitem:
+  en: Mediafy
+  zh: 媒质化
+  in:
+  - entity
+  out:
+  - item
+  cost: 0
+  desc: 接受一个物品实体，将其解编入局部媒质，而后返回媒质化的物品。
+minorteleport:
+  en: Minor Teleport
+  zh: 次等传送
+  in:
+  - entity
+  - vec3
+  - num
+  cost: 0
+  desc: 根据所给 vec3 传送目标实体。偏移量越大，或所给数越小，引入的随机性就越多。
+randomizelist:
+  en: Mind Fog
+  zh: 意识蒙雾
+  in:
+  - list
+  - optional number
+  out:
+  - list
+  cost: 0
+  desc: 接受一个列表和一个可选的数，然后随机打乱列表内容的顺序，打乱程度可能受该数的限制。返回打乱后的列表。
+readcurrentsubiota:
+  en: Scriptor's Reflection
+  zh: 誊抄员之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取并返回其自身的副 iota。
+readsubiota:
+  en: Cryptographer's Reflection
+  zh: 密码学家之精思
+  out:
+  - any
+  cost: 0
+  desc: 读取另一只手中物品的副 iota 并返回。
+switchitem:
+  en: Organizer's Gambit
+  zh: 组织者之策略
+  in:
+  - num
+  - num
+  cost: 0
+  desc: 接受两个数作为槽位，而后互换两槽位的内容物。消耗大约 1/10 个紫水晶粉。
+thoughtclear:
+  en: thoughtclear
+  zh: ''
+  in:
+  - list
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 接受一个列表和一个正数，然后返回一个移除了每第 n 个元素的列表。
+thoughtclutter:
+  en: Thought Clutter
+  zh: 思维混杂
+  in:
+  - list
+  - number
+  - pattern/list
+  out:
+  - list
+  - numb/list
+  cost: 0
+  desc: 接受一个列表、一个正整数，以及一个单独的元素或一个元素列表。将原始列表中每第 n 个元素替换为所提供的元素。
+throwitem:
+  en: Stockkeeper's Expulsion
+  zh: 仓库管理员之抛投
+  in:
+  - num
+  cost: 0
+  desc: 丢出当前物品栏内所给槽位中的物品堆叠。
+translocation:
+  en: Translocation
+  zh: 换位
+  in:
+  - vec3
+  - vec3
+  - num
+  cost: 0
+  desc: 按照第二个向量的偏移量移动第一个向量处的方块。偏移量越大，或所给数越小，引入的随机性就越多。
+weaveitem:
+  en: Conjure
+  zh: 构筑
+  in:
+  - vec3
+  - item
+  cost: 0
+  desc: 在所给物质向量处编结一个物品实体。
+whiletrueloop:
+  en: Sisyphus' Gambit
+  zh: 西西弗斯之策略
+  in:
+  - '[pattern]'
+  cost: 0
+  desc: 运行一个图案列表，若模拟得到的栈顶部有 True，则再次施放该图案列表。
+writecurrentsubiota:
+  en: Scriptor's Gambit
+  zh: 誊抄员之策略
+  in:
+  - any
+  cost: 0
+  desc: 将所给 iota 写入其自身副 iota。
+writesubiota:
+  en: Cryptographer's Gambit
+  zh: 密码学家之策略
+  in:
+  - any
+  cost: 0
+  desc: 移除栈顶 iota，将其作为副 iota 写入另一只手中的物品。

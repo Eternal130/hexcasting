@@ -1,0 +1,62 @@
+busy:
+  en: Operating Reflection
+  zh: 运作之精思
+  out:
+  - list of text iotas
+  cost: 0
+  desc: 返回所有磁带的标签组成的列表。
+dequeue:
+  en: Dequeue
+  zh: 出队列
+  in:
+  - pattern
+  cost: 0
+  desc: 终止所给标签对应的磁带，让其进入空闲状态，并取消其中咒术。
+enqueue:
+  en: Enqueue
+  zh: 入队列
+  in:
+  - list
+  - number
+  out:
+  - text
+  cost: 0
+  desc: 令一个咒术入队列，并在所给数个 1/20 秒后施放。如可行，则继承对应磁带的标签；否则随机生成一个图案。法术会返回该图案。
+foretell:
+  en: Oracle Purification
+  zh: 先知之纯化
+  in:
+  - text
+  out:
+  - null/number
+  cost: 0
+  desc: 返回所给标签对应的磁带会在多少个 1/20 秒后施放；若无此类磁带，返回 Null。
+inspect:
+  en: Program Distillation
+  zh: 程序之馏化
+  in:
+  - player
+  - text
+  out:
+  - boolean
+  cost: 0
+  desc: 检验所给玩家是否拥有以所给标签的磁带。
+killall:
+  en: Disqueue
+  zh: 终止队列
+  cost: 0
+  desc: 终止所有磁带。很适合给那些和衔尾蛇一样的咒术用：两个互相激活的磁带无法以常规手段出队列。
+self:
+  en: State Reflection
+  zh: 状态之精思
+  out:
+  - null/text
+  cost: 0
+  desc: 返回当前咒术所在磁带的标签。若不在磁带中运行，则返回 Null。
+specs:
+  en: Threading Reflection
+  zh: 线程之精思
+  out:
+  - number
+  cost: 0
+  desc: 返回我意识中当前的磁带总数。

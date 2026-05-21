@@ -1,0 +1,59 @@
+capsule/has_entity:
+  en: Ketchum's Reflection
+  zh: 小智之精思
+  out:
+  - bool
+  cost: 0
+  desc: 检验另一只手中的实体胶囊内有无实体。
+contain:
+  en: Encapsulate
+  zh: 胶囊捕获
+  in:
+  - entity
+  cost: 0
+  desc: 从栈中获取一个实体，并将其存入实体胶囊。目标实体每有 1 点生命值消耗 1 个紫水晶粉。
+current_bullet:
+  en: Gunslinger's Reflection
+  zh: 快枪手之精思
+  out:
+  - num
+  cost: 0
+  desc: 获取枪械的当前弹槽。
+expose_mind:
+  en: Expose Mind
+  zh: 开放意识
+  in:
+  - entity
+  cost: 50000
+  desc: 令实体的意识对外开放，击杀该实体时可用意识之瓶收集其意识。消耗 1 个紫水晶碎片。
+get_bullet:
+  en: Colt's Reflection
+  zh: 柯尔特之精思
+  out:
+  - entity
+  cost: 0
+  desc: 获取施放当前咒术的术弹的引用 iota。
+next_bullet:
+  en: Gunslinger's Prog.
+  zh: 快枪手之进转
+  cost: 0
+  desc: 循环切换至枪中后一术弹。
+previous_bullet:
+  en: Gunslinger's Regr.
+  zh: 快枪手之退转
+  cost: 0
+  desc: 循环切换至枪中前一术弹。
+release:
+  en: Deploy
+  zh: 胶囊释放
+  in:
+  - vec
+  cost: 50000
+  desc: 从栈中获取一个位置向量，并将实体胶囊中的实体释放到该处。消耗 1 个紫水晶碎片。
+roulette:
+  en: Gunslinger's Roulette
+  zh: 快枪手之轮转
+  in:
+  - num
+  cost: 0
+  desc: 循环切换 n 个弹槽。

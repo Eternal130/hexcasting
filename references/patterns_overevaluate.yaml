@@ -1,0 +1,192 @@
+apep:
+  en: Apep's Gambit
+  zh: 阿佩普之策略
+  in:
+  - pattern/list
+  - list
+  out:
+  - any
+  cost: 0
+  desc: 用第一个列表参数指定的咒术“折叠”/“fold”第二个列表或图案参数。
+atalanta:
+  en: Atalanta's Gambit
+  zh: 阿塔兰忒之策略
+  in:
+  - boolean
+  cost: 0
+  desc: 只应在托特之策略或西西弗斯之策略内部使用。若布尔值为 False，则跳过当前迭代剩余的部分，直接开始下一迭代。
+athena:
+  en: Athena's Gambit
+  zh: 雅典娜之策略
+  in:
+  - list of patterns
+  out:
+  - boolean
+  cost: 0
+  desc: 安全地施放一个图案列表，方式与赫尔墨斯之策略类似，并压入该列表有无招致事故。
+athena_log:
+  en: Athena's Reflection
+  zh: 雅典娜之精思
+  out:
+  - null/garbage/display
+  cost: 0
+  desc: 若未捕获到事故，则返回 Null。而若捕获到了，则返回一个特殊 iota，该 iota 只在世界中有对应的特殊力量时有实际意义。
+athena_print:
+  en: Athena's Revelation
+  zh: 雅典娜之揭示
+  cost: 0
+  desc: 揭示所处咒术内雅典娜之策略最后一次捕获到的事故。
+castor:
+  en: Castor's Gambit
+  zh: 卡斯托耳之策略
+  in:
+  - any
+  cost: 0
+  desc: 只应在托特之策略内部使用。详情见下一页。小心“钻研过深”事故。
+create_jumble:
+  en: Jumbling Gambit
+  zh: 理栈之策略
+  in:
+  - number
+  - list
+  out:
+  - jumble
+  cost: 0
+  desc: 使用参数数目和数列表创建理栈 iota。
+dissolve_jumble:
+  en: Jumbling Decomposition
+  zh: 理栈之分解
+  in:
+  - jumble
+  out:
+  - number
+  - list
+  cost: 0
+  desc: 将理栈 iota 拆回数和数列表。
+dup_many:
+  en: Dioscuri Gambit II
+  zh: 狄俄斯库里之策略，第二型
+  in:
+  - many
+  - number
+  out:
+  - many
+  cost: 0
+  desc: 接受一个数，并复制栈顶开始所给数个元素，保留顺序。
+hadamard:
+  en: Hadamard Distillation
+  zh: 阿达玛之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - vector
+  cost: 0
+  desc: 求向量的逐元素积。
+janus:
+  en: Janus' Gambit
+  zh: 雅努斯之策略
+  cost: 0
+  desc: 立即终止当前咒术，无视所有限制。
+maat:
+  en: Ma'at's Gambit
+  zh: 玛阿特之策略
+  in:
+  - boolean
+  - any
+  cost: 0
+  desc: 接受一个布尔值和任意 iota。若布尔值为 False，则产生消息为该 iota 名称的事故。
+pollux:
+  en: Pollux's Gambit
+  zh: 波吕克斯之策略
+  in:
+  - any
+  cost: 0
+  desc: 卡斯托耳之策略的兄弟图案，此图案会将新迭代置于所有迭代的末尾。同样有风险招致“钻研过深”事故。
+rotate_list:
+  en: Cycling Distillation
+  zh: 回换之馏化
+  in:
+  - list
+  - number
+  out:
+  - list
+  cost: 0
+  desc: 将列表中第一个元素移动到列表末尾，重复所给数次；若为负数，则反方向移动。
+sisyphus:
+  en: Sisyphus' Gambit
+  zh: 西西弗斯之策略
+  in:
+  - list
+  cost: 0
+  desc: 接受一个列表，并持续不断运行，直至遇到卡戎之策略或雅努斯之策略。
+snap_list:
+  en: Extirpating Gambit
+  zh: 根裂之策略
+  in:
+  - list
+  - number
+  out:
+  - list
+  - any
+  - list
+  cost: 0
+  desc: 将列表分割为三部分：所给下标之前的列表元素、下标处的元素，以及下标之后的元素。
+soroban_pop:
+  en: Soroban Gambit II
+  zh: 珠算之策略，第二型
+  cost: 0
+  desc: 移除珠算栈栈顶数。若珠算栈变为空，则补一项 0。
+soroban_push:
+  en: Soroban Gambit
+  zh: 珠算之策略
+  cost: 0
+  desc: 将所给整数压入珠算栈栈顶。
+soroban_retrieve:
+  en: Soroban Reflection
+  zh: 珠算之精思
+  out:
+  - number
+  cost: 0
+  desc: 压入珠算栈的栈顶整数，而后令其增加 1。
+swap_one_three:
+  en: Reflecting Gambit
+  zh: 反照之策略
+  in:
+  - any
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 反照栈顶三个 iota 的顺序，将 A, B, C 变为 C, B, A。相当于交换栈顶元素和栈顶往下第三元素。
+swap_two_three:
+  en: Bubbling Gambit
+  zh: 泡浮之策略
+  in:
+  - any
+  - any
+  - any
+  out:
+  - any
+  - any
+  - any
+  cost: 0
+  desc: 使得栈顶往下第三元素上浮过栈顶往下第二元素，相当于交换它们。
+themis:
+  en: Themis' Gambit
+  zh: 忒弥斯之策略
+  in:
+  - pattern/list
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 接受一个图案列表和一个列表，或单个图案与一个列表；在第二参数处运行第一参数，并排序结果，运行的过程与托特之策略类似。
+tutu:
+  en: Tutu's Gambit
+  zh: 图图之策略
+  cost: 0
+  desc: 什么都不会做。

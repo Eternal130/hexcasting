@@ -1,0 +1,109 @@
+get_sink_inv:
+  en: Sink Data
+  zh: 目的数据
+  in:
+  - conduit
+  out:
+  - '[view'
+  - '...]'
+  cost: 0
+  desc: 获取输流通路目的存储空间各槽位对应的视槽，组为列表返回。
+get_source_inv:
+  en: Source Data
+  zh: 来源数据
+  in:
+  - conduit
+  out:
+  - '[view'
+  - '...]'
+  cost: 0
+  desc: 获取输流通路来源存储空间各槽位对应的视槽，组为列表返回。
+get_view_amount:
+  en: 'View Prfn. : Amount'
+  zh: 视槽之纯化：数量
+  in:
+  - view
+  out:
+  - num
+  cost: 0
+  desc: 返回所给视槽中资源的量。
+get_view_capacity:
+  en: 'View Prfn. : Capacity'
+  zh: 视槽之纯化：容量
+  in:
+  - view
+  out:
+  - num
+  cost: 0
+  desc: 返回所给视槽中资源的最大容量。
+get_view_name:
+  en: 'View Prfn. : Name'
+  zh: 视槽之纯化：名称
+  in:
+  - view
+  out:
+  - string
+  cost: 0
+  desc: 返回所给视槽中资源的名称。
+make_conduit:
+  en: Create Conduit
+  zh: 创建输流
+  in:
+  - vec
+  - vec
+  - vec
+  - vec
+  out:
+  - conduit
+  cost: 3600000
+  desc: |-
+    接受来源存储空间的位置与输出面法向量，以及目的存储空间的位置和输入面法向量，依此创建一条输流通路。
+    无论通路有多长，创建都统一消耗 36 个充能紫水晶。
+send_item:
+  en: Send
+  zh: 输送
+  in:
+  - conduit
+  - num
+  cost: 0
+  desc: |-
+    令给定输流通路发出给定数量的物品。会使用找到的第一处资源。
+    在法术环中使用时无需消耗媒质。
+send_item_filt:
+  en: Metered Send
+  zh: 计量输送
+  in:
+  - conduit
+  - '[num'
+  - '...]'
+  cost: 0
+  desc: |-
+    尝试从各个槽位取出给定数量的资源发送。列表与存储空间的槽位数不符不会招致事故。
+    在法术环中使用时无需消耗媒质。
+slurp:
+  en: Slurp
+  zh: 纳物
+  in:
+  - conduit
+  cost: 0
+  desc: |-
+    从输流通路的来源取走一个物品实体，将其存入目标存储空间。同种方式还可用来取走一桶流体。
+    在法术环中使用时无需消耗媒质。
+spit:
+  en: Spit
+  zh: 吐物
+  in:
+  - conduit
+  cost: 0
+  desc: |-
+    取走来源存储空间中第一个存有事物的槽位的内容物，再投放到目标位置。同种方式还可用来倒出一桶流体。
+    在法术环中使用时无需消耗媒质。
+transplace:
+  en: Transplace
+  zh: 转位
+  in:
+  - conduit
+  cost: 0
+  desc: |-
+    将输流通路来源位置处的所有实体传送到目标位置。
+    在法术环中使用时无需消耗媒质，否则每传送 1 个实体消耗 1 个紫水晶碎片。

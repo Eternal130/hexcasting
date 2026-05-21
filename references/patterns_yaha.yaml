@@ -1,0 +1,71 @@
+anvil:
+  en: Conjure Anvil
+  zh: 构筑砧
+  in:
+  - vec
+  out:
+  - entity
+  cost: 0
+  desc: 构筑一个紫水晶砧，它会根据其速度造成伤害。伤害量不会超过 10 颗心。消耗 1 个充能紫水晶。会将其自身压栈。
+paper_plane:
+  en: Conjure Paper Plane
+  zh: 构筑纸飞机
+  in:
+  - vector
+  - entity
+  out:
+  - entity
+  cost: 0
+  desc: 召唤一个会缓慢飞向所给实体的弹射物，击中则造成 3 颗心的伤害。消耗 1 个紫水晶粉。会将纸飞机压栈。
+paper_plane_target:
+  en: Aima Purification
+  zh: 助瞄之纯化
+  in:
+  - entity
+  out:
+  - entity | null
+  cost: 0
+  desc: 返回纸飞机的目标，若没有则返回 Null。
+potion_to_item:
+  en: Pluck
+  zh: 截停
+  in:
+  - entity
+  cost: 0
+  desc: 截停飞行的药水，将其变为物品实体。消耗 1 个充能紫水晶。
+sussify_block:
+  en: Bury Item
+  zh: 埋藏物品
+  in:
+  - vector
+  - entity
+  cost: 0
+  desc: 将物品实体埋入沙子或沙砾方块，从而形成可疑的沙子/沙砾。消耗 1/8 个紫水晶粉。
+time_bomb:
+  en: Conjure Time Bomb
+  zh: 构筑时间炸弹
+  in:
+  - vec
+  - '[pattern]'
+  - num
+  - num
+  out:
+  - entity
+  cost: 0
+  desc: 构筑一个悬浮的弹射物，其会在给定时限后施法。消耗 1 个充能紫水晶，额外消耗给予炸弹的媒质。会将时间炸弹压栈。
+time_bomb_pos:
+  en: Kavruka Reflection
+  zh: 卡夫鲁卡之精思
+  out:
+  - vector
+  cost: 0
+  desc: 返回执行此图案的时间炸弹的位置。不由炸弹执行会招致事故。
+trident:
+  en: Conjure Trident
+  zh: 构筑三叉戟
+  in:
+  - vec
+  out:
+  - entity
+  cost: 0
+  desc: 构筑一个能穿透和拉近生物的三叉戟。消耗 1 个充能紫水晶。会将其自身压栈。

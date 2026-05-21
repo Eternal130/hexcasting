@@ -1,0 +1,91 @@
+get_particles:
+  en: Particulate Reflection
+  zh: 粒子之精思
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 返回麦克风捕获的最近 16 种新粒子。
+get_sounds:
+  en: Audio Reflection
+  zh: 音频之精思
+  out:
+  - list of identifiers
+  cost: 0
+  desc: 返回麦克风最后获取到的 16 种新声音。
+play_block_particle:
+  en: Conjure Debris
+  zh: 构筑残屑
+  in:
+  - '...'
+  - identifier
+  cost: 0
+  desc: 构筑可视的残屑，与破坏方块时产生的粒子类似。需要接受方块标识。
+play_dust_particle:
+  en: Conjure Dust
+  zh: 构筑尘埃
+  in:
+  - '...'
+  - vector
+  - number
+  cost: 0
+  desc: 构筑给定颜色的尘埃。参数中的数大致对应量级和持续时间。
+play_dust_transition_particle:
+  en: Conjure Sparkly Dust
+  zh: 构筑闪亮尘埃
+  in:
+  - '...'
+  - vector
+  - vector
+  - number
+  cost: 0
+  desc: 构筑渐变色的尘埃，它会在给定秒数内在两种颜色间平滑过渡。
+play_falling_dust_particle:
+  en: Conjure Sediment
+  zh: 构筑积尘
+  in:
+  - '...'
+  - identifier
+  cost: 0
+  desc: 构筑积尘粒子，这些粒子与受重力影响但悬浮的方块所产生的类似。需要接受方块标识。
+play_hex_particle:
+  en: Conjure Media
+  zh: 构筑媒质
+  in:
+  - '...'
+  - vector
+  cost: 0
+  desc: 构筑一团可视的媒质，和我的咒术出的纰漏类似。需要一个颜色。
+play_item_particle:
+  en: Conjure Fragments
+  zh: 构筑碎屑
+  in:
+  - '...'
+  - item
+  cost: 0
+  desc: 构筑可视的碎屑，与工具损毁时产生的粒子类似。需要一个物品 iota。
+play_particle:
+  en: Conjure Particle
+  zh: 构筑粒子
+  in:
+  - identifier
+  - vector
+  - vector
+  cost: 0
+  desc: 在给定位置以给定速度（格每 1/20 秒）构筑特定粒子。消耗大约 1/32 个紫水晶粉。
+play_sound:
+  en: Play Sound
+  zh: 播放声音
+  in:
+  - id
+  - vec
+  - num
+  - num
+  cost: 0
+  desc: 在给定位置以给定音量和音高播放声音。消耗大约 1/16 个紫水晶粉。
+set_target:
+  en: Haunt
+  zh: 萦音
+  in:
+  - null | list of entities
+  cost: 0
+  desc: 只让玩家列表内的玩家受我制造的特殊效果影响。若传入 Null，可让所有人都能感受到我的效果。

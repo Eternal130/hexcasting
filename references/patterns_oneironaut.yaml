@@ -1,0 +1,310 @@
+advanceautomaton:
+  en: Cellular Generation
+  zh: 质胞生成
+  cost: 0
+  desc: ''
+applymindrender:
+  en: Empower Mind Render
+  zh: 赋能意识撕裂者
+  in:
+  - entity
+  cost: 0
+  desc: 接受带有锋利魔咒的物品，或放有此类物品的物品展示框，并将锋利转换为同等级的意识撕裂。消耗由魔咒等级决定，目标为书时额外消耗 50%%。
+applynotmissing:
+  en: Uplifting Resonance
+  zh: 扬升共振
+  in:
+  - entity
+  cost: 0
+  desc: 接受一个活体，在 1 分钟内即可在世界各处访问所给活体。基础消耗 1 个紫水晶碎片，在效应消退前每施放一次额外消耗 1 个紫水晶碎片。
+checksignature:
+  en: Signature Purification
+  zh: 签印之纯化
+  in:
+  - soulprint
+  out:
+  - bool
+  cost: 1000
+  desc: 接受一个灵魂印记，并检查我另一只手中物品上是否有对应的隐写。若有，返回 True；否则返回 False。消耗极少量媒质。
+circle:
+  en: Circle
+  zh: 圆
+  cost: 0
+  desc: ''
+craftbottomlesstrinket:
+  en: Craft Bottomless Trinket
+  zh: 制作无底缀品
+  in:
+  - list of patterns
+  cost: 0
+  desc: 向另一只手中的无底缀品写入咒术。消耗 10 个充能紫水晶。
+craftrod:
+  en: Conduct Rod
+  zh: 指挥法杖
+  in:
+  - entity
+  - list of patterns
+  cost: 0
+  desc: 和用于制造传统施法物品的法术类似。消耗 10 个充能紫水晶。
+delayrod:
+  en: Metronome Gambit
+  zh: 节拍器之策略
+  in:
+  - number
+  cost: 0
+  desc: 接受一个正整数。使用回响之杖施放时，将下一次施法延迟所给数个 1/20 秒。
+detectshroud:
+  en: Discern Shroud
+  zh: 辨察遮罩
+  in:
+  - vector
+  - number
+  out:
+  - '[vector]'
+  cost: 1000
+  desc: 接受一个向量和一个数，并返回以所给位置为起始，指向范围内带有遮罩的实体的单位向量列表，侦测半径为所给数。
+dimteleport:
+  en: Noetic Gateway
+  zh: 智识门径
+  in:
+  - Entity
+  - Imprint
+  cost: 0
+  desc: |-
+    接受一个实体和一个空间印记，将所给实体传送入对应维度的同一位置。消耗 20 个充能紫水晶。
+
+    传入其他玩家时会失效。
+extradimensionaleval:
+  en: Heimdall's Gambit
+  zh: 海姆达尔之策略
+  in:
+  - Imprint
+  - executable
+  out:
+  - many
+  cost: 0
+  desc: 奇怪的图案，似乎是赫尔墨斯之策略的变种。接受一个空间印记和一个可执行的 iota，并尝试在所给维度内施放所给 iota。
+getdim/nether:
+  en: Inferno Reflection
+  zh: 狱界之精思
+  out:
+  - Imprint
+  cost: 1000
+  desc: |-
+    返回象征着下界的空间印记。消耗 1/10 个紫水晶粉。
+    这个法术的施放总有些不够顺畅。也许我需要再精进我的技术……
+getdim/overworld:
+  en: Homeland Reflection
+  zh: 家园之精思
+  out:
+  - Imprint
+  cost: 1000
+  desc: 返回象征着主世界的空间印记。消耗 1/10 个紫水晶粉。
+getdim1:
+  en: Spatial Reflection
+  zh: 空间之精思
+  out:
+  - Imprint
+  cost: 0
+  desc: 返回象征着我所处维度的空间印记。消耗极少量媒质。
+getdim2:
+  en: Spatial Reflection II
+  zh: 空间之精思，第二型
+  out:
+  - Imprint | NULL
+  cost: 1000
+  desc: 返回象征着我哨卫所处维度的空间印记。消耗 1/10 个紫水晶粉。
+getdimheight:
+  en: Atlas' Decomposition
+  zh: 阿特拉斯之分解
+  in:
+  - Imprint
+  out:
+  - num
+  - num
+  cost: 0
+  desc: 接受一个空间印记，返回对应维度中可存在方块的最低和最高海拔。
+getdimscale:
+  en: Ratio Purification
+  zh: 空程之纯化
+  in:
+  - Imprint
+  out:
+  - num
+  cost: 0
+  desc: 接受一个空间印记，返回对应维度中1格距离相当于主世界中的几格距离。
+getrodlook:
+  en: Baton Reflection
+  zh: 指挥棒之精思
+  out:
+  - vector
+  cost: 0
+  desc: 使用回响之杖施放时，返回当前循环开始时我的视线向量。
+getrodpos:
+  en: Baton Reflection II
+  zh: 指挥棒之精思，第二型
+  out:
+  - vector
+  cost: 0
+  desc: 使用回响之杖施放时，返回当前循环开始时我的眼部位置。
+getrodstamp:
+  en: Metronome Reflection
+  zh: 节拍器之精思
+  out:
+  - number
+  cost: 0
+  desc: 使用回响之杖施放时，返回当前循环开始时的时间戳。
+getsoulprint:
+  en: Soulprint Reflection
+  zh: 灵魂印记之精思
+  out:
+  - soulprint
+  cost: 1000
+  desc: 返回我自己的灵魂印记，使用除法杖之外的施法手段时会招致事故。消耗极少量媒质。
+haltrod:
+  en: Finale
+  zh: 终曲
+  cost: 0
+  desc: 使用回响之杖施放时，强制停止当前循环。
+infusemedia:
+  en: Media Infusion
+  zh: 媒质灌注
+  in:
+  - Vector
+  cost: 0
+  desc: 接受一个向量，并向该位置方块中注入媒质，以嬗变该方块。消耗量与具体效果随目标变化而变。
+queryrod:
+  en: Conductor's Reflection
+  zh: 指挥家之精思
+  out:
+  - bool
+  cost: 0
+  desc: 检查当前施法者是否正在使用回响之杖，返回一个布尔值。
+readidea:
+  en: Retrieve Idea
+  zh: 收回思绪
+  in:
+  - key
+  out:
+  - any
+  cost: 1250
+  desc: 接受一个有效键，并返回相应 iota。消耗大约 1/4 个紫水晶粉。
+readideatime:
+  en: Metadata Purification
+  zh: 元数据之纯化
+  in:
+  - key
+  out:
+  - number
+  cost: 0
+  desc: 接受一个有效键, 并返回刻印对应 iota 的时间，或是返回 -1。不消耗媒质。
+readideawriter:
+  en: Metadata Distillation
+  zh: 元数据之馏化
+  in:
+  - key
+  - player
+  out:
+  - bool
+  cost: 0
+  desc: 接受一个有效键和一个代表玩家的 iota，并检验对应 iota 是否由所给玩家刻印。不消耗媒质。
+readrodram:
+  en: Williams' Reflection
+  zh: 威廉姆斯之精思
+  out:
+  - non-list
+  cost: 0
+  desc: 返回当前循环中存储的 iota。默认为 Null。
+readrodramremote:
+  en: Williams' Reflection II
+  zh: 威廉姆斯之精思，第二型
+  out:
+  - non-list
+  cost: 100
+  desc: 与威廉姆斯之精思类似，但可在回响之杖被占用时，由其他施法方式施放。
+readsentinel:
+  en: Scrutinize Sentinel
+  zh: 检视哨卫
+  in:
+  - vec
+  - player
+  out:
+  - num | NULL
+  cost: 1000
+  desc: 接受一个向量和一个玩家，并返回该位置到所给玩家哨卫的距离，或者返回 Null。消耗极少量媒质。
+resetrod:
+  en: Encore
+  zh: 安可
+  in:
+  - number
+  cost: 0
+  desc: 接受一个正整数。停止当前循环，并将冷却时间从 1 秒缩短至所给数个 1/20 秒。事故造成的冷却不受影响。
+resistdetection:
+  en: Stealth Shroud
+  zh: 隐匿遮罩
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 接受一个生物和一个数，并给予该实体持续所给数秒的咒术侦测护盾。每秒持续时间消耗 2 个紫水晶粉。
+reviveflayed:
+  en: Instill Psyche
+  zh: 灌注精神
+  in:
+  - entity
+  cost: 0
+  desc: 接受一个已剥离意识的生物，并创造一个人工伪意识融入其中。对村民或悦灵使用时消耗 16 个充能紫水晶，其余情况消耗 10 个紫水晶碎片。
+rodloopactive:
+  en: Conductor's Reflection II
+  zh: 指挥家之精思，第二型
+  out:
+  - bool
+  cost: 0
+  desc: 检查施法者是否正在使用回响之杖，不要求是在使用当前杖。
+shiftsentinel:
+  en: Shift Sentinel
+  zh: 挪移哨卫
+  in:
+  - Imprint
+  cost: 50000
+  desc: 在法术环中使用时当然可以直接靠哨卫跨维度施法，但我还设计了一个装置，可让法术环的影响范围扩展到目标维度中。
+signitem:
+  en: Sign Item
+  zh: 签印物品
+  cost: 10000
+  desc: |-
+    将我的灵魂印记隐写到另一只手中的物品上，若已有灵魂印记则清除。消耗 1 个紫水晶粉。
+    签印物品前要注意先将核心一类的物品密封，经过签印的未密封核心有身份泄露的风险，清除物品会同时去除签印。
+swapspace:
+  en: Spatial Interchange
+  zh: 空间互换
+  in:
+  - '[vec'
+  - vec]
+  - '[vec'
+  - vec]
+  - Imprint
+  cost: 0
+  desc: 接受均由两个向量组成的两个列表，用于定义两个长方体，以及一个空间印记。所定义的长方体必须保证尺寸与朝向一致。
+writeidea:
+  en: Inscribe Idea
+  zh: 刻印思绪
+  in:
+  - key
+  - any
+  cost: 2500
+  desc: 接受一个有效键以及任意 iota，并将所给 iota 存入相应位置。消耗大约 1/4 个紫水晶粉。
+writerodram:
+  en: Williams' Gambit
+  zh: 威廉姆斯之策略
+  in:
+  - non-list
+  cost: 0
+  desc: 接受一个非列表 iota，并将其存入当前循环。该 iota 会在循环结束时丢失。
+writerodramremote:
+  en: Williams' Gambit II
+  zh: 威廉姆斯之策略，第二型
+  in:
+  - non-list
+  cost: 100
+  desc: 与威廉姆斯之策略类似，但可在回响之杖被占用时，由其他施法方式施放。

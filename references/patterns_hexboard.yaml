@@ -1,0 +1,76 @@
+delete:
+  en: Eraser's Gambit
+  zh: 板擦之策略
+  in:
+  - vector
+  - number
+  - number
+  cost: 0
+  desc: |-
+    参数：
+    1) vector = 目标排字板位置，
+    2) number = 左边界索引(l)，
+    3) number = 右边界索引(r)。
+    删除会移除区间 [l, r] 的内容；若边界顺序颠倒会自动归一化。
+literal_resolve:
+  en: Notetaker's Gambit
+  zh: 笔记之策略
+  in:
+  - vector
+  - number
+  - number
+  out:
+  - list
+  cost: 0
+  desc: |-
+    参数：
+    1) vector = 目标排字板位置，
+    2) number = 左边界索引，
+    3) number = 右边界索引。
+    会对该选区执行字面解析，并返回一个列表 Iota。
+load:
+  en: Chalk's Gambit
+  zh: 粉笔之策略
+  in:
+  - vector
+  - number
+  - any/list
+  cost: 0
+  desc: |-
+    参数：
+    1) vector = 目标排字板位置，
+    2) number = 起始槽位索引，
+    3) any/list = 要加载的 Iota 来源。
+    加载会从起始索引写入；若第 3 个参数不是列表 Iota，则会按“单元素列表”处理。
+move:
+  en: Assistant's Gambit
+  zh: 助教之策略
+  in:
+  - vector
+  - number
+  - number
+  - number
+  cost: 0
+  desc: |-
+    参数：
+    1) vector = 目标排字板位置，
+    2) number = 左边界索引(l)，
+    3) number = 右边界索引(r)，
+    4) number = 目标起始索引(t)。
+    移动会把 [l, r] 搬运到 t 起始位置，目标区不合法则失败。
+resolve:
+  en: Attender's Gambit
+  zh: 学生之策略
+  in:
+  - vector
+  - number
+  - number
+  out:
+  - list
+  cost: 0
+  desc: |-
+    参数：
+    1) vector = 目标排字板位置，
+    2) number = 左边界索引，
+    3) number = 右边界索引。
+    会对该选区执行常规解析，并返回一个列表 Iota（内部顺序存放解析结果）。

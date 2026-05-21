@@ -1,0 +1,117 @@
+create_marker/circle:
+  en: Circle Marker Exlt.
+  zh: 圆形标记之提整
+  in:
+  - str
+  - str
+  - vec
+  - num
+  out:
+  - marker
+  cost: 0
+  desc: 根据所给标识、标签、位置、半径创建圆形标记。
+create_marker/icon:
+  en: Icon Marker Exlt.
+  zh: 图标标记之提整
+  in:
+  - str
+  - str
+  - str
+  - vec
+  out:
+  - marker
+  cost: 0
+  desc: 根据所给标识、标签、图标、位置创建图标标记。
+create_marker/polygon:
+  en: Polygon Marker Exlt.
+  zh: 多边形标记之提整
+  in:
+  - str
+  - str
+  - '[vec]'
+  out:
+  - marker
+  cost: 0
+  desc: 根据所给标识、标签、位置列表创建多边形标记。
+create_marker/polyline:
+  en: Polyline Marker Exlt.
+  zh: 折线标记之提整
+  in:
+  - str
+  - str
+  - '[vec]'
+  out:
+  - marker
+  cost: 0
+  desc: 根据所给标识、标签、位置列表创建折线标记。
+create_marker/rectangle:
+  en: Rectangle Marker Exlt.
+  zh: 矩形标记之提整
+  in:
+  - str
+  - str
+  - vec
+  - vec
+  out:
+  - marker
+  cost: 0
+  desc: 根据所给标识、标签、顶部角位置、底部角位置创建矩形标记。
+has_marker:
+  en: Marker Dist.
+  zh: 标记之馏化
+  in:
+  - map
+  - str
+  out:
+  - marker
+  cost: 0
+  desc: 检查地图中是否存在使用所给标识的标记。
+remove_marker:
+  en: Remove Marker
+  zh: 移除标记
+  in:
+  - map
+  - str
+  cost: 0
+  desc: 移除地图中使用所给标识的标记。
+set_fill_color:
+  en: Marker Fill Dist.
+  zh: 标记填充之馏化
+  in:
+  - marker
+  - num
+  out:
+  - marker
+  cost: 0
+  desc: 若标记类型合适（圆形、矩形、多边形），设置标记的填充颜色。
+set_line_color:
+  en: Marker Line Dist.
+  zh: 标记描边之馏化
+  in:
+  - marker
+  - num
+  out:
+  - marker
+  cost: 0
+  desc: 若标记类型合适（圆形、矩形、折线、多边形），设置标记的描边颜色。
+set_line_weight:
+  en: Marker Line Dist. II
+  zh: 标记描边之馏化，第二型
+  in:
+  - marker
+  - num
+  out:
+  - marker
+  cost: 0
+  desc: 若标记类型合适（圆形、矩形、折线、多边形），设置标记的描边线宽。
+set_marker:
+  en: Set Marker
+  zh: 设置标记
+  in:
+  - map
+  - marker
+  cost: 0
+  desc: |-
+    将所给标记以其标识加至地图。
+
+    会在此时判定是否在影响范围内。

@@ -1,0 +1,67 @@
+draw_line:
+  en: Draw Line
+  zh: 绘制线段
+  in:
+  - index
+  - vector
+  - vector
+  - vector
+  cost: 0
+  desc: 接受一个索引、两个位置、一个颜色。构筑连接两点的细线像图。
+draw_rect:
+  en: Draw Rectangle
+  zh: 绘制长方形
+  in:
+  - index
+  - vector
+  - vector
+  - vector
+  cost: 0
+  desc: 接受一个索引、一个位置、一个尺寸、一个颜色。构筑一个显示所定义长方形的像图。
+draw_text:
+  en: Draw Text
+  zh: 绘制文本
+  in:
+  - index
+  - vector
+  - number
+  - any
+  cost: 0
+  desc: 接受一个索引、一个位置、一个数、一个任意 iota。将该 iota 构筑显示为像图。
+get_icons:
+  en: Icons Reflection
+  zh: 像图之精思
+  out:
+  - list of indices
+  cost: 0
+  desc: 返回我拥有的所有像图的索引列表。返回的似乎是一个数列表。
+get_window_size:
+  en: Periphery Reflection
+  zh: 边缘之精思
+  out:
+  - vector
+  cost: 0
+  desc: 以向量返回我视野的全宽和全高。
+remove_icon:
+  en: Clear Icon
+  zh: 清除像图
+  in:
+  - index
+  cost: 0
+  desc: 立刻清除所给像图。
+rotate_icon:
+  en: Rotate Icon
+  zh: 旋转像图
+  in:
+  - index
+  - number
+  cost: 0
+  desc: 接受一个索引，和一个代表逆时针旋转量的数，以整圆计。旋转像图。
+scale_icon:
+  en: Scale Icon
+  zh: 缩放像图
+  in:
+  - index
+  - number
+  cost: 0
+  desc: 接受一个索引、一个缩放因数。缩放像图。

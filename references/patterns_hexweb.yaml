@@ -1,0 +1,118 @@
+create_json:
+  en: Jason's Reflection
+  zh: 杰森之精思
+  out:
+  - json
+  cost: 0
+  desc: 获取一个空 JSON 对象。
+get_element:
+  en: Jason's Purification II
+  zh: 杰森之纯化，第二型
+  in:
+  - json
+  - str
+  out:
+  - any
+  cost: 0
+  desc: 根据所给键获取对应 iota。无对应 iota 时会招致事故。
+get_host:
+  en: Kahn's Reflection
+  zh: ''
+  in:
+  - vec
+  out:
+  - str | null
+  cost: 0
+  desc: Given the position for a Wandering Impetus, attempts to retrieve the Socket's
+    host as a string iota. Failure or absence returns a null iota.
+get_port:
+  en: Kahn's Reflection II
+  zh: ''
+  in:
+  - vec
+  out:
+  - int
+  cost: 0
+  desc: Given the position for a Wandering Impetus, it will retrieve the Socket's
+    port as a double iota.
+get_response:
+  en: Get Response
+  zh: 解析响应
+  in:
+  - response
+  out:
+  - json
+  cost: 0
+  desc: 接受一个 HTTP 响应并尝试解析。过早解析或抛出 IOException 时会招致事故。
+has_element:
+  en: Jason's Purification
+  zh: 杰森之纯化
+  in:
+  - json
+  - str
+  out:
+  - bool
+  cost: 0
+  desc: 检验所给 JSON iota 有无给定键。
+parse_json:
+  en: Jason's Gambit
+  zh: 杰森之策略
+  in:
+  - str
+  out:
+  - json
+  cost: 0
+  desc: 将所给字符串转换为 JSON 对象。若无法直接解析为 JSON 对象，则创建一个包装 JSON 对象。
+read:
+  en: Cerf's Reflection
+  zh: ''
+  out:
+  - str
+  cost: 0
+  desc: Utilizing the Wandering Impetus used to trigger the Spell Circle, I can attempt
+    to poll the received data queue and, upon success, receive a string iota. Failure
+    returns a null iota.
+request:
+  en: Request
+  zh: 请求
+  in:
+  - url
+  - method | null
+  - headers | null
+  - body | null
+  out:
+  - response
+  cost: 0
+  desc: |-
+    使用所给数据向所给网络连接端点发送 HTTP 请求。
+
+    收到响应即视作响应为真值。
+send:
+  en: Send
+  zh: ''
+  in:
+  - str | json
+  cost: 0
+  desc: Utilizing the Socket Impetus used to trigger the Spell Circle, this sends
+    the provided data through the Socket's connection.
+set:
+  en: Establish
+  zh: ''
+  in:
+  - vec
+  - str | null
+  - int
+  cost: 0
+  desc: Given the position for a Socket Impetus, attempts to establish a new Socket
+    connection.
+set_element:
+  en: Jason's Exaltation
+  zh: 杰森之提整
+  in:
+  - json
+  - str
+  - any
+  out:
+  - json
+  cost: 0
+  desc: 设置所给键对应的 iota。

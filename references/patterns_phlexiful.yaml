@@ -1,0 +1,22 @@
+caddisfly:
+  en: Caddis
+  zh: 变形茧
+  cost: 0
+  desc: ''
+clear_caddisfly:
+  en: Remove Caddis
+  zh: 移除变形茧
+  cost: 0
+  desc: ''
+destroy_block:
+  en: Annihilate Block
+  zh: 湮灭方块
+  in:
+  - vector
+  cost: 0
+  desc: 不遗余力地摧毁。对硬度不及圆石的事物施放时，消耗极少量媒质。
+read_caddisfly:
+  en: read_caddisfly
+  zh: ''
+  cost: 0
+  desc: ''

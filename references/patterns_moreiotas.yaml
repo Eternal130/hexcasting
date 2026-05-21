@@ -1,0 +1,402 @@
+altadd:
+  en: Additive Distillation II
+  zh: 加法之馏化，第二型
+  cost: 0
+  desc: ''
+altdiv:
+  en: Division Distillation II
+  zh: 除法之馏化，第二型
+  in:
+  - mat
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 将第一个 n×m 矩阵中各元素与另一个 n×m 矩阵中相应元素相除。
+altmul:
+  en: Multiplicative Distillation II
+  zh: 乘法之馏化，第二型
+  in:
+  - mat
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 将第一个 n×m 矩阵中各元素与另一个 n×m 矩阵中相应元素相乘。
+altpow:
+  en: Power Distillation II
+  zh: 乘方之馏化，第二型
+  in:
+  - mat
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 计算第一个 n×m 矩阵中各元素为底数，另一个 n×m 矩阵中相应元素为指数的幂矩阵。
+get_entity/type:
+  en: 'Entity Distillation: Type'
+  zh: 实体之馏化：类型
+  in:
+  - entitytype
+  - pos
+  out:
+  - entity | null
+  cost: 0
+  desc: 从栈顶获取实体类型和位置向量，返回该位置符合该类型的实体（若有）。
+item/inventory/items:
+  en: Collector's Distillation
+  zh: 收集者之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - list
+  cost: 0
+  desc: 移除栈顶位置向量和面向量，并返回与该位置处方块对应面交互时可获得的物品类型列表（若面向量为零向量则检索所有面）。
+item/inventory/stacks:
+  en: Hoarder's Distillation
+  zh: 囤积者之馏化
+  in:
+  - vector
+  - vector
+  out:
+  - list
+  cost: 0
+  desc: 移除栈顶位置向量和面向量，并返回与该位置处方块对应面交互时可获得的物品组列表（若面向量为零向量则检索所有面）。
+item/main_hand:
+  en: Duelist's Purification
+  zh: 决斗士之纯化
+  in:
+  - entity
+  out:
+  - item stack
+  cost: 0
+  desc: 接受栈顶实体，返回其主手中的物品组。对物品展示框和物品实体同样有效。
+item/make:
+  en: Treasurer's Distillation
+  zh: 司库之馏化
+  in:
+  - itemtype|item stack
+  - int
+  out:
+  - item stack
+  cost: 0
+  desc: 移除栈顶数，再移除此时栈顶的物品类型或物品组，并以所指定的物品和数创建新物品组。
+item/off_hand:
+  en: Shieldbearer's Purification
+  zh: 持盾士之纯化
+  in:
+  - entity
+  out:
+  - item stack
+  cost: 0
+  desc: 接受栈顶实体，返回其副手中的物品组。
+matrix/concat/hori:
+  en: Sprawling Distillation
+  zh: 横拼之馏化
+  in:
+  - mat
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 接受一个 n×m 矩阵与一个 n×p 矩阵，返回一个 n×(m+p) 矩阵，其中第一个矩阵位于第二个矩阵左方。
+matrix/concat/vert:
+  en: Tower Distillation
+  zh: 纵接之馏化
+  in:
+  - mat
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 接受一个 m×n 矩阵与一个 p×n 矩阵，返回一个 (m+p)×n 矩阵，其中第一个矩阵位于第二个矩阵上方。
+matrix/determinant:
+  en: Determinant Purification
+  zh: 行列式之纯化
+  in:
+  - mat
+  out:
+  - num
+  cost: 0
+  desc: 接受一方阵并返回其行列式。若对 4×4 以上方阵使用，则会产生事故。
+matrix/identity:
+  en: Identity Purification
+  zh: 单位阵之纯化
+  in:
+  - int ≥ 0
+  out:
+  - mat
+  cost: 0
+  desc: 接受一个正整数 n，返回 n 阶单位矩阵（即主对角线处为 1，其余各处为 0 的方阵）。
+matrix/inverse:
+  en: Inverse Purification
+  zh: 逆阵之纯化
+  in:
+  - mat
+  out:
+  - mat
+  cost: 0
+  desc: 接受一个 n×n 矩阵并返回一个 n×n 矩阵，使得原矩阵和返回矩阵相乘得单位矩阵。
+matrix/make:
+  en: Transformation Purification
+  zh: 组阵之纯化
+  in:
+  - num | vec | list
+  out:
+  - mat
+  cost: 0
+  desc: 将栈顶元素转换为矩阵。接受数、向量和列表。
+matrix/rotation:
+  en: Rotation Distillation
+  zh: 旋转阵之馏化
+  in:
+  - vec
+  - num
+  out:
+  - mat
+  cost: 0
+  desc: 接受向量 v 与数 θ，返回对应以 v 为轴正向旋转 θ 弧度的旋转矩阵。
+matrix/split/hori:
+  en: Mitosis Gambit
+  zh: 有丝分裂之策略
+  in:
+  - mat
+  - num
+  out:
+  - mat
+  - mat
+  cost: 0
+  desc: 接受一个 n×m 矩阵与一个 0 到 m 间的整数，返回由原矩阵在所给整数列处左右分割所得的两个矩阵。
+matrix/split/vert:
+  en: Toppling Gambit
+  zh: 倒坠之策略
+  in:
+  - mat
+  - num
+  out:
+  - mat
+  - mat
+  cost: 0
+  desc: 接受一个 n×m 矩阵与一个 0 到 n 间的整数，返回由原矩阵在所给整数行处上下分割所得的两个矩阵。
+matrix/unmake:
+  en: Restoration Purification
+  zh: 解阵之纯化
+  in:
+  - mat
+  out:
+  - num | vec | list
+  cost: 0
+  desc: 将栈顶矩阵依其长宽转换为数、向量或列表。
+matrix/unmake/direct:
+  en: Restoration Purification II
+  zh: 解阵之纯化，第二型
+  in:
+  - mat
+  out:
+  - '[[num]]'
+  cost: 0
+  desc: 与解阵之纯化类似，但此图案只会返回由仅含数的列表组成的列表。
+matrix/zero:
+  en: Zero Distillation
+  zh: 零阵之馏化
+  in:
+  - int ≥ 0
+  - int ≥ 0
+  out:
+  - mat
+  cost: 0
+  desc: 接受两个正整数 n 和 m，返回 n×m 的零矩阵（即处处为 0 的矩阵）。
+string/action:
+  en: Patternmaster's Purification
+  zh: 图案师之纯化
+  in:
+  - pattern
+  out:
+  - str | null
+  cost: 0
+  desc: 将栈顶图案转换为其名字。如果该图案不对应任何操作，或对应的操作是卓越法术，则返回 Null。
+string/block/get:
+  en: Reader's Purification
+  zh: 读者之纯化
+  in:
+  - vec
+  out:
+  - str | [str]
+  cost: 0
+  desc: 移除栈顶向量，若该向量坐标处有一告示牌或讲台，返回其上文本。否则返回 Null。
+string/block/set:
+  en: Write
+  zh: 书写
+  in:
+  - vec
+  - str | [str]
+  cost: 0
+  desc: 移除栈顶向量和字符串。若该向量坐标处有一告示牌或讲台，则会将所给字符串写至其上。消耗 1/100 个紫水晶粉。
+string/case:
+  en: Case Distillation
+  zh: 大小写之馏化
+  in:
+  - str
+  - bool | null
+  out:
+  - str
+  cost: 0
+  desc: 移除栈顶字符串和布尔值（Null 也可）。若为 True，将字符串改为全大写并返回；若为 False，则改为全小写；若为 Null，则切换所有字符的大小写。
+string/chat/all:
+  en: Listener's Reflection
+  zh: 听者之精思
+  out:
+  - str
+  cost: 0
+  desc: 将任何人发至聊天框的最后一条消息作为字符串压入栈顶。
+string/chat/caster:
+  en: Whisper Reflection
+  zh: 耳语之精思
+  out:
+  - str
+  cost: 0
+  desc: 将施法者发至聊天框的最后一条消息作为字符串压入栈顶。
+string/chat/prefix/get:
+  en: Sifter's Reflection
+  zh: 筛具之精思
+  out:
+  - str | null
+  cost: 0
+  desc: 返回上一次传给筛具之策略的字符串。
+string/chat/prefix/set:
+  en: Sifter's Gambit
+  zh: 筛具之策略
+  in:
+  - str | null
+  cost: 0
+  desc: 接受一个字符串。所有此后发出的以此字符串起始的消息将不再对他人可见。同时，耳语之精思也将只能读取上述消息。
+string/comma:
+  en: Comma Reflection
+  zh: 逗点之精思
+  out:
+  - str
+  cost: 0
+  desc: 压入一个仅含单个半角逗号的字符串。其在连接其他字符串方面十分有用。
+string/empty:
+  en: Blank Reflection
+  zh: 空串之精思
+  out:
+  - str
+  cost: 0
+  desc: 压入一个空字符串。其在连接其他字符串方面十分有用。
+string/iota:
+  en: Scrivener's Purification
+  zh: 代笔人之纯化
+  in:
+  - any
+  out:
+  - str
+  cost: 0
+  desc: 将栈顶元素转换为字符串。
+string/name/get:
+  en: Moniker Purification
+  zh: 名号之纯化
+  in:
+  - entity
+  out:
+  - str
+  cost: 0
+  desc: 接受栈顶实体，并返回其名称。若为物品实体，则返回物品的名称。
+string/name/set:
+  en: Name
+  zh: 命名
+  in:
+  - str
+  - entity
+  cost: 0
+  desc: 接受栈顶字符串和实体，并将该实体的名称设定为该字符串。若为物品实体，则会同时更改物品的名称。消耗 1/100 个紫水晶粉。
+string/newline:
+  en: Breaking Reflection
+  zh: 断句之精思
+  out:
+  - str
+  cost: 0
+  desc: 压入一个仅含单个换行符的字符串。其在连接其他字符串方面十分有用。
+string/parse:
+  en: Input Purification
+  zh: 输入之纯化
+  in:
+  - str
+  out:
+  - num | null
+  cost: 0
+  desc: 移除栈顶字符串，并返回字符串所解析得的数（若无法解析则返回 Null）。
+string/space:
+  en: Spacing Reflection
+  zh: 空格之精思
+  out:
+  - str
+  cost: 0
+  desc: 压入一个仅含单个空格的字符串。其在连接其他字符串方面十分有用。
+string/split:
+  en: Separation Distillation
+  zh: 分串之馏化
+  in:
+  - str
+  - str
+  out:
+  - '[str]'
+  cost: 0
+  desc: 移除栈顶两字符串，并以第二个字符串为分隔符拆分第一个字符串，结果作为列表返回。
+type/entity:
+  en: Physician's Purification
+  zh: 内科医师之纯化
+  in:
+  - entity
+  out:
+  - entitytype
+  cost: 0
+  desc: 移除栈顶实体，并返回该实体的类型。
+type/iota:
+  en: Classifier's Purification
+  zh: 分类学家之纯化
+  in:
+  - any
+  out:
+  - iotatype
+  cost: 0
+  desc: 移除栈顶元素，并返回该 iota 的类型。
+type/item_held:
+  en: Sorter's Reflection
+  zh: 分拣员之精思
+  out:
+  - itemtype
+  cost: 0
+  desc: 若施法者副手中有物品，则将其类型压入栈顶；若无，则压入施法用手中物品的类型。
+type/to_item:
+  en: Sorter's Purification
+  zh: 分拣员之纯化
+  in:
+  - item stack
+  out:
+  - itemtype
+  cost: 0
+  desc: 接受栈顶物品组，返回对应物品类型。
+zone_entity/not_type:
+  en: 'Zone Exaltation: Not-Type'
+  zh: 区域之提整：非类型
+  in:
+  - entitytype
+  - pos
+  - num
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 从栈顶获取实体类型、位置向量及最大距离，返回该位置给定距离范围内所有不符合给定类型的实体的列表。
+zone_entity/type:
+  en: 'Zone Exaltation: Type'
+  zh: 区域之提整：类型
+  in:
+  - entitytype
+  - pos
+  - num
+  out:
+  - '[entity]'
+  cost: 0
+  desc: 从栈顶获取实体类型、位置向量及最大距离，返回该位置给定距离范围内所有符合给定类型的实体的列表。

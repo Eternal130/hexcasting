@@ -1,0 +1,11 @@
+hextra_conjurearrow:
+  en: Conjure Arrow
+  zh: 构筑箭
+  in:
+  - vector
+  out:
+  - entity
+  cost: 0
+  desc: |-
+    构筑一支箭，不使用速度向量（默认向量为 (0, 0, 0)）。这支箭会在约 5 秒后消失。
+    消耗大约 100 个紫水晶粉。

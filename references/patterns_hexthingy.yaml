@@ -1,0 +1,31 @@
+allaycreation:
+  en: Allay Creation
+  zh: 悦灵制造
+  in:
+  - entity
+  cost: 0
+  desc: 向恼鬼融注媒质，便可以创造悦灵。消耗大约 15 个充能紫水晶。
+smite:
+  en: Smite
+  zh: 惩戒
+  in:
+  - entity
+  - number
+  cost: 0
+  desc: 对实体造成伤害。每造成 1 点 HP 的伤害消耗大约 1.5 个紫水晶碎片。
+things/cleaneffect:
+  en: Clean Effects
+  zh: 清除效果
+  in:
+  - entity
+  cost: 0
+  desc: 接受一个实体，并移除其身上所有效果（不会移除无限持续时间的效果）。每效果每等级每秒持续时间消耗大约 1 个紫水晶粉。
+things/pasteurpurification:
+  en: Pasteur's Purification
+  zh: 巴斯德之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 接受一个实体，返回其生命值。

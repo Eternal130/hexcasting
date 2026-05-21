@@ -1,0 +1,22 @@
+read/index:
+  en: Tachygrapher's Distillation
+  zh: 速记员之馏化
+  in:
+  - entity | vec
+  - num
+  out:
+  - any
+  cost: 0
+  desc: |-
+    从实体或方块中读出一个列表 iota，并将 iota 压入栈中给定下标处。
+
+    这个图案和后页的图案似乎很适合处理大批量的数据，而且不会因此招致 Iota 过多事故。
+write/index:
+  en: Tachygrapher's Gambit
+  zh: 速记员之策略
+  in:
+  - entity | vec
+  - num
+  - any
+  cost: 0
+  desc: 从实体或方块中读出一个列表 iota，并将该列表中给定下标处的元素修改为所给 iota，最后把修改后的列表写入原实体或方块。

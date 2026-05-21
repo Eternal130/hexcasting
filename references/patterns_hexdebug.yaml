@@ -1,0 +1,190 @@
+breakpoint/after:
+  en: Set Breakpoint After
+  zh: 在后方添加断点
+  cost: 0
+  desc: 在运行此图案后，也即在运行下一图案之前，暂停调试杖。
+breakpoint/before:
+  en: Set Breakpoint Before
+  zh: 在前方添加断点
+  cost: 0
+  desc: 在运行此图案前，暂停调试杖。
+const/cognitohazard:
+  en: Cognitohazard Reflection
+  zh: 认知危害之精思
+  out:
+  - cognitohazard
+  cost: 0
+  desc: 向栈顶压入一个认知危害。
+const/debugging:
+  en: Debugger's Reflection
+  zh: 调试杖之精思
+  out:
+  - bool
+  cost: 0
+  desc: 若栈由调试杖或运行杖执行，则返回 True；否则返回 False。
+craft/debugger:
+  en: Craft Debugger
+  zh: 制作调试杖
+  in:
+  - entity
+  - '[pattern]'
+  cost: 0
+  desc: |-
+    制作一支能施放咒术的调试杖。这个图案和我之前用过的某些图案有些相似。
+
+    消耗大约 10 个充能紫水晶。
+craft/quenched_debugger:
+  en: Craft Quenched Debugger
+  zh: 制作淬灵调试杖
+  in:
+  - entity
+  - '[pattern]'
+  cost: 0
+  desc: |-
+    制作一支能施放咒术的淬灵调试杖。这个图案和我之前用过的某些图案有些相似。
+
+    消耗大约 10 个充能紫水晶。
+splicing/clipboard/read:
+  en: Compositor's Purification
+  zh: 合成师之纯化
+  in:
+  - vec
+  out:
+  - any
+  cost: 0
+  desc: 移除栈顶向量，复制该处剪接台副槽位中物品的存储内容并返回。
+splicing/clipboard/readable:
+  en: Producer's Purification
+  zh: 制片人之纯化
+  in:
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若所给向量处有剪接台，且其副槽位物品可读，则将该向量替换为 True；否则返回 False。
+splicing/clipboard/spellbook_index/read:
+  en: Projectionist's Purification II
+  zh: 放映员之纯化，第二型
+  in:
+  - vec
+  out:
+  - num
+  cost: 0
+  desc: 与放映员之纯化类似，但会读取副槽位中法术书当前的页码，而非主槽位。
+splicing/clipboard/spellbook_index/readable:
+  en: Shutter's Purification II
+  zh: 快门之纯化，第二型
+  in:
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 与快门之纯化类似，但会检验副槽位中的法术书，而非主槽位。
+splicing/clipboard/spellbook_index/write:
+  en: Projectionist's Gambit II
+  zh: 放映员之策略，第二型
+  in:
+  - vec
+  - num
+  cost: 0
+  desc: 与放映员之策略类似，但会修改副槽位中法术书当前的页码，而非主槽位。
+splicing/clipboard/writable:
+  en: Director's Purification
+  zh: 导演之纯化
+  in:
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若所给向量处有剪接台，且其副槽位物品可写，则将该向量替换为 True；否则返回 False。
+splicing/clipboard/write:
+  en: Compositor's Gambit
+  zh: 合成师之策略
+  in:
+  - vec
+  - any
+  cost: 0
+  desc: |-
+    移除栈顶向量和 iota，将该 iota 保存至该处剪接台副槽位中的物品。
+    和编年史家之策略类似，我不可用此图案写入我的真名。
+splicing/enlightened/hex/read:
+  en: Mindsplice Purification
+  zh: 制念之纯化
+  in:
+  - vec
+  out:
+  - list | null
+  cost: 0
+  desc: 移除栈顶向量，返回该处制念台当前融注的咒术，若尚未融注则返回 Null。
+splicing/enlightened/hex/write:
+  en: Imbue Mindsplice Table
+  zh: 融注制念台
+  in:
+  - vec
+  - list
+  cost: 0
+  desc: |-
+    移除栈顶向量和图案列表，将该列表融注到该处制念台中。
+    消耗大约 5 个充能紫水晶。
+splicing/list/spellbook_index/read:
+  en: Projectionist's Purification
+  zh: 放映员之纯化
+  in:
+  - vec
+  out:
+  - num
+  cost: 0
+  desc: 移除栈顶向量，返回该处剪接台或核心框架主槽位中法术书当前的页码（以 1 起始）。
+splicing/list/spellbook_index/readable:
+  en: Shutter's Purification
+  zh: 快门之纯化
+  in:
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若所给向量处有剪接台或核心框架，且其主槽位中法术书至少有一页记有内容，则将该向量替换为 True；否则返回 False。
+splicing/list/spellbook_index/write:
+  en: Projectionist's Gambit
+  zh: 放映员之策略
+  in:
+  - vec
+  - num
+  cost: 0
+  desc: 移除栈顶向量和数，将该处剪接台或核心框架主槽位中的法术书翻到对应页。
+splicing/selection/read:
+  en: Splicer's Decomposition
+  zh: 剪接器之分解
+  in:
+  - vec
+  out:
+  - num | null
+  - num | null
+  cost: 0
+  desc: 移除栈顶向量，返回代表该处剪接台当前选中区域的两个值。
+splicing/selection/write:
+  en: Splicer's Gambit
+  zh: 剪接器之策略
+  in:
+  - vec
+  - num | null
+  - num | null
+  cost: 0
+  desc: 移除栈顶向量和两个值，按照前页描述根据所给的两个值设置该处剪接台的选中区域。
+splicing/view_index/read:
+  en: Sprocket's Purification
+  zh: 齿孔胶片之纯化
+  in:
+  - vec
+  out:
+  - num
+  cost: 0
+  desc: 移除栈顶向量，返回该处剪接台视野最左侧 iota 的索引下标。
+splicing/view_index/write:
+  en: Sprocket's Gambit
+  zh: 齿孔胶片之策略
+  in:
+  - vec
+  - num
+  cost: 0
+  desc: 移除栈顶向量和数，移动该处剪接台的视野，以让所给下标的元素在视野最左侧。

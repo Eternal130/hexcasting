@@ -1,0 +1,124 @@
+brave_eval:
+  en: Hermes'Courage
+  zh: 赫尔墨斯之勇气
+  in:
+  - list of pattern
+  cost: 0
+  desc: 像赫尔墨斯之策略那样执行图案列表，但是不会规定“卡戎之策略”的退出位置
+catch:
+  en: Hephaestus's Gambit
+  zh: 赫菲斯托斯之策略
+  in:
+  - list of patterns
+  out:
+  - many|mishap
+  cost: 0
+  desc: 移除并执行栈顶的一个可执行iota，如果中途抛出事故，立刻跳出这个执行并把那个事故Iota压入栈顶
+easy_extract:
+  en: Extraction Strategy
+  zh: 抽出之提整
+  in:
+  - list
+  - num
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 接受一个列表和两个数字。返回从索引第一个数字开始、长度为第二个数字的子列表。
+easy_thrust:
+  en: Insertion Refinement
+  zh: 插入之提整
+  in:
+  - list
+  - list
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 接受一个列表，一个列表和一个数字。将后一个列表中的元素插入到前一个列表中给定数为索引之后的元素之后。
+evolution:
+  en: Evolution Strategy
+  zh: 达尔文之策略
+  in:
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 对所给列表中的每一个元素执行所给列表中的操作，将结果依次置入一个新列表中，返回那个列表。
+idea_get:
+  en: Socrates Distillation
+  zh: 苏格拉底之馏化
+  in:
+  - entity
+  - idea
+  out:
+  - idea
+  cost: 0
+  desc: 消耗少量媒质。将目标实体的基础属性（最大生命值、速度、攻击、护甲）提取到空理型中。
+idea_modify:
+  en: Aristotle Refinement
+  zh: 亚里士多德之提整
+  in:
+  - idea
+  - num
+  - num
+  out:
+  - idea
+  cost: 0
+  desc: 消耗少量媒质。修改理型的一个属性。索引1~4对应：最大生命值、速度、攻击、护甲。
+mishap_args:
+  en: Rational Distillation
+  zh: 析理之纯化
+  in:
+  - mishap
+  out:
+  - many
+  cost: 0
+  desc: 抽取出事故 iota 中的关键参数：无效的参数、需要的参数数量、出错的实体或位置等。若事故类型不被支持，则返回 Null。
+mishap_type:
+  en: Causal Purification
+  zh: 剖因之纯化
+  in:
+  - mishap
+  out:
+  - type
+  cost: 0
+  desc: 揭示事故 iota 内部的事故类型，以 TypeIota 的形式返回。若事故已衰变，会指出它是“损坏的事故”。
+new_idea:
+  en: Plato Meditation
+  zh: 柏拉图之精思
+  out:
+  - idea
+  cost: 0
+  desc: 返回一个空理型。
+quine:
+  en: Guardian Sequence Meditation
+  zh: 守护序列之精思
+  out:
+  - list
+  cost: 0
+  desc: 此图案返回一个特殊的图案列表，该列表在赫尔墨斯之策略后仍保持不变，也许这会有一些好的用途。
+summon_idea_entity:
+  en: Timaeus Magic
+  zh: 蒂迈欧之眼光
+  in:
+  - idea
+  - vec
+  cost: 0
+  desc: 根据给定理型在目标位置召唤具有理型属性的活体实体。消耗（最大生命值*10 + 速度*1000 + 攻击*100 + 护甲*50）紫水晶粉加上1枚充能紫水晶的媒质。
+throw:
+  en: Apollo's Gambit
+  zh: 阿波罗之策略
+  in:
+  - any
+  cost: 0
+  desc: 把一个Iota当做事故抛出，如果这个事故被捕获，则把那个iota压入栈顶
+type_iota:
+  en: Discerning Meditation
+  zh: 明辨之纯化
+  in:
+  - any
+  out:
+  - type_iota
+  cost: 0
+  desc: 获取栈顶 iota 的类型，以一个 TypeIota 形式返回，所谓的TypeIota，就是一种储存各种类型信息的Iota

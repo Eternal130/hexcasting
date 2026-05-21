@@ -1,0 +1,54 @@
+change_gravity:
+  en: Gravitate
+  zh: 施重力
+  in:
+  - entity
+  - vector
+  - number
+  cost: 0
+  desc: 接受一个实体，一个代表新重力方向的轴向向量，以及相对于标准重力强度的倍数。细节见后页。
+get_direction:
+  en: Falling Purification
+  zh: 坠落之纯化
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 返回施重力对实体的施力方向。若实体未受施重力影响，则返回 Null。
+get_duration:
+  en: Grasp Purification
+  zh: 抓握之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回施重力的效果在所给实体上还会持续多少个 1/20 秒。若实体未受施重力影响，则返回 0。
+get_strength:
+  en: Impact Purification
+  zh: 冲击之纯化
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回施重力的效果强度相对基线的倍数。若实体未受施重力影响，则返回 Null。
+get_true_direction:
+  en: Falling Purification II
+  zh: 坠落之纯化，第二型
+  in:
+  - entity
+  out:
+  - vector
+  cost: 0
+  desc: 返回重力对实体的实力方向。
+get_true_strength:
+  en: Impact Purification II
+  zh: 冲击之纯化，第二型
+  in:
+  - entity
+  out:
+  - number
+  cost: 0
+  desc: 返回实体所受重力的强度相对基线的倍数。

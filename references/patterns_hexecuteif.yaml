@@ -1,0 +1,94 @@
+can_break_block:
+  en: Can Break Block
+  zh: ''
+  in:
+  - vector
+  out:
+  - bool
+  cost: 0
+  desc: Take the position of a block and check whether it can be broken.
+can_place_block:
+  en: Can Place Block
+  zh: ''
+  in:
+  - vector
+  - bool
+  out:
+  - bool
+  cost: 0
+  desc: Accepts the position and flag for checking for liquid, and then checks whether
+    it is possible to place a block in this place
+eval_if:
+  en: Hermes' Deliberation
+  zh: ''
+  in:
+  - bool
+  - '[pattern] | pattern'
+  out:
+  - many
+  cost: 0
+  desc: This spell will assess the current magical environment and selectively execute
+    further spells if and only if the preconditions set by the caster are met.
+halt_if:
+  en: Charon's Caution
+  zh: ''
+  in:
+  - bool
+  cost: 0
+  desc: Similar to Charon's Gambit this spell stops the execution of subsequent spells,
+    but only if a specific condition is true.
+inv_drop_item:
+  en: Throw Item
+  zh: ''
+  in:
+  - invholder
+  - num
+  - num
+  cost: 0
+  desc: This spell accepts an Inventory Holder, a slot index, and a number as parameters.
+inv_occupied_slots:
+  en: Occupied Slots
+  zh: ''
+  in:
+  - invholder
+  out:
+  - '[num]'
+  cost: 0
+  desc: This spell accepts an Inventory Holder as its parameter and returns a list
+    of slots that are currently in use. Each element in the list represents a slot
+    that contains at least one item.
+inv_slot_count:
+  en: Inventory Size
+  zh: ''
+  in:
+  - invholder
+  out:
+  - num
+  cost: 0
+  desc: This spell accepts an Inventory Holder as its parameter and returns the total
+    number of slots available in the inventory. It helps determine the maximum capacity
+    of the inventory.
+inv_slot_item_count:
+  en: Number of Items in Slot
+  zh: ''
+  in:
+  - invholder
+  - num
+  out:
+  - num
+  cost: 0
+  desc: This spell takes an Inventory Holder and a slot index as parameters. It returns
+    the number of items present in the specified slot. It is important to note that
+    the slot must contain items, and it cannot be empty.
+inv_transfer_item:
+  en: Transfer Item
+  zh: ''
+  in:
+  - invholder
+  - num
+  - invholder
+  - num
+  - num
+  cost: 0
+  desc: This spell requires a source Inventory Holder, a source slot index, a target
+    Inventory Holder, a target slot index, and a number as parameters.

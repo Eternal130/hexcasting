@@ -1,0 +1,177 @@
+clear_modifiers:
+  en: Clear Modifiers
+  zh: 清除附加属性
+  cost: 0
+  desc: 重置我当前具有的所有生效附加属性。
+damage_self:
+  en: Damage Self
+  zh: 伤害自身
+  in:
+  - num
+  cost: 0
+  desc: 可以指明让自然从我的生命力中抽取多少媒质。
+modifier/busy/get:
+  en: Business Reflection
+  zh: 繁忙之精思
+  in:
+  - player
+  out:
+  - boolean
+  cost: 0
+  desc: 检验所给玩家是否正忙。
+modifier/busy/set:
+  en: Busy Self
+  zh: 自身繁忙
+  in:
+  - boolean
+  cost: 0
+  desc: 将我自己标为正忙或空闲。
+modifier/disoriented/get:
+  en: Disorientation Reflection
+  zh: 迷失之精思
+  out:
+  - num
+  cost: 0
+  desc: 检验我当前的迷失等级。
+modifier/disoriented/set:
+  en: Disorient
+  zh: 施加迷失
+  in:
+  - num
+  cost: 0
+  desc: 将我的迷失等级设为所给值。
+modifier/disregard/get:
+  en: Awareness Purification
+  zh: 知晓之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我是否忽视了实体。
+modifier/disregard/set:
+  en: Disregard
+  zh: 忽视
+  in:
+  - entity
+  - boolean
+  cost: 0
+  desc: 设置是否忽视某实体。若传入 Null 和 False，则重新显示所有实体。
+modifier/frail/get:
+  en: Frailness Reflection
+  zh: 脆弱之精思
+  out:
+  - num
+  cost: 0
+  desc: 检验我当前的最大生命值上限。-1 代表没有限制生效。
+modifier/frail/set:
+  en: Apply Frailness
+  zh: 施加脆弱
+  in:
+  - num
+  cost: 0
+  desc: 将我的最大生命值限制至 num 个半红心。负数会清除已有的附加属性。
+modifier/grounded/get:
+  en: Grounding Reflection
+  zh: 禁足之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我能否跳跃。
+modifier/grounded/set:
+  en: Apply Grounding
+  zh: 施加禁足
+  in:
+  - boolean
+  cost: 0
+  desc: 修改我的跳跃能力。
+modifier/intangible/get:
+  en: Intangibility Reflection
+  zh: 不可触之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我是否会碰撞到其他玩家。
+modifier/intangible/set:
+  en: Apply Intangibility
+  zh: 施加不可触
+  in:
+  - boolean
+  cost: 0
+  desc: 启用或禁用与其他玩家的碰撞效果。
+modifier/irrecovery/get:
+  en: Irrecovery Reflection
+  zh: 不可自愈之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我能否自然恢复。
+modifier/irrecovery/set:
+  en: Apply Irrecovery
+  zh: 施加不可自愈
+  in:
+  - boolean
+  cost: 0
+  desc: 压制我自然恢复的能力，或解除此压制效果。
+modifier/mark/get:
+  en: Attention Purification
+  zh: 注意力之纯化
+  in:
+  - entity
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我是否格外注意某实体。
+modifier/mark/set:
+  en: Mark Entity
+  zh: 标记实体
+  in:
+  - target
+  - color
+  cost: 0
+  desc: 标记一个实体，向其投去额外的注意力。在取消标记时，可用 Null 指代所有实体。
+modifier/nameless/get:
+  en: Nameless Reflection
+  zh: 无名之精思
+  out:
+  - num
+  cost: 0
+  desc: 检验我当前看见他人名称的能力。
+modifier/nameless/set:
+  en: Apply Namelessness
+  zh: 施加无名
+  in:
+  - num
+  cost: 0
+  desc: |-
+    改变我当前看见他人名称的能力。
+
+    此附加属性只会影响我自己的视觉，而不会影响他人感知你的方式。
+modifier/nearsighted/get:
+  en: Vision Reflection
+  zh: 视觉之精思
+  out:
+  - num
+  cost: 0
+  desc: 检验我当前的视野范围。-1 代表我完全不近视。
+modifier/nearsighted/set:
+  en: Apply Nearsightedness
+  zh: 施加近视
+  in:
+  - num
+  cost: 0
+  desc: 将我的视野范围限制至 num 格。负数距离会清除已有的附加属性。
+modifier/relaxed/get:
+  en: Relaxation Reflection
+  zh: 放松之精思
+  out:
+  - boolean
+  cost: 0
+  desc: 检验我能否疾跑。
+modifier/relaxed/set:
+  en: Apply Relaxation
+  zh: 施加放松
+  in:
+  - boolean
+  cost: 0
+  desc: 修改我的疾跑能力。

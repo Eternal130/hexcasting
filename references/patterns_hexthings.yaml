@@ -1,0 +1,108 @@
+dict_ents:
+  en: Entry Purification
+  zh: 条目之纯化
+  in:
+  - dict
+  out:
+  - list
+  cost: 0
+  desc: 返回字典中的键值对，各键值对均为长度为 2 的列表。
+dict_keys:
+  en: Accessor's Purification
+  zh: 访问器之纯化
+  in:
+  - dict
+  out:
+  - list
+  cost: 0
+  desc: 返回字典的键列表。
+dict_vals:
+  en: Accessed's Purification
+  zh: 访问对象之纯化
+  in:
+  - dict
+  out:
+  - list
+  cost: 0
+  desc: 返回字典的值列表。
+empty_dict:
+  en: Impasse Reflection
+  zh: 僵局之精思
+  out:
+  - dict
+  cost: 0
+  desc: 创建一个空字典 iota。
+insert:
+  en: Flattening Exaltation
+  zh: 扁平之提整
+  in:
+  - list
+  - num
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 与外科医师之提整类似，但会将第二列表的内容插入第一列表，而不是替换为列表本身。
+isgreatersent:
+  en: Shard Reflection
+  zh: 碎片之精思
+  out:
+  - bool | null
+  cost: 0
+  desc: 检验我当前的哨卫是否是卓越哨卫，无哨卫则返回 Null。
+make_range:
+  en: Ranger's Exaltation
+  zh: 范限之提整
+  in:
+  - num
+  - num
+  - (num | null)
+  out:
+  - list
+  cost: 0
+  desc: 创建介于 1 号 num 到 2 号 num 间的列表，步长为 3 号 num（传入 Null 则为 1）。例如，形如 [1, 2, 0.5] 的栈会给出列表
+    [1, 1.5]。
+requote:
+  en: Retrojection
+  zh: 回掷
+  cost: 0
+  desc: 在内投后绘制时，其会将栈上的所有 iota 置入转义的列表，并将栈恢复到原先的状态。
+uiua_drop:
+  en: Rejection Distillation
+  zh: 拒斥之馏化
+  in:
+  - list
+  - (num | [num])
+  out:
+  - list
+  cost: 0
+  desc: 维持之馏化的反操作，会删除指定的元素，而不是删除未指定的。
+uiua_rotate:
+  en: Ferris Distillation
+  zh: 摩天轮之馏化
+  in:
+  - list
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 按所给量移动列表元素，“超出”列表的元素会从另一端返回。
+uiua_take:
+  en: Retention Distillation
+  zh: 维持之馏化
+  in:
+  - list
+  - (num | [num])
+  out:
+  - list
+  cost: 0
+  desc: 根据第二参数保留列表元素。若参数为正数，则保留列表中的开头 n 个元素；若为负，则保留末尾 n 个。若第二参数为列表，则将其视作要保留元素的下标。
+uiua_where:
+  en: Deduction Purification
+  zh: 演绎之纯化
+  in:
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 挑选列表中自然认作 True 的元素，以列表形式返回它们的下标。

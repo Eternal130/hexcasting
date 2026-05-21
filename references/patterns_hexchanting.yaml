@@ -1,0 +1,7 @@
+imbue_equipment:
+  en: Imbue Equipment
+  zh: 装备融能
+  in:
+  - '[pattern]'
+  cost: 0
+  desc: 将所给媒质融注入另一只手中的紫水晶装备，后续使用装备时即会施法。消耗 9 个充能紫水晶；箭除外，消耗 5 个紫水晶碎片。

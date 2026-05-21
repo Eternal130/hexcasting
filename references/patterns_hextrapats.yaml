@@ -1,0 +1,559 @@
+angle_approach:
+  en: Turning Exaltation
+  zh: 转向之提整
+  in:
+  - num
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 以第三个值为步长，让第一个角转向第二个角。会选择最短路径。所有角均以弧度计。
+angle_dist:
+  en: Theta Distillation
+  zh: 西塔之馏化
+  in:
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 返回两角间最短的角度差，以弧度计。
+approach:
+  en: Approach Exaltation
+  zh: 趋近之提整
+  in:
+  - num
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 以第三个数为步长，让第一个数向第二个数靠近，不会过冲。
+cons_about_x:
+  en: Pitch Purification
+  zh: 俯仰之纯化
+  in:
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 将弧度角变为单位向量。该向量的 X 分量为 0。0 弧度对应 +Z，π/4 弧度对应 +Y。
+cons_about_y:
+  en: Yaw Purification
+  zh: 偏航之纯化
+  in:
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 将弧度角变为单位向量。该向量的 Y 分量为 0。0 弧度对应 +Z，π/4 弧度对应 -X。我曾读到过某些文献提到某种叫 F3 的东西，但我还找不出它的意义。
+cons_about_z:
+  en: Roll Purification
+  zh: 滚转之纯化
+  in:
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 将弧度角变为单位向量。该向量的 Z 分量为 0。0 弧度对应 -X，π/4 弧度对应 +Y。
+decrement:
+  en: Decrementation Purification
+  zh: 递减之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 递减 1。
+deg_to_rad:
+  en: Radian Purification
+  zh: 弧度之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 将角度变为弧度。相当于乘以 π 再除以 180。
+del_element/all:
+  en: Elimination Gambit II
+  zh: 消除之策略，第二型
+  in:
+  - list
+  - any
+  out:
+  - list
+  - num
+  cost: 0
+  desc: 移除栈顶 iota，而后移除列表中该 iota 的全部实例。返回从列表中移除的元素数量。
+del_element/first:
+  en: Elimination Gambit
+  zh: 消除之策略
+  in:
+  - list
+  - any
+  out:
+  - list
+  - bool
+  cost: 0
+  desc: 移除栈顶 iota，而后移除列表中该 iota 第一次出现的实例。若列表中存在该 iota，返回 True；否则返回 False。
+empty_set/entity:
+  en: 'Vacant Reflection: Entity Set'
+  zh: 空无之精思：实体集合
+  out:
+  - entity set
+  cost: 0
+  desc: 压入一个可包含实体的空集合。
+empty_set/num:
+  en: 'Vacant Reflection: Number Set'
+  zh: 空无之精思：数集合
+  out:
+  - num set
+  cost: 0
+  desc: 压入一个可包含数的空集合。
+empty_set/vec:
+  en: 'Vacant Reflection: Vector Set'
+  zh: 空无之精思：向量集合
+  out:
+  - vec set
+  cost: 0
+  desc: 压入一个可包含向量的空集合。
+eno_ah_ahah:
+  en: Vector Reflection -1
+  zh: 向量之精思，-1型
+  cost: 0
+  desc: ''
+false_eval:
+  en: Selene's Gambit
+  zh: 塞勒涅之策略
+  in:
+  - any
+  - ([pattern] | pattern)
+  out:
+  - many
+  cost: 0
+  desc: 若自然会将栈顶往下第二 iota 视作 False，则施放栈顶的图案或图案列表，与赫尔墨斯之策略类似。
+false_halt:
+  en: Styx's Gambit
+  zh: 斯堤克斯之策略
+  in:
+  - any
+  cost: 0
+  desc: 若自然会将栈顶 iota 视作 False，则强制停止咒术的施放，与卡戎之策略类似。
+from_polar:
+  en: Polar Distillation
+  zh: 极坐标之馏化
+  in:
+  - num
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 以俯仰和偏航两个极坐标角生成单位向量，均以弧度计。+Y 对应上方。偏航角为 0 对应 +Z，为 π/2 对应 -X。相关文献又提到了所谓的 F3。
+haha_ha_one:
+  en: Vector Reflection +1
+  zh: 向量之精思，+1型
+  out:
+  - vector
+  cost: 0
+  desc: 左图即逆时针图案会压入 (1, 1, 1)；右图即顺时针图案会压入 (-1, -1, -1)。
+in_range:
+  en: Range Exaltation
+  zh: 范围之提整
+  in:
+  - num/vec
+  - num
+  - num
+  - num
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个数在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。
+increment:
+  en: Incrementation Purification
+  zh: 递增之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 递增 1。
+index_for_each:
+  en: Djehuty's Gambit
+  zh: 杰胡提之策略
+  in:
+  - '[pattern]'
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 与托特之策略类似，但被遍历列表的各独立栈会额外将所选元素的下标压入栈顶。
+invert:
+  en: Reflection Purification
+  zh: 反照之纯化
+  in:
+  - num/vec
+  out:
+  - num/vec
+  cost: 0
+  desc: 求所给数/向量与 -1 相乘的积。
+last_n_set:
+  en: Bucketing Gambit
+  zh: 桶之策略
+  in:
+  - many
+  - num
+  out:
+  - set
+  cost: 0
+  desc: 从栈顶移除 num 个 iota，而后将它们加入此时栈顶的集合。被移除 iota 必须全部为数，或全部为向量，或全部为实体。
+len_eq:
+  en: Length Equality Distillation
+  zh: 长度相等之馏化
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若两向量的长度相等（在较小误差内），返回 True；否则返回 False。
+len_neq:
+  en: Length Inequality Distillation
+  zh: 长度不等之馏化
+  in:
+  - vec
+  - vec
+  out:
+  - bool
+  cost: 0
+  desc: 若两向量的长度不相等（超出较小误差），返回 True；否则返回 False。
+list_to_set:
+  en: Disordering Purification
+  zh: 解顺序之纯化
+  in:
+  - '[num]|[vec]|[entity]'
+  out:
+  - set
+  cost: 0
+  desc: 将栈顶的列表转换为集合。列表必须完全由数、向量、实体三者中的一者组成。
+main_for_each:
+  en: Anubis' Gambit
+  zh: 阿努比斯之策略
+  in:
+  - many
+  - '[pattern]'
+  - list
+  out:
+  - many
+  cost: 0
+  desc: 与托特之策略类似，但遍历会直接以主栈为运行环境，而非为各项单独复制新栈。
+main_index_for_each:
+  en: Ra's Gambit
+  zh: 拉之策略
+  in:
+  - many
+  - '[pattern]'
+  - list
+  out:
+  - many
+  cost: 0
+  desc: 与杰胡提之策略类似，但遍历会直接以主栈为运行环境，而非为各项单独复制新栈。
+nocon/bool_coerce:
+  en: 'Retention Gambit: Augur''s'
+  zh: 留项之策略：占卜师
+  in:
+  - A
+  out:
+  - A
+  - bool
+  cost: 0
+  desc: 将参数变换为布尔值。数 0、Null、False，以及空列表会变为 False。其余所有则变为 True。
+nocon/eq:
+  en: 'Retention Gambit: Equality'
+  zh: 留项之策略：相等
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数等于第二个（在较小误差内），返回 True。否则返回 False。
+nocon/greater:
+  en: 'Retention Gambit: Maximus'
+  zh: 留项之策略：至大
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数大于第二个，返回 True。否则返回 False。
+nocon/greater_eq:
+  en: 'Retention Gambit: Maximus II'
+  zh: 留项之策略：至大第二型
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数大于或等于第二个，返回 True。否则返回 False。
+nocon/len_eq:
+  en: 'Retention Gambit: Length Equality'
+  zh: 留项之策略：长度相等
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 若两向量的长度相等（在较小误差内），返回 True；否则返回 False。
+nocon/len_neq:
+  en: 'Retention Gambit: Length Inequality'
+  zh: 留项之策略：长度不等
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 若两向量的长度不相等（超出较小误差），返回 True；否则返回 False。
+nocon/less:
+  en: 'Retention Gambit: Minimus'
+  zh: 留项之策略：至小
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数小于第二个，返回 True。否则返回 False。
+nocon/less_eq:
+  en: 'Retention Gambit: Minimus II'
+  zh: 留项之策略：至小第二型
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数小于或等于第二个，返回 True。否则返回 False。
+nocon/neq:
+  en: 'Retention Gambit: Inequality'
+  zh: 留项之策略：不等
+  in:
+  - A
+  - B
+  out:
+  - A
+  - B
+  - bool
+  cost: 0
+  desc: 如果第一个参数不等于第二个（超出较小误差），返回 True。否则返回 False。
+normalize:
+  en: Norm Purification
+  zh: 归一之纯化
+  in:
+  - vec
+  out:
+  - vec
+  cost: 0
+  desc: 将向量的长度变为 1。
+out_range:
+  en: Range Exaltation II
+  zh: 范围之提整，第二型
+  in:
+  - num/vec
+  - num
+  - num
+  - num
+  out:
+  - bool
+  cost: 0
+  desc: 若第一个数不在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。
+rad_to_deg:
+  en: Degree Purification
+  zh: 角度之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 将弧度变为角度。相当于乘以 180 再除以 π。
+rand_range:
+  en: Entropy Distillation
+  zh: 熵之馏化
+  in:
+  - num
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 返回从第一个数（包含）到第二个数（不包含）之间的随机数。
+rand_vec:
+  en: Chaos Reflection
+  zh: 混沌之精思
+  out:
+  - vec
+  cost: 0
+  desc: 返回朝向随机方向的单位向量。
+rand_zero:
+  en: Entropy Purification
+  zh: 熵之纯化
+  in:
+  - num
+  out:
+  - num
+  cost: 0
+  desc: 返回 0（包含）到所给数（不包含）之间的随机数。
+rot_about_x:
+  en: Pitch Distillation
+  zh: 俯仰之馏化
+  in:
+  - vec
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 绕 X 轴将所给向量旋转所给弧度。
+rot_about_y:
+  en: Yaw Distillation
+  zh: 偏航之馏化
+  in:
+  - vec
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 绕 Y 轴将所给向量旋转所给弧度。
+rot_about_z:
+  en: Roll Distillation
+  zh: 滚转之馏化
+  in:
+  - vec
+  - num
+  out:
+  - vec
+  cost: 0
+  desc: 绕 Z 轴将所给向量旋转所给弧度。
+scronglwfijspoivjqwofklcrvewb:
+  en: Shuffling Purification
+  zh: 打乱之纯化
+  in:
+  - list
+  out:
+  - list
+  cost: 0
+  desc: 打乱列表各元素。
+set_insert_ret:
+  en: Insertion Gambit
+  zh: 入集合之策略
+  in:
+  - set
+  - (num|vec|entity)
+  out:
+  - set
+  - bool
+  cost: 0
+  desc: 移除栈顶元素，将其插入此时栈顶的集合。若元素已在集合中，返回 True；否则返回 False。该 iota 的类型必须符合集合类型。
+set_remove_ret:
+  en: Removal Gambit
+  zh: 出集合之策略
+  in:
+  - set
+  - (num|vec|entity)
+  out:
+  - set
+  - bool
+  cost: 0
+  desc: 移除栈顶元素，并从此时栈顶的集合中移除该元素。若元素曾在集合中，返回 True；否则返回 False。该 iota 的类型必须符合集合类型。
+set_to_list:
+  en: Ordering Purification
+  zh: 赋顺序之纯化
+  in:
+  - set
+  out:
+  - list
+  cost: 0
+  desc: 将栈顶的集合转换为列表。顺序随自然心情而定。
+splat_set:
+  en: Spilling Disintegration
+  zh: 泼洒之拆解
+  in:
+  - set
+  out:
+  - many
+  cost: 0
+  desc: 移除栈顶集合，而后将其中元素全部压入栈顶。顺序随自然心情而定。
+split_list:
+  en: Separation Gambit
+  zh: 分割之策略
+  in:
+  - list
+  - num
+  out:
+  - list
+  - list
+  cost: 0
+  desc: 在所给下标处分割列表。[a, b, c, d, e], 2 会返回 [a, b], [c, d, e]。
+swindle_list:
+  en: Swindler's Distillation
+  zh: 骗徒之馏化
+  in:
+  - list
+  - num
+  out:
+  - list
+  cost: 0
+  desc: 重排列表的元素，方式与骗徒之策略重排栈的一致。给定负值会从开头起进行重排，而非从末尾起。
+to_polar:
+  en: Polar Decomposition
+  zh: 极坐标之分解
+  in:
+  - vec
+  out:
+  - num
+  - num
+  cost: 0
+  desc: 将向量的方向转换为俯仰和偏航两个极坐标角，均以弧度计。+Y 对应上方。偏航角为 0 对应 +Z，为 π/2 对应 -X。相关文献又提到了所谓的 F3。
+true_eval:
+  en: Helios' Gambit
+  zh: 赫利俄斯之策略
+  in:
+  - any
+  - ([pattern] | pattern)
+  out:
+  - many
+  cost: 0
+  desc: 若自然会将栈顶往下第二 iota 视作 True，则施放栈顶的图案或图案列表，与赫尔墨斯之策略类似。
+true_halt:
+  en: Acheron's Gambit
+  zh: 阿刻戎之策略
+  in:
+  - any
+  cost: 0
+  desc: 若自然会将栈顶 iota 视作 True，则强制停止咒术的施放，与卡戎之策略类似。
+vec_dist:
+  en: Distance Distillation
+  zh: 距离之馏化
+  in:
+  - vec
+  - vec
+  out:
+  - num
+  cost: 0
+  desc: 返回两向量间的距离。

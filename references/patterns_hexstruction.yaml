@@ -1,0 +1,130 @@
+bounding_box:
+  en: Bounding Purification
+  zh: 界限之纯化
+  in:
+  - structure
+  out:
+  - '[number]'
+  cost: 0
+  desc: 移除栈顶结构，返回其尺寸，格式为 [x, y, z]。
+display_structure:
+  en: Visualize Structure
+  zh: 显示结构
+  in:
+  - vec
+  - structure
+  - num
+  cost: 0
+  desc: 移除栈顶的结构原点向量、一个结构和一个 0 到 72000 之间的数，第三参数代表持续时间。
+load_structure:
+  en: Actualize Structure
+  zh: 实现结构
+  in:
+  - vec
+  - structure
+  cost: 0
+  desc: |-
+    移除栈顶结构原点向量和一个结构，并尝试在该原点的位置处放置结构，同时清除其他存储位置中代表同一结构的 iota。如果结构的任意一个部分与其他方块重叠，即会招致事故。
+    每放置一个方块消耗大约 1/8 个紫水晶粉。
+mirror_front_back:
+  en: Mirror Purification Z
+  zh: 镜像之纯化，Z型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 前后翻转结构，也即跨 Z 轴镜像。
+mirror_left_right:
+  en: Mirror Purification X
+  zh: 镜像之纯化，X型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 左右翻转结构，也即跨 X 轴镜像。
+mirror_vertical:
+  en: Mirror Purification Y
+  zh: 镜像之纯化，Y型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 上下翻转结构，也即跨 Y 轴镜像。
+rotate_clockwise:
+  en: Rotation Purification Clockwise Y
+  zh: 旋形之纯化，顺时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构顺时针旋转 90 度。
+rotate_clockwise_x:
+  en: Rotation Purification Clockwise X
+  zh: 旋形之纯化，X顺时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构绕 X 轴顺时针旋转 90 度。
+rotate_clockwise_z:
+  en: Rotation Purification Clockwise Z
+  zh: 旋形之纯化，Z顺时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构绕 Z 轴顺时针旋转 90 度。
+rotate_counterclockwise:
+  en: Rotation Purification Counter-Clockwise Y
+  zh: 旋形之纯化，逆时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构逆时针旋转 90 度。
+rotate_counterclockwise_x:
+  en: Rotation Purification Counter-Clockwise X
+  zh: 旋形之纯化，X逆时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构绕 X 轴逆时针旋转 90 度。
+rotate_counterclockwise_z:
+  en: Rotation Purification Counter-Clockwise Z
+  zh: 旋形之纯化，Z逆时针型
+  in:
+  - structure
+  out:
+  - structure
+  cost: 0
+  desc: 将所存结构绕 Z 轴逆时针旋转 90 度。
+save_structure:
+  en: Devour Structure
+  zh: 吞噬结构
+  in:
+  - vec
+  - vec
+  out:
+  - structure
+  cost: 0
+  desc: |-
+    移除栈顶两个位置向量，并吞噬这两个位置作为角落所定义的区域，然后把产物存储为结构 iota。
+    每吞噬一个方块消耗大约 1/8 个紫水晶粉。
+transformations:
+  en: Structure Transformation Purification
+  zh: 变换之纯化
+  in:
+  - structure
+  out:
+  - '[number]'
+  cost: 0
+  desc: 移除栈顶结构，返回其经历的变换，格式为 [镜像, 垂直镜像, X轴旋转, Y轴旋转, Z轴旋转]。

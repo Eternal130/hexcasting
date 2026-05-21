@@ -1,0 +1,163 @@
+check_item:
+  en: Check Item
+  zh: 检查物品
+  in:
+  - '[patterns]'
+  out:
+  - bool
+  cost: 0
+  desc: 检查物品的功能和唤回物品类似。但它只需要咒术返回一个布尔值。如果所有布尔值中有一个为 True，则法术结束并返回 True。
+exchange_mind:
+  en: Exchange Mind
+  zh: 交换意识
+  in:
+  - vector
+  - entity
+  cost: 0
+  desc: 这个⋯⋯有点熟悉。此法术接受一个村民和一个商人导向石，并交换它们的职业。重新排布职业所需的各类知识要消耗 1 个充能紫水晶。
+get_craft_count:
+  en: Get Craft Count
+  zh: 获取合成次数
+  in:
+  - vec
+  out:
+  - number
+  cost: 0
+  desc: 获取样板组装器批量合成配方的次数。
+get_item:
+  en: Reawaken Item
+  zh: 唤回物品
+  in:
+  - '[patterns]'
+  cost: 0
+  desc: 此图案接受一个咒术，并对所存储的所有物品组（运行时置于栈顶）运行。运行该咒术后，图案还需要栈中按顺序存在一个整数，一个向量和一个布尔值。
+get_items:
+  en: List Items
+  zh: 列出物品
+  out:
+  - '[item stack]'
+  cost: 0
+  desc: 将口袋模拟器中的物品返回为物品组 iota。无需消耗媒质。
+get_sents:
+  en: Locate Pseudosentinels
+  zh: 定位伪哨卫
+  out:
+  - '[vectors]'
+  cost: 0
+  desc: 按激活顺序获取所有伪哨卫当前的位置。无需消耗媒质。
+get_storage:
+  en: Get Vessels
+  zh: 获取容具
+  out:
+  - '[vecs]'
+  cost: 0
+  desc: 返回当前法术环激活的容具。大概可以用来检查法术环是否获取到了容具。
+get_trades:
+  en: Merchant's Purification
+  zh: 商人之纯化
+  in:
+  - vec
+  out:
+  - complicated
+  cost: 0
+  desc: 这个法术的返回值看着可能很唬人，但其实不算非常复杂⋯⋯大概吧。接受一个商人导向石，并返回：[[物品组, 物品组, 物品组, 数]...]。无需消耗媒质。
+induce_restock:
+  en: Induce Restock
+  zh: 触发补货
+  in:
+  - vector
+  cost: 0
+  desc: 在查阅文献时，我偶然发现了这条卓越法术。它能够接受商人导向石的位置，并强令其补货，效果同日出日落时的补货一致。消耗 5 个充能紫水晶。
+media_reflection:
+  en: Circle Media Rfln.
+  zh: 环质之精思
+  out:
+  - number
+  cost: 0
+  desc: 将促动石的当前媒质量压入栈顶，以紫水晶粉计。
+read_broadcast:
+  en: Review Broadcast
+  zh: 回顾广播
+  in:
+  - vec
+  out:
+  - any
+  cost: 0
+  desc: |-
+    尝试读取所给向量处的 Iota 之门。如果该处无 Iota 之门则返回垃圾。
+    在法术环外施放不会招致事故，无需消耗媒质媒质，也不受影响范围限制。
+set_craft:
+  en: Set Recipe
+  zh: 设置配方
+  in:
+  - vec
+  - '[item stack|item type|null]'
+  cost: 100
+  desc: 为样板组装器设置合成配方。接受包含 Null、物品、物品变种的列表，并将此列表应用于目标组装器。
+set_craft_count:
+  en: Set Craft Count
+  zh: 设置合成次数
+  in:
+  - vec
+  - number
+  cost: 0
+  desc: 设置样板组装器批量合成配方的次数。
+set_macro:
+  en: Bind Macro
+  zh: 绑定宏
+  in:
+  - vec
+  - any iota
+  - pattern
+  cost: 100
+  desc: |-
+    此图案会为目标位置处的法术刻印器绑定一个图案和一个 iota。
+
+    在法术环外施放不会招致事故。消耗极少量媒质。
+set_sents:
+  en: Apply Pseudosentinels
+  zh: 安置伪哨卫
+  in:
+  - '[vectors]'
+  cost: 0
+  desc: 接受一个向量列表，并尝试将伪哨卫移动到对应位置。
+set_slot:
+  en: Set Slot
+  zh: 设置槽位
+  in:
+  - int
+  cost: 0
+  desc: 接受 0 到 5（两端闭）的数，并依此设置口袋模拟器的手持槽位。无需消耗媒质。
+sort_items:
+  en: Reorient Items
+  zh: 重整物品
+  cost: 500000
+  desc: 在某些情况下，容具会变得杂乱无章，同种物品被分散到不同的容具里去。这条好用的法术就可以整理它们，但它有代价：需消耗 5 个充能紫水晶。
+store_item:
+  en: Lay Item
+  zh: 容纳物品
+  in:
+  - entity
+  cost: 0
+  desc: 向容具存入物品比取出容易。此图案会接受一个物品实体，并将其轻巧地存入激活的存储容具。每有一个激活的容具消耗 1/8 个紫水晶粉。
+wave_normal:
+  en: Wave Facing Rfln.
+  zh: 波向之精思
+  out:
+  - vector
+  cost: 0
+  desc: 将媒质波的当前朝向压入栈顶。如果当前方块没有朝向，则返回 (0, 0, 0)。
+wave_position:
+  en: Wave Location Rfln.
+  zh: 波位之精思
+  out:
+  - vector
+  cost: 0
+  desc: 将媒质波的当前位置压入栈顶。
+wave_speed:
+  en: Wave Speed Rfln.
+  zh: 波速之精思
+  out:
+  - number
+  cost: 0
+  desc: 将媒质波的当前速度压入栈顶。测量方法是：在流入下一块石板前，媒质波需等待多少个 1/20 秒。
