@@ -1,5 +1,5 @@
 ---
-name: hexcasting-spell-gen
+name: hexparse-spell-gen
 description: "Generate HexParse spell code from natural language. Triggers on hexcasting, hexparse, spell, pattern, iota, hex casting, 咒法学, 法术, 咒术, 术式, 施法, pattern generation."
 ---
 

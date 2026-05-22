@@ -15,7 +15,7 @@
 ## 目录结构
 
 ```
-hexcasting/
+hexparse-spell-skill/
 ├── README.md                            ← 本文件
 ├── SKILL.md                             ← Skill 主文件（角色 + 规则 + 输出格式）
 └── references/
@@ -34,10 +34,10 @@ hexcasting/
 
 ```bash
 # 全局安装（所有项目可用）
-cp -r hexcasting/ ~/.claude/skills/hexcasting/
+cp -r hexparse-spell-skill/ ~/.claude/skills/hexparse-spell-skill/
 
 # 或者用符号链接
-ln -s "$(pwd)/hexcasting" ~/.claude/skills/hexcasting
+ln -s "$(pwd)/hexparse-spell-skill" ~/.claude/skills/hexparse-spell-skill
 ```
 
 安装后，在 Claude Code 中对话时会自动加载。也可以用 `/skill` 命令手动激活。
@@ -46,28 +46,28 @@ ln -s "$(pwd)/hexcasting" ~/.claude/skills/hexcasting
 
 ```bash
 # 全局安装
-cp -r hexcasting/ ~/.agents/skills/hexcasting/
+cp -r hexparse-spell-skill/ ~/.agents/skills/hexparse-spell-skill/
 
 # 或者用符号链接
-ln -s "$(pwd)/hexcasting" ~/.agents/skills/hexcasting
+ln -s "$(pwd)/hexparse-spell-skill" ~/.agents/skills/hexparse-spell-skill
 ```
 
 ### Cursor
 
 ```bash
 # 项目级安装（在项目根目录下执行）
-cp -r hexcasting/ .cursor/skills/hexcasting/
+cp -r hexparse-spell-skill/ .cursor/skills/hexparse-spell-skill/
 ```
 
 ### 手动安装（通用）
 
-将整个 `hexcasting/` 目录复制到对应工具的 skills 目录下，确保 `SKILL.md` 位于 `skills/hexcasting/SKILL.md`。
+将整个 `hexparse-spell-skill/` 目录复制到对应工具的 skills 目录下，确保 `SKILL.md` 位于 `skills/hexparse-spell-skill/SKILL.md`。
 
 | 工具 | 路径 | 作用域 |
 |---|---|---|
-| Claude Code | `~/.claude/skills/hexcasting/` | 全局 |
-| OpenCode | `~/.agents/skills/hexcasting/` | 全局 |
-| Cursor | `<project>/.cursor/skills/hexcasting/` | 项目级 |
+| Claude Code | `~/.claude/skills/hexparse-spell-skill/` | 全局 |
+| OpenCode | `~/.agents/skills/hexparse-spell-skill/` | 全局 |
+| Cursor | `<project>/.cursor/skills/hexparse-spell-skill/` | 项目级 |
 
 ## 使用方式
 
