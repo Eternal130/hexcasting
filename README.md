@@ -94,9 +94,14 @@ cp -r hexcasting/ .cursor/skills/hexcasting/
 
 ## 数据来源
 
-- 图案签名：从游戏源码 / 官方文档导出
+- 图案签名：使用 [ExportPatterns](https://github.com/Eternal130/ExportPatterns)从游戏中导出
 - 法术示例：来自 [hexParse_scripts](https://github.com/YukkuriC/hexParse_scripts) 仓库（MIT 协议）
 - 语法参考：[HexParseMod SYNTAX.md](https://github.com/YukkuriC/HexParseMod/blob/main/SYNTAX.md) / [CONFIGS.md](https://github.com/YukkuriC/HexParseMod/blob/main/CONFIGS.md)
+
+## 注意事项
+由于很多法术并没有在手册描述中具体的说明法术效果以及输入输出参数的含义，导致生成的法术会不准确甚至无法使用。尽管已经尽力去优化法术描述，仍然有很多漏网之鱼。
+
+欢迎提交issue/pr 来优化本项目
 
 ## 相关链接
 

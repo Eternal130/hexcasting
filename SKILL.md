@@ -105,6 +105,35 @@ break_block             // [vector] → []
 - **禁止使用宏（`#` 开头）和方言** — 非所有用户都有定义
 - 高级法术（如 `lightning`、`brainsweep`）需在备注中提醒解锁条件
 
+### 规则 3.5：`[pattern]` 类型参数必须使用 Lambda `()` 而非列表 `[]`
+
+当图案签名中参数类型标注为 `[pattern]` 时，表示需要一个**可执行图案（PatternIota / Lambda）**，而不是普通列表（ListIota）。
+
+**必须用 `()` 的场景**：
+- **craft 系列图案**（craft/artifact、craft/cypher、craft/trinket、craft/scroll）的第二个参数 — 要写入物品的法术代码
+- **if 的分支** — true/false 分支都是 PatternIota
+- **for_each 的循环体** — lambda 形式的循环体
+- **eval 的执行目标** — 当需要执行一段代码时
+- **write/local 存储后通过 read/local eval 调用** — 存储的是可执行 lambda
+
+**用 `[]` 的场景**：
+- 纯数据集合（坐标列表、实体列表、物品列表等）
+- for_each 的遍历目标（被遍历的那个列表）
+
+**根本区别**：`()` 创建 Lambda（可执行闭包），`[]` 创建 ListIota（纯数据）。造物/杂件/缀品在使用时会执行 Lambda，但不会执行列表。
+
+```hexparse
+// ✅ 正确：造物中写入可执行 Lambda
+get_caster entity_pos/eye
+( get_caster entity_pos/eye get_caster get_entity_look raycast/entity read eval )
+craft/artifact
+
+// ❌ 错误：用列表写入造物 — 造物无法执行列表内容
+get_caster entity_pos/eye
+[ get_caster entity_pos/eye get_caster get_entity_look raycast/entity read eval ]
+craft/artifact
+```
+
 ### 规则 4：媒质预算
 
 生成法术时估算媒质消耗，在备注中告知用户：

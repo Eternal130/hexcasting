@@ -378,14 +378,32 @@ if eval
 
 签名：`if` in: `bool, pattern, pattern` → 消耗第一个 pattern，执行第二个
 
-### 7.2 执行列表（eval）
+### 7.2 执行代码（eval）
 
 ```
-// 执行栈顶的图案列表
-[ <图案序列> ] eval
+// 执行栈顶的 Lambda（推荐）
+( <图案序列> ) eval
 
 // 执行单个图案（用考察引用）
 \ <图案> eval
+```
+
+⚠️ **注意**：`eval` 需要接收 **PatternIota（Lambda）** 作为执行目标。必须用 `()` 包裹要执行的代码，**不要用 `[]`**。`[]` 产生的是 ListIota（纯数据），eval 无法正确执行。
+
+### 7.2.1 写入物品（craft 系列）
+
+所有 craft 系列图案（craft/artifact、craft/cypher、craft/trinket、craft/scroll）的第二个参数类型为 `[pattern]`，必须使用 Lambda：
+
+```
+// 正确：用 Lambda 写入造物
+get_caster entity_pos/eye                              // 获取掉落物实体
+( <要写入物品的法术代码> )                               // Lambda 法术体
+craft/artifact
+
+// 错误：用列表写入 — 造物无法执行列表内容
+get_caster entity_pos/eye
+[ <要写入物品的法术代码> ]                               // ❌ 这是 ListIota
+craft/artifact
 ```
 
 ### 7.3 循环（for_each）

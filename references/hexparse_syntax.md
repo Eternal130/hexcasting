@@ -70,7 +70,7 @@ aqawed
 | `)` | Retrospection | 反思 — 结束 lambda |
 | `\` 或 `escape` | Consideration | 考察 — 将图案本身作为 iota 压入 |
 
-### 1.7 嵌套列表
+### 1.7 嵌套列表与 Lambda
 
 列表用 `[` `]`，lambda 用 `(` `)`，**两对分隔符必须各自配对**，不可混用。
 
@@ -78,10 +78,23 @@ aqawed
 [ get_caster entity_pos/eye ]
 ```
 
-- `[` 开始列表，`]` 结束列表
-- `(` 开始 lambda，`)` 结束 lambda
+- `[` 开始列表，`]` 结束列表 — 产生 **ListIota**（纯数据集合）
+- `(` 开始 lambda，`)` 结束 lambda — 产生 **PatternIota**（可执行闭包）
 - 可任意深度嵌套
-- 通常与 `eval`、`for_each` 等图案配合使用
+- 通常与 `eval`、`for_each`、`craft/*`、`if` 等图案配合使用
+
+#### `[` vs `(` 选择指南
+
+| 场景 | 使用 | 原因 |
+|---|---|---|
+| craft 系列图案写入的法术代码 | `()` | 需要可执行的 PatternIota |
+| if 的 true/false 分支 | `()` | if 参数类型为 pattern |
+| for_each 的循环体 | `()` | 需要可执行的 Lambda |
+| eval 的执行目标 | `()` | 需要执行一段代码 |
+| for_each 的遍历目标（被遍历的数据） | `[]` | 纯数据集合 |
+| 一组坐标、实体、物品等数据 | `[]` | 纯数据集合 |
+
+**核心判断**：如果这段代码需要被 **执行**（eval / if / for_each 循环体 / craft 写入），用 `()`。如果是**数据**（遍历目标 / 坐标集），用 `[]`。
 
 示例 — 列表内嵌套 lambda 并立即执行：
 
@@ -93,6 +106,14 @@ aqawed
 
 ```
 ( get_caster entity_pos/eye raycast break_block ) swap for_each
+```
+
+示例 — 用 lambda 写入造物：
+
+```
+get_caster entity_pos/eye
+( read eval )
+craft/artifact
 ```
 
 ---
