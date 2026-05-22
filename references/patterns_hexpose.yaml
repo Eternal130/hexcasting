@@ -4,7 +4,7 @@ absorption_hearts:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回玩家的魔法心数。使用半颗心作为单位。
 am_enlightened:
@@ -13,7 +13,7 @@ am_enlightened:
   in:
   - player entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验所给玩家是否和我一样经过启迪。
 biome_to_villager:
@@ -31,7 +31,7 @@ block_blast_resistance:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 压入给定类型方块对爆炸的抗性。
 block_hardness:
@@ -40,7 +40,7 @@ block_hardness:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 压入挖掘给定类型方块的难易程度。
 block_map_color:
@@ -49,25 +49,25 @@ block_map_color:
   in:
   - identifier
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回所给方块在地图上的颜色。
 blockstate_crop:
   en: Farmer's Purification
   zh: 农夫之纯化
   in:
-  - vector
+  - vec
   out:
-  - number/null
+  - num/null
   cost: 0
   desc: 压入一个 0 到 1 的数，对应农作物的生长进度，对蜂巢、堆肥桶、炼药锅同样有效。奇怪的是，对蛋糕也有效。
 blockstate_rotation:
   en: Orientation Purification
   zh: 方向之纯化
   in:
-  - vector
+  - vec
   out:
-  - vector/null
+  - vec/null
   cost: 0
   desc: 压入方块的朝向向量。若该类方块不区分朝向，则返回 Null。
 book_sources:
@@ -77,7 +77,7 @@ book_sources:
   - item
   out:
   - text
-  - number
+  - num
   cost: 0
   desc: 返回书的作者及书的复制代数。
 breedable:
@@ -86,7 +86,7 @@ breedable:
   in:
   - entity
   out:
-  - boolean/null
+  - bool/null
   cost: 0
   desc: 检验动物是否处于热恋状态，准备繁衍生息；若该生物无法进行此类繁殖行为，则返回 Null。
 burning:
@@ -95,7 +95,7 @@ burning:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回实体身上的火焰距自然熄灭剩余多少秒，实体未在燃烧则返回 -1。
 cat_variant:
@@ -131,7 +131,7 @@ count_max_stack:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品，返回其中最多可堆叠多少物品。
 count_stack:
@@ -140,7 +140,7 @@ count_stack:
   in:
   - item
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品，返回其中物品数量。
 create_stack:
@@ -148,7 +148,7 @@ create_stack:
   zh: 献物之纯化
   in:
   - identifier
-  - number
+  - num
   out:
   - item
   cost: 0
@@ -168,7 +168,7 @@ creeper_fuse:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回苦力怕爆炸的进度。
 damage_max_stack:
@@ -177,7 +177,7 @@ damage_max_stack:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品，返回物品的耐久度上限。
 damage_stack:
@@ -186,7 +186,7 @@ damage_stack:
   in:
   - item
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品，返回物品所受的损坏值。
 edible:
@@ -195,14 +195,18 @@ edible:
   in:
   - identifier
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 接受一个物品标识，检验它是否可被我食用。
 entity_name:
   en: Name Purification
   zh: 名称之纯化
+  in:
+  - entity
+  out:
+  - text
   cost: 0
-  desc: ''
+  desc: 接受一个实体，返回其名称。
 entity_passengers:
   en: Jockey Purification
   zh: 骑士之纯化
@@ -227,71 +231,71 @@ entity_width:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 类似测高仪之纯化，但返回的不是实体的高度，而是实体的宽度。
 env_ambit:
   en: Ambit Purification
   zh: 影响范围之纯化
   in:
-  - entity/vector
+  - entity/vec
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验所给位置或实体是否处于影响范围中。
 env_circle:
   en: Constructed Reflection
   zh: 建构之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验该图案是否由某种卓伟之作施放。
 env_media:
   en: Media Reflection
   zh: 媒质之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 返回当前施放可用的媒质的量。
 env_offhand:
   en: Dexterity Reflection
   zh: 敏捷之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验该图案是否由施法者的主手施放。在没有手的施法者身上可能会产生奇怪的效果。
 env_packaged_hex:
   en: Device Reflection
   zh: 设备之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验该图案是否由任意施法物品施放。
 env_staff:
   en: Staff Reflection
   zh: 法杖之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验该图案是否由法杖施放。
 fluid_raycast:
   en: Dousing Distillation
   zh: 占水之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
-  - vector/null
+  - vec/null
   cost: 0
   desc: 与弓箭手之馏化类似，但只会瞄准液体，无视其余方块。
 fluid_surface_raycast:
   en: Lilypad Distillation
   zh: 睡莲之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
-  - vector/null
+  - vec/null
   cost: 0
   desc: 与建筑师之馏化类似，但只会瞄准液体，无视其余方块。
 get_air:
@@ -300,7 +304,7 @@ get_air:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 压入实体距离窒息剩余多少秒。对脱水的海洋生物和溺水的陆地生物均有效。
 get_armor:
@@ -323,7 +327,7 @@ get_block_inventory:
   en: Chest Purification
   zh: 箱子之纯化
   in:
-  - vector
+  - vec
   out:
   - list of items | null
   cost: 0
@@ -332,7 +336,7 @@ get_blockstates:
   en: Facet Purification
   zh: 侧征之纯化
   in:
-  - vector
+  - vec
   out:
   - list of identifiers
   cost: 0
@@ -348,16 +352,16 @@ get_comparator:
   en: Peripheral Purification
   zh: 外设之纯化
   in:
-  - vector
+  - vec
   out:
-  - number/null
+  - num/null
   cost: 0
   desc: 返回比较器对准给定位置时会输出的红石信号强度。
 get_day:
   en: Circadian Reflection
   zh: 昼夜之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 返回当天时间的进程，返回值在 0（一天刚开始）到 1（一天要结束）之间。
 get_dimension:
@@ -374,7 +378,7 @@ get_effect_amplifier:
   - entity
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 获取实体身上某效果的强度，无给定效果则返回 Null。
 get_effect_category:
@@ -383,7 +387,7 @@ get_effect_category:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 获取某效果对承受者造成的效应是“良性”与否。-1 为负面，0 为中性，1 为正面。
 get_effect_duration:
@@ -393,7 +397,7 @@ get_effect_duration:
   - entity
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 获取效果的持续时间，以 1/20 秒计，无给定效果则返回 Null。
 get_effects_entity:
@@ -418,7 +422,7 @@ get_einstein:
   en: Distortion Reflection
   zh: 扭曲之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验指南针和钟可否在此维度运作。
 get_enchantment_strength:
@@ -428,7 +432,7 @@ get_enchantment_strength:
   - item
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 获取物品中给定魔咒的强度。
 get_enchantments:
@@ -453,7 +457,7 @@ get_health:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 压入实体距离死亡还有多远。使用半颗心作为单位。
 get_hunger:
@@ -462,7 +466,7 @@ get_hunger:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品标识，返回它为我带来的饱腹感的量。
 get_inventory:
@@ -478,9 +482,9 @@ get_light:
   en: Luminance Purification
   zh: 光照之纯化
   in:
-  - vector
+  - vec
   out:
-  - number
+  - num
   cost: 0
   desc: 返回给定位置的光照等级，返回值在 0 到 15 之间。如果位置处于不透明方块内部，返回 0。
 get_mainhand:
@@ -498,7 +502,7 @@ get_max_air:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回给定类型实体在离开其呼吸环境后需多少秒开始窒息。
 get_max_health:
@@ -507,16 +511,16 @@ get_max_health:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 压入实体处于完全健康状态时的生命值。使用半颗心作为单位。
 get_media:
   en: Media Purification
   zh: 媒质之纯化
   in:
-  - entity | item | vector
+  - entity | item | vec
   out:
-  - number
+  - num
   cost: 0
   desc: 返回物品中的，或生物含有的，或生物持有的，或特种媒质存储方块含有的媒质。
 get_message:
@@ -525,14 +529,14 @@ get_message:
   out:
   - text
   - text
-  - number
+  - num
   cost: 0
   desc: 以文本形式返回最近一次使用聊天栏的玩家，同时以文本形式返回该消息，以及发送时间距现在有多少个 1/20 秒。
 get_moon:
   en: Lunar Reflection
   zh: 月相之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 返回当前的月相，返回值为可见的月亮照亮区域的占比。
 get_offhand:
@@ -550,7 +554,7 @@ get_player_hunger:
   in:
   - player entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回玩家的饥饿值。使用半个火腿作为单位。
 get_player_saturation:
@@ -559,16 +563,16 @@ get_player_saturation:
   in:
   - entity entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回玩家的饱和度。这一数据大致与饱腹感的持续时间对应。
 get_power:
   en: Battery Purification
   zh: 电池之纯化
   in:
-  - vector
+  - vec
   out:
-  - number
+  - num
   cost: 0
   desc: 返回给定位置的红石信号强度。
 get_saturation:
@@ -577,7 +581,7 @@ get_saturation:
   in:
   - identifier
   out:
-  - number
+  - num
   cost: 0
   desc: 接受一个物品标识，返回其饱和度。这一数据大致与饱腹感的持续时间对应。
 get_stack:
@@ -593,14 +597,14 @@ get_time:
   en: Temporal Reflection
   zh: 时间之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 压入世界经过的时间，主要用来计时，不受睡觉等事件的影响。以 1/20 秒计。
 get_weather:
   en: Meterologist's Reflection
   zh: 天气学家之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 压入一个代表天气的数。0 为晴天，1 为降雨，2 为雷暴。
 identify:
@@ -618,7 +622,7 @@ is_baby:
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验活体是否处于幼年状态。奇怪的是对盔甲架也有效。
 is_brainswept:
@@ -627,7 +631,7 @@ is_brainswept:
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验实体是否“被魔法手段去除了意识”。我总觉得它和剥离意识之间有种紧密的联系……
 is_meat:
@@ -636,7 +640,7 @@ is_meat:
   in:
   - identifier
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 接受一个物品标识，检验它是否是肉类，也即狼能否食用。
 is_sleeping:
@@ -645,7 +649,7 @@ is_sleeping:
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验玩家、猫、狐狸、以及其他实体是否处于睡眠状态。
 is_snack:
@@ -654,7 +658,7 @@ is_snack:
   in:
   - identifier
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 接受一个物品标识，检验它是否算作小食。
 is_sprinting:
@@ -663,7 +667,7 @@ is_sprinting:
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验玩家、猫、狐狸、以及其他实体是否在疾跑。速泳和疾跑后离地均算作疾跑。
 is_wet:
@@ -672,7 +676,7 @@ is_wet:
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验实体是否身处雨中、水中、或气泡柱中。
 item_frame_rotation:
@@ -681,7 +685,7 @@ item_frame_rotation:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回物品展示框的旋转方向，为 0 到 7 的整数。
 item_lore:
@@ -708,7 +712,7 @@ item_rarity:
   in:
   - item
   out:
-  - number
+  - num
   cost: 0
   desc: 测量物品的稀有度，返回为数，值越大越稀有。魔咒等特殊性质可能会提升物品的稀有度。
 item_variant:
@@ -717,7 +721,7 @@ item_variant:
   in:
   - item
   out:
-  - number
+  - num
   cost: 0
   desc: 如果物品会受到施法者之魅力的影响，则返回其当前外形对应的索引；否则返回 Null。
 item_variant_max:
@@ -726,7 +730,7 @@ item_variant_max:
   in:
   - item
   out:
-  - number
+  - num
   cost: 0
   desc: 如果物品会受到施法者之魅力的影响，则返回其可变化的外形总数；否则返回 Null。
 media_max_stack:
@@ -735,7 +739,7 @@ media_max_stack:
   in:
   - item
   out:
-  - number/null
+  - num/null
   cost: 0
   desc: 接受一个物品实体，若其无法存储媒质，返回 Null；否则返回其媒质存储上限。
 painting_variant:
@@ -782,12 +786,15 @@ query_blockstate:
   en: Facet Distillation
   zh: 侧征之馏化
   in:
-  - vector
+  - vec
   - identifier
   out:
   - any
   cost: 0
-  desc: 接收一个方块和一个侧征，返回该侧征的值。
+  desc: |-
+    接收一个方块和一个侧征，返回该侧征的值。
+    若方块没有给定侧征，则返回 Null。大多数情况下，返回的结果很好理解：布尔值、方向向量、整数，总之是最合乎侧征的 iota。
+    某些关系到状态等方面的侧征给出的是看似随机但恒定的整数。如果侧征太过生僻，即会返回无意义的 iota。
 read_book:
   en: Reading Purification
   zh: 阅读之纯化
@@ -820,7 +827,7 @@ text_bold:
   zh: 哥特式之策略
   in:
   - text
-  - boolean
+  - bool
   out:
   - text
   cost: 0
@@ -830,7 +837,7 @@ text_color:
   zh: 卢米埃尔之策略
   in:
   - text
-  - vector
+  - vec
   out:
   - text
   cost: 0
@@ -840,7 +847,7 @@ text_italics:
   zh: 马努提乌斯之策略
   in:
   - text
-  - boolean
+  - bool
   out:
   - text
   cost: 0
@@ -850,7 +857,7 @@ text_obfuscated:
   zh: 屏蔽之策略
   in:
   - text
-  - boolean
+  - bool
   out:
   - text
   cost: 0
@@ -860,7 +867,7 @@ text_strikethrough:
   zh: 编辑员之策略
   in:
   - text
-  - boolean
+  - bool
   out:
   - text
   cost: 0
@@ -870,7 +877,7 @@ text_underline:
   zh: 记录员之策略
   in:
   - text
-  - boolean
+  - bool
   out:
   - text
   cost: 0
@@ -881,7 +888,7 @@ theodolite:
   in:
   - entity
   out:
-  - vector
+  - vec
   cost: 0
   desc: 类似照准仪之纯化，但返回向量并不指向实体的视线，而是自其头部指向上方。
 villager_level:
@@ -890,7 +897,7 @@ villager_level:
   in:
   - entity
   out:
-  - number
+  - num
   cost: 0
   desc: 返回代表村民技艺功底和精通程度的数。
 villager_profession:

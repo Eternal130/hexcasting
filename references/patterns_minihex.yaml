@@ -9,23 +9,28 @@ damage_self:
   in:
   - num
   cost: 0
-  desc: 可以指明让自然从我的生命力中抽取多少媒质。
+  desc: |-
+    此图案会伤害我。其实际效果与过度施法类似，不过换来的媒质会直接散入环境，而非用于法术。
+    奇怪的是，我脑中的其他意识根本注意不到这种伤害。
+    可以指明让自然从我的生命力中抽取多少媒质。
 modifier/busy/get:
   en: Business Reflection
   zh: 繁忙之精思
   in:
   - player
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验所给玩家是否正忙。
 modifier/busy/set:
   en: Busy Self
   zh: 自身繁忙
   in:
-  - boolean
+  - bool
   cost: 0
-  desc: 将我自己标为正忙或空闲。
+  desc: |-
+    将我自己标为正忙或空闲。
+    和其他附加属性不一样，此附加属性可被其他人读取（通过繁忙之精思），不过依然只有我自己能修改。本身无效果。
 modifier/disoriented/get:
   en: Disorientation Reflection
   zh: 迷失之精思
@@ -39,14 +44,17 @@ modifier/disoriented/set:
   in:
   - num
   cost: 0
-  desc: 将我的迷失等级设为所给值。
+  desc: |-
+    将我的迷失等级设为所给值。
+    等级零对应正常的小地图/世界地图，等级一会禁用雷达，等级二会同时禁用地图和雷达。
+    当前仅支持 Xaero 的小地图和世界地图。
 modifier/disregard/get:
   en: Awareness Purification
   zh: 知晓之纯化
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我是否忽视了实体。
 modifier/disregard/set:
@@ -54,9 +62,12 @@ modifier/disregard/set:
   zh: 忽视
   in:
   - entity
-  - boolean
+  - bool
   cost: 0
-  desc: 设置是否忽视某实体。若传入 Null 和 False，则重新显示所有实体。
+  desc: |-
+    设置是否忽视某实体。
+    如需重新显示实体，传入 Null 和 True 可选择所有被忽视的实体，传入 Null 和 False 选择所有被忽视的类别，传入 Null 则选择所有被忽视的事物。
+    同时最多可忽略 128 个实体。
 modifier/frail/get:
   en: Frailness Reflection
   zh: 脆弱之精思
@@ -75,51 +86,57 @@ modifier/grounded/get:
   en: Grounding Reflection
   zh: 禁足之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我能否跳跃。
 modifier/grounded/set:
   en: Apply Grounding
   zh: 施加禁足
   in:
-  - boolean
+  - bool
   cost: 0
-  desc: 修改我的跳跃能力。
+  desc: |-
+    修改我的跳跃能力。
+    禁足时无法跳跃。
 modifier/intangible/get:
   en: Intangibility Reflection
   zh: 不可触之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我是否会碰撞到其他玩家。
 modifier/intangible/set:
   en: Apply Intangibility
   zh: 施加不可触
   in:
-  - boolean
+  - bool
   cost: 0
-  desc: 启用或禁用与其他玩家的碰撞效果。
+  desc: |-
+    启用或禁用与其他玩家的碰撞效果。
+    生效时，自然允许我和其他玩家占据同一片空间，而不会产生排斥力。为达成最佳效果，双方都应不可触。
 modifier/irrecovery/get:
   en: Irrecovery Reflection
   zh: 不可自愈之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我能否自然恢复。
 modifier/irrecovery/set:
   en: Apply Irrecovery
   zh: 施加不可自愈
   in:
-  - boolean
+  - bool
   cost: 0
-  desc: 压制我自然恢复的能力，或解除此压制效果。
+  desc: |-
+    压制我自然恢复的能力，或解除此压制效果。
+    此附加属性仅压制由饱足带来的自然恢复效果，其他来源的治疗（如瞬间治疗药水和生命恢复效果）仍有效。
 modifier/mark/get:
   en: Attention Purification
   zh: 注意力之纯化
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我是否格外注意某实体。
 modifier/mark/set:
@@ -129,7 +146,10 @@ modifier/mark/set:
   - target
   - color
   cost: 0
-  desc: 标记一个实体，向其投去额外的注意力。在取消标记时，可用 Null 指代所有实体。
+  desc: |-
+    标记一个实体，向其投去额外的注意力。在取消标记时，可用 Null 指代所有实体。
+    若颜色为向量，其各分量分别对应红、绿、蓝（范围为 0 到 1）。
+    若为 Null，则使用目标的染色剂颜色。True 会以白色标记目标，False 会解除标记。
 modifier/nameless/get:
   en: Nameless Reflection
   zh: 无名之精思
@@ -145,7 +165,7 @@ modifier/nameless/set:
   cost: 0
   desc: |-
     改变我当前看见他人名称的能力。
-
+    等级零会正常显示名称，等级一只会显示可直接看见的名称，等级二则会隐藏所有名称。
     此附加属性只会影响我自己的视觉，而不会影响他人感知你的方式。
 modifier/nearsighted/get:
   en: Vision Reflection
@@ -160,18 +180,22 @@ modifier/nearsighted/set:
   in:
   - num
   cost: 0
-  desc: 将我的视野范围限制至 num 格。负数距离会清除已有的附加属性。
+  desc: |-
+    将我的视野范围限制至 num 格。负数距离会清除已有的附加属性。
+    具体效果和失明较为类似，但不会妨碍我疾跑。
 modifier/relaxed/get:
   en: Relaxation Reflection
   zh: 放松之精思
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验我能否疾跑。
 modifier/relaxed/set:
   en: Apply Relaxation
   zh: 施加放松
   in:
-  - boolean
+  - bool
   cost: 0
-  desc: 修改我的疾跑能力。
+  desc: |-
+    修改我的疾跑能力。
+    放松时无法疾跑。

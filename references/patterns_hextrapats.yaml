@@ -8,7 +8,7 @@ angle_approach:
   out:
   - num
   cost: 0
-  desc: 以第三个值为步长，让第一个角转向第二个角。会选择最短路径。所有角均以弧度计。
+  desc: 以第三个值为步长，让第一个角转向第二个角。会选择最短路径。所有角均以弧度计。（为方便阅读，示例中使用角度单位。）例如：90, 135, 10 → 100（起点为 90，向 135 旋转 10 度）；10, 270, 30 → 340（起点为 10，向 270 旋转 35 度）；300, 90, 90 → 30（起点为 300，向 90 旋转 90 度）；20, 60, 180 → 60（起点为 20，向 60 旋转 180 度，并停在 60 处）。
 angle_dist:
   en: Theta Distillation
   zh: 西塔之馏化
@@ -121,8 +121,10 @@ empty_set/vec:
 eno_ah_ahah:
   en: Vector Reflection -1
   zh: 向量之精思，-1型
+  out:
+  - vec
   cost: 0
-  desc: ''
+  desc: 压入 (-1, -1, -1)。
 false_eval:
   en: Selene's Gambit
   zh: 塞勒涅之策略
@@ -154,7 +156,7 @@ haha_ha_one:
   en: Vector Reflection +1
   zh: 向量之精思，+1型
   out:
-  - vector
+  - vec
   cost: 0
   desc: 左图即逆时针图案会压入 (1, 1, 1)；右图即顺时针图案会压入 (-1, -1, -1)。
 in_range:
@@ -168,7 +170,7 @@ in_range:
   out:
   - bool
   cost: 0
-  desc: 若第一个数在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。
+  desc: 若第一个数在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。第四个数描述了检验的方式：0 为 min < val < max，1 为 min <= val < max，2 为 min < val <= max，3 为 min <= val <= max。
 increment:
   en: Incrementation Purification
   zh: 递增之纯化
@@ -384,7 +386,7 @@ out_range:
   out:
   - bool
   cost: 0
-  desc: 若第一个数不在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。
+  desc: 若第一个数不在第二个和第三个之间，返回 True；否则返回 False。若第一个参数是向量，则比较其长度。第四个数描述了检验的方式：0 为 val < min 或 max < val，1 为 val <= min 或 max < val，2 为 val < min 或 max <= val，3 为 val <= min 或 max <= val。
 rad_to_deg:
   en: Degree Purification
   zh: 角度之纯化

@@ -1,4 +1,4 @@
-2dup:
+﻿2dup:
   en: Dioscuri Gambit
   zh: 狄俄斯库里之策略
   in:
@@ -35,7 +35,7 @@ add_motion:
   zh: 驱动
   in:
   - entity
-  - vector
+  - vec
   cost: 0
   desc: |-
     移除栈顶的实体和表示方向的向量，然后将所给实体沿所给方向推动出去。驱动力的强度由向量的模长决定。
@@ -44,7 +44,7 @@ akashic/read:
   en: Akasha's Distillation
   zh: 阿卡夏之馏化
   in:
-  - vector
+  - vec
   - pattern
   out:
   - any
@@ -54,7 +54,7 @@ akashic/write:
   en: Akasha's Gambit
   zh: 阿卡夏之策略
   in:
-  - vector
+  - vec
   - pattern
   - any
   cost: 0
@@ -120,17 +120,19 @@ beep:
   en: Make Note
   zh: 弹奏音符
   in:
-  - vector
-  - number
-  - number
+  - vec
+  - num
+  - num
   cost: 0
-  desc: 移除栈顶的一个向量和两个数。在指定位置以指定乐器（由第一个数决定）弹奏一个音（由第二个数决定）。消耗极少量媒质。
+  desc: |-
+    移除栈顶的一个向量和两个数。在指定位置以指定乐器（由第一个数决定）弹奏一个音（由第二个数决定）。消耗极少量媒质。
+    共有 16 种乐器和 25 种音高。两者的下标均从 0 开始。
 blink:
   en: Blink
   zh: 闪现
   in:
   - entity
-  - number
+  - num
   cost: 0
   desc: |-
     移除栈顶的实体和表示长度的数，然后将所给实体沿其视线方向向前传送所给长度格。
@@ -139,7 +141,7 @@ bonemeal:
   en: Overgrow
   zh: 催生
   in:
-  - vector
+  - vec
   cost: 0
   desc: 使目标位置的植物或树苗更快成长，就像对其施以骨粉一样。消耗略多于 1 个紫水晶粉。
 bool_coerce:
@@ -156,14 +158,14 @@ brainsweep:
   zh: 剥离意识
   in:
   - entity
-  - vector
+  - vec
   cost: 0
-  desc: 我搞不懂这个法术……说实话，我也不清楚我到底想不想搞懂。
+  desc: 需提供一个村民实体和一个目标位置向量。将村民的意识剥离并注入目标方块中。接受任何职业的村民，前提是他们足够熟练。消耗 10 个充能紫水晶。
 break_block:
   en: Break Block
   zh: 破坏方块
   in:
-  - vector
+  - vec
   cost: 0
   desc: |-
     移除一个位置向量，然后破坏给定位置的方块。此法术能破坏几乎所有钻石镐能破坏的方块。
@@ -181,28 +183,28 @@ circle/bounds/max:
   en: Greater Fold Reflection
   zh: 主要折角之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回该法术环影响范围的东南靠上转角的位置。
 circle/bounds/min:
   en: Lesser Fold Reflection
   zh: 次要折角之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回该法术环影响范围的西北靠下转角的位置。
 circle/impetus_dir:
   en: Lodestone Reflection
   zh: 磁石之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 以单位向量返回该法术环的促动石的面朝方向。
 circle/impetus_pos:
   en: Waystone Reflection
   zh: 指路石之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回该法术环的促动石的位置。
 coerce_axial:
@@ -223,14 +225,14 @@ conjure_block:
   en: Conjure Block
   zh: 构筑方块
   in:
-  - vector
+  - vec
   cost: 0
   desc: 在给定位置构筑一个空灵缥缈却坚硬可触的，闪着光的方块。消耗大约 1 个紫水晶粉。
 conjure_light:
   en: Conjure Light
   zh: 构筑光源
   in:
-  - vector
+  - vec
   cost: 0
   desc: 在给定位置构筑一个发着我染色剂颜色的光的魔法光源。消耗大约 1 个紫水晶粉。
 const/double/e:
@@ -286,39 +288,39 @@ const/vec/0:
   en: Vector Reflection Zero
   zh: 向量之精思，零型
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回 (0, 0, 0)。
 const/vec/nx:
   en: Vector Reflection -X
   zh: 向量之精思，-X型
   cost: 0
-  desc: ''
+  desc: '返回 (-1, 0, 0)。'
 const/vec/ny:
   en: Vector Reflection -Y
   zh: 向量之精思，-Y型
   cost: 0
-  desc: ''
+  desc: '返回 (0, -1, 0)。'
 const/vec/nz:
   en: Vector Reflection -Z
   zh: 向量之精思，-Z型
   cost: 0
-  desc: ''
+  desc: '返回 (0, 0, -1)。'
 const/vec/px:
   en: Vector Reflection +X
   zh: 向量之精思，+X型
   cost: 0
-  desc: ''
+  desc: '返回 (1, 0, 0)。'
 const/vec/py:
   en: Vector Reflection +Y
   zh: 向量之精思，+Y型
   cost: 0
-  desc: ''
+  desc: '返回 (0, 1, 0)。'
 const/vec/pz:
   en: Vector Reflection +Z
   zh: 向量之精思，+Z型
   cost: 0
-  desc: ''
+  desc: '返回 (0, 0, 1)。'
 construct:
   en: Speaker's Distillation
   zh: 演讲者之馏化
@@ -337,7 +339,7 @@ construct_vec:
   - num
   - num
   out:
-  - vector
+  - vec
   cost: 0
   desc: 将三个数作为向量的 X，Y，Z 分量组合（自底向上排列）。
 cos:
@@ -356,14 +358,14 @@ craft/artifact:
   - entity
   - '[pattern]'
   cost: 0
-  desc: 消耗大约 10 个充能紫水晶。
+  desc: 需提供两个参数：一个用作储库的紫水晶物品实体（掉落物）和一个图案列表。另一只手中需持有对应的基础物品。消耗大约 10 个充能紫水晶。
 craft/battery:
   en: Craft Phial
   zh: 制作试剂瓶
   in:
   - entity
   cost: 0
-  desc: 将媒质注入一个玻璃瓶，从而制成试剂瓶。
+  desc: 需在另一只手中拿着一个玻璃瓶，并提供一个紫水晶物品实体（掉落物）作为参数。将媒质注入玻璃瓶制成试剂瓶。
 craft/cypher:
   en: Craft Cypher
   zh: 制作杂件
@@ -371,7 +373,7 @@ craft/cypher:
   - entity
   - '[pattern]'
   cost: 0
-  desc: 消耗大约 1 个充能紫水晶。
+  desc: 需提供两个参数：一个用作储库的紫水晶物品实体（掉落物）和一个图案列表。另一只手中需持有对应的基础物品。消耗大约 1 个充能紫水晶。
 craft/trinket:
   en: Craft Trinket
   zh: 制作缀品
@@ -379,19 +381,19 @@ craft/trinket:
   - entity
   - '[pattern]'
   cost: 0
-  desc: 消耗大约 5 个充能紫水晶。
+  desc: 需提供两个参数：一个用作储库的紫水晶物品实体（掉落物）和一个图案列表。另一只手中需持有对应的基础物品。消耗大约 5 个充能紫水晶。
 create_lava:
   en: Create Lava
   zh: 制造熔岩
   in:
-  - vector
+  - vec
   cost: 0
   desc: 在给定位置生成一格熔岩（或给流体容器注入至多一桶熔岩）。消耗大约 1 个充能紫水晶。
 create_water:
   en: Create Water
   zh: 制造水源
   in:
-  - vector
+  - vec
   cost: 0
   desc: 在给定位置生成一格水（或给流体容器注入至多一桶水）。消耗大约 1 个紫水晶粉。
 cycle_variant:
@@ -413,7 +415,7 @@ deconstruct_vec:
   en: Vector Disintegration
   zh: 向量之拆解
   in:
-  - vector
+  - vec
   out:
   - num
   - num
@@ -424,7 +426,7 @@ destroy_water:
   en: Destroy Liquid
   zh: 清除流体
   in:
-  - vector
+  - vec
   cost: 0
   desc: 清空给定位置的流体容器，或是清除给定位置周围的液体。消耗大约 2 个充能紫水晶。
 dispel_rain:
@@ -441,7 +443,10 @@ div:
   out:
   - num|vec
   cost: 0
-  desc: 执行除法或叉积。
+  desc: |-
+    执行除法或叉积。
+    操作如下：若栈顶为两个数，返回其商。若为一个数和一个向量，移除该数并将向量的每个分量与其相除。若为两个向量，计算其叉积。
+    第一第二种情况下，栈顶元素或其分量为除数，栈顶往下第二元素或其分量为被除数。警告：绝对不可除以零！
 duplicate:
   en: Gemini Decomposition
   zh: 双子之分解
@@ -457,7 +462,7 @@ duplicate_n:
   zh: 双子之策略
   in:
   - any
-  - number
+  - num
   out:
   - many
   cost: 0
@@ -466,7 +471,7 @@ edify:
   en: Edify Sapling
   zh: 启迪树苗
   in:
-  - vector
+  - vec
   cost: 0
   desc: 将媒质强制注入目标位置的树苗，使其长为启迪树。消耗大约 1 个充能紫水晶。
 empty_list:
@@ -482,7 +487,7 @@ entity_pos/eye:
   in:
   - entity
   out:
-  - vector
+  - vec
   cost: 0
   desc: 将栈顶的实体变为其眼部位置。这个图案比较适用于我自己。
 entity_pos/foot:
@@ -491,7 +496,7 @@ entity_pos/foot:
   in:
   - entity
   out:
-  - vector
+  - vec
   cost: 0
   desc: 将栈顶的实体变为其所站位置。这个图案比较适用于其他实体。
 equals:
@@ -508,7 +513,9 @@ erase:
   en: Erase Item
   zh: 清除物品
   cost: 0
-  desc: 清除另一只手中写有咒术或存有 iota 的物品。每个物品消耗大约 1 个紫水晶粉。
+  desc: |-
+    清除另一只手中写有咒术或存有 iota 的物品。每个物品消耗大约 1 个紫水晶粉。
+    此法术也会清除物品内存储的媒质，将其释放给自然并将物品恢复到其初始状态。此法术也能清除核心和法术书书页内容，同时去除其上密封。
 eval:
   en: Hermes' Gambit
   zh: 赫尔墨斯之策略
@@ -517,8 +524,10 @@ eval:
   out:
   - many
   cost: 0
-  desc: 移除栈顶的图案列表，然后就像我用法杖施法一样依次运行（直到碰到卡戎之策略）。如果一个 iota 已用考察或类似手段作为图案加入栈中，那么该 iota
+  desc: |-
+    移除栈顶的图案列表，然后就像我用法杖施法一样依次运行（直到碰到卡戎之策略）。如果一个 iota 已用考察或类似手段作为图案加入栈中，那么该 iota
     将在运行时被加到栈中。否则其将在非图案元素运行失败。
+    若与核心同时使用，它将提供极为强大的操控能力。然而，咒术能重复执行自身的次数是有限的——自然不会对失控的法术手软的！此外，由于这些图案产生的能量缺乏我的引导，任何失误都会导致后续操作立即瓦解。
 eval/cc:
   en: Iris' Gambit
   zh: 伊里斯之策略
@@ -527,35 +536,40 @@ eval/cc:
   out:
   - many
   cost: 0
-  desc: 此图案和赫尔墨斯之策略类似，也能运行图案或依次运行图案列表，但会在开始之前将一独特的“跳转” iota 压入栈中。
+  desc: |
+    此图案和赫尔墨斯之策略类似，也能运行图案或依次运行图案列表，但会在开始之前将一独特的“跳转” iota 压入栈中。
+    当执行至“跳转” iota 时，法术会直接跳过图案列表中剩余的图案至列表尾部。它能以可控方式退出多层嵌套调用的赫尔墨斯之策略，而卡戎之策略只能退出一层。“跳转” iota 甚至会在所有策略都执行完毕后还留在栈上。
 explode:
   en: Explosion
   zh: 爆炸
   in:
-  - vector
-  - number
+  - vec
+  - num
   cost: 0
-  desc: 移除栈顶的数和向量，并在所给位置产生一次强度为所给数的爆炸。
+  desc: |-
+    移除栈顶的数和向量，并在所给位置产生一次强度为所给数的爆炸。强度为 3 的爆炸与苦力怕的爆炸相当，4 则与 TNT 的相当。自然倒是不让我产生强度大于 10 的爆炸。
+    奇怪的是，这种爆炸伤不到我。也许是因为这爆炸是我引起的？
+    强度为 0 时消耗极少量媒质，每加一级强度多消耗 3 个紫水晶粉。
 explode/fire:
   en: Fireball
   zh: 火球
   in:
-  - vector
-  - number
+  - vec
+  - num
   cost: 0
-  desc: 移除栈顶的数和向量，并在所给位置产生一次强度为所给数的带火焰的爆炸。
+  desc: 移除栈顶的数和向量，并在所给位置产生一次强度为所给数的带火焰的爆炸。消耗 1 个紫水晶粉，每加一级强度多消耗 3 个紫水晶粉。就和爆炸一模一样，除了带点火。
 extinguish:
   en: Extinguish Area
   zh: 广域熄灭
   in:
-  - vector
+  - vec
   cost: 0
   desc: 熄灭周围较大区域内的火焰。消耗大约 6 个紫水晶粉。
 fisherman:
   en: Fisherman's Gambit
   zh: 渔夫之策略
   in:
-  - number
+  - num
   out:
   - any
   cost: 0
@@ -564,7 +578,7 @@ fisherman/copy:
   en: Fisherman's Gambit II
   zh: 渔夫之策略，第二型
   in:
-  - number
+  - num
   out:
   - any
   cost: 0
@@ -575,14 +589,17 @@ flight:
   in:
   - player
   cost: 0
-  desc: 此法术会将一束媒质在我身旁塑成翅膀状，并赋予其足够物质性，从而允许施法者滑翔。
+  desc: |-
+    此法术会将一束媒质在我身旁塑成翅膀状，并赋予其足够物质性，从而允许施法者滑翔。
+    这对翅膀的操作方式与鞘翅完全一致。目标（必须是玩家）会被弹起而升空，此时按下就能张开翅膀。这些翅膀十分脆弱，会在触碰到任意表面时破碎消失。长距飞行则可能需要驱动或者烟花火箭的协助。
+    消耗大约 1 个充能紫水晶。
 flight/can_fly:
   en: Aviator's Purification
   zh: 飞行员之纯化
   in:
   - entity
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检查玩家是否处于隐士之飞行或旅者之飞行的影响之下。
 flight/range:
@@ -590,17 +607,23 @@ flight/range:
   zh: 隐士之飞行
   in:
   - entity
-  - number
+  - num
   cost: 0
-  desc: 受范围限制的飞行法术。
+  desc: |-
+    受范围限制的飞行法术。
+    第二参数代表水平方向上的半径（以米计），在此范围内，法术能保持稳定。走出该范围就会结束该法术，滞空的物体会直接坠向地面。但只要一直待在这个范围内，法术的效果便会无限持续。此法术还会额外产生微量媒质用以标记安全区域中心点。
+    每米安全范围消耗大约 1 个紫水晶粉。
 flight/time:
   en: Wayfarer's Flight
   zh: 旅者之飞行
   in:
   - entity
-  - number
+  - num
   cost: 0
-  desc: 受时间限制的飞行法术。
+  desc: |-
+    受时间限制的飞行法术。
+    第二参数代表持续时间（以秒计），在此限制内，法术能保持稳定。持续时间超过限制就会结束该法术，滞空的物体会直接坠向地面。
+    此法术相对较昂贵，每秒持续时间消耗大约 1 个紫水晶碎片。我觉得它极其适合长途旅行。
 floor:
   en: Floor Purification
   zh: 取底之纯化
@@ -619,7 +642,9 @@ for_each:
   out:
   - list
   cost: 0
-  desc: 移除栈中的一个图案列表和一个列表，然后对后一列表中的每个元素运行前一图案列表。
+  desc: |-
+    移除栈中的一个图案列表和一个列表，然后对后一列表中的每个元素运行前一图案列表。
+    更确切地说，对于后一列表中的每个元素，它将：创建一个新栈，其中包括当前栈中的所有元素和后一列表中的一个元素。绘制前一列表中的所有图案。将该栈中剩余的所有元素存进一个列表。在所有元素都运行一遍后，将该列表压入原本的栈中。
 get_caster:
   en: Mind's Reflection
   zh: 意识之精思
@@ -631,7 +656,7 @@ get_entity:
   en: Entity Purification
   zh: 实体之纯化
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -640,7 +665,7 @@ get_entity/animal:
   en: 'Entity Purification: Animal'
   zh: 实体之纯化：动物
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -649,7 +674,7 @@ get_entity/item:
   en: 'Entity Purification: Item'
   zh: 实体之纯化：物品
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -658,7 +683,7 @@ get_entity/living:
   en: 'Entity Purification: Living'
   zh: 实体之纯化：生物
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -667,7 +692,7 @@ get_entity/monster:
   en: 'Entity Purification: Monster'
   zh: 实体之纯化：怪物
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -676,7 +701,7 @@ get_entity/player:
   en: 'Entity Purification: Player'
   zh: 实体之纯化：玩家
   in:
-  - vector
+  - vec
   out:
   - entity or null
   cost: 0
@@ -696,7 +721,7 @@ get_entity_look:
   in:
   - entity
   out:
-  - vector
+  - vec
   cost: 0
   desc: 将栈顶的实体变为其视线方向上的单位向量。
 get_entity_velocity:
@@ -705,7 +730,7 @@ get_entity_velocity:
   in:
   - entity
   out:
-  - vector
+  - vec
   cost: 0
   desc: 将栈顶的实体变为其移动方向上的向量，其模长为实体的移动速度。
 greater:
@@ -732,7 +757,9 @@ halt:
   en: Charon's Gambit
   zh: 卡戎之策略
   cost: 0
-  desc: 这个图案将强制停止咒术的施放。它独自出现可能没什么用，我只要不绘制图案或是放下法杖就行了。
+  desc: |-
+    这个图案将强制停止咒术的施放。它独自出现可能没什么用，我只要不绘制图案或是放下法杖就行了。
+    但当与赫尔墨斯之策略或托特之策略一起使用时，它就将发挥大用。那些图案会碰到这个休止符，但咒术本身不会停止，停止运行的是那些策略。它可以用来防止托特之策略将每个 iota 都运行一遍。这便是逃离疯狂的秘道。
 if:
   en: Augur's Exaltation
   zh: 占卜师之提整
@@ -748,7 +775,7 @@ ignite:
   en: Ignite
   zh: 点燃
   in:
-  - entity | vector
+  - entity | vec
   cost: 0
   desc: 在给定位置上方生火，或点燃给定实体，就像对其使用火焰弹一样。消耗大约 1 个紫水晶粉。
 index:
@@ -756,7 +783,7 @@ index:
   zh: 选择之馏化
   in:
   - list
-  - number
+  - num
   out:
   - any
   cost: 0
@@ -822,7 +849,7 @@ lightning:
   en: Summon Lightning
   zh: 召雷
   in:
-  - vector
+  - vec
   cost: 0
   desc: 我能命令苍穹！此法术会在我所想之处召唤一道落雷。消耗大约 3 个紫水晶碎片。
 logarithm:
@@ -854,7 +881,9 @@ mul:
   out:
   - num|vec
   cost: 0
-  desc: 执行乘法或点积。
+  desc: |-
+    执行乘法或点积。
+    操作如下：若栈顶为两个数，返回其积。若为一个数和一个向量，移除该数并将向量的每个分量与其相乘。若为两个向量，计算其点积。
 not:
   en: Negation Purification
   zh: 取非之纯化
@@ -900,7 +929,7 @@ place_block:
   en: Place Block
   zh: 放置方块
   in:
-  - vector
+  - vec
   cost: 0
   desc: |-
     移除一个位置向量，然后挑选一个方块并放在给定位置。
@@ -910,89 +939,89 @@ potion/absorption:
   zh: 黑阳当空
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予伤害吸收。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予伤害吸收。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/haste:
   en: Red Sun's Zenith
   zh: 红阳当空
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予急迫。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予急迫。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/levitation:
   en: Blue Sun's Nadir
   zh: 蓝阳西沉
   in:
   - entity
-  - number
+  - num
   cost: 0
-  desc: 给予飘浮。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予飘浮。数代表持续时间。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/night_vision:
   en: Blue Sun's Zenith
   zh: 蓝阳当空
   in:
   - entity
-  - number
+  - num
   cost: 0
-  desc: 给予夜视。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予夜视。数代表持续时间。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/poison:
   en: Red Sun's Nadir
   zh: 红阳西沉
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予中毒。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予中毒。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/regeneration:
   en: White Sun's Zenith
   zh: 白阳当空
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予生命恢复。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予生命恢复。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/slowness:
   en: Green Sun's Nadir
   zh: 绿阳西沉
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予缓慢。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予缓慢。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 5 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/strength:
   en: Green Sun's Zenith
   zh: 绿阳当空
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予力量。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予力量。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 3 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/weakness:
   en: White Sun's Nadir
   zh: 白阳西沉
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予虚弱。每 10 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予虚弱。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 10 秒持续时间的基础消耗为 1 个紫水晶粉。
 potion/wither:
   en: Black Sun's Nadir
   zh: 黑阳西沉
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
-  desc: 给予凋零。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
+  desc: 给予凋零。第一个数是持续时间，第二个数是效果强度（以 1 起始）。每 1 秒持续时间的基础消耗为 1 个紫水晶粉。
 pow:
   en: Power Distillation
   zh: 乘方之馏化
@@ -1002,7 +1031,10 @@ pow:
   out:
   - num|vec
   cost: 0
-  desc: 执行乘方或向量射影。
+  desc: |-
+    执行乘方或向量射影。
+    若栈顶为两个数，返回两数的幂。若为一个数和一个向量，移除该数并计算向量的每个分量与该数的幂。若为两个向量，计算栈顶往下第二向量对栈顶向量的向量射影。
+    第一第二种情况下，栈顶元素或其分量为指数，栈顶往下第二元素或其分量为底数。
 print:
   en: Reveal
   zh: 揭示
@@ -1023,28 +1055,32 @@ raycast:
   en: Archer's Distillation
   zh: 弓箭手之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
-  - vector | null
+  - vec | null
   cost: 100
-  desc: 将两个向量组合（分别表示位置和方向）并返回如下问题的答案：若我站在该位置并看向该方向，我会看到什么方块？消耗极少量媒质。
+  desc: |-
+    将两个向量组合（分别表示位置和方向）并返回如下问题的答案：若我站在该位置并看向该方向，我会看到什么方块？消耗极少量媒质。
+    如果视线并未击中任何事物，所提供的向量会变为 Null。
 raycast/axis:
   en: Architect's Distillation
   zh: 建筑师之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
-  - vector | null
+  - vec | null
   cost: 100
-  desc: 与弓箭手之馏化类似，但会返回如下问题的答案：我看着的是方块的哪一面？消耗极少量媒质。
+  desc: |-
+    与弓箭手之馏化类似，但会返回如下问题的答案：我看着的是方块的哪一面？消耗极少量媒质。
+    更确切地说，它会返回所看面的法向量，也即垂直于该面的单位向量。如果我看着地面，它会返回 (0, 1, 0)。如果我看着某方块面向南方的侧面，它会返回 (0, 0, 1)。
 raycast/entity:
   en: Scout's Distillation
   zh: 侦查员之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
   - entity | null
   cost: 100
@@ -1094,7 +1130,9 @@ recharge:
   in:
   - entity
   cost: 0
-  desc: 给另一只手中能装媒质的物品重新充能。每个物品消耗大约 1 个紫水晶碎片。
+  desc: |-
+    提供一个紫水晶物品实体（掉落物），就能给另一只手中物品的媒质储库重新充能。消耗大约 1 个紫水晶碎片。
+    此法术不能充入超过储库大小的媒质。
 remove_from:
   en: Excisor's Distillation
   zh: 切除器之馏化
@@ -1156,16 +1194,18 @@ sentinel/create:
   en: Summon Sentinel
   zh: 召唤哨卫
   in:
-  - vector
+  - vec
   cost: 0
   desc: 在给定位置召唤哨卫。消耗大约 1 个紫水晶粉。
 sentinel/create/great:
   en: Summon Greater Sentinel
   zh: 召唤卓越哨卫
   in:
-  - vector
+  - vec
   cost: 0
-  desc: 召唤一个比普通哨卫要强大的哨卫。消耗大约 2 个紫水晶粉。
+  desc: |-
+    召唤一个比普通哨卫要强大的哨卫。消耗大约 2 个紫水晶粉。
+    卓越哨卫除了看上去更奇特外和不用卓越法术召唤的哨卫一样。然而，我法术的生效范围会扩展到卓越哨卫周围小范围处，大概是哨卫周围 16 格内。不管我在世界上何处，我都能与卓越哨卫周围的方块交互。
 sentinel/destroy:
   en: Banish Sentinel
   zh: 驱除哨卫
@@ -1175,16 +1215,16 @@ sentinel/get_pos:
   en: Locate Sentinel
   zh: 定位哨卫
   out:
-  - vector
+  - vec
   cost: 1000
   desc: 将我的哨卫的位置加到栈中，若并未召唤则加入一个 Null。消耗极少量媒质。
 sentinel/wayfind:
   en: Wayfind Sentinel
   zh: 寻路至哨卫
   in:
-  - vector
+  - vec
   out:
-  - vector
+  - vec
   cost: 1000
   desc: 将栈顶的位置向量变为从我的位置指向哨卫的单位向量，若并未召唤则变为 Null。消耗极少量媒质。
 sin:
@@ -1230,7 +1270,7 @@ stack_len:
   en: Flock's Reflection
   zh: 群体之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 以数的形式压入栈中元素的个数。（例如，一个形如 [0, 1] 的栈会变为 [0, 1, 2]。）
 sub:
@@ -1264,11 +1304,13 @@ swizzle:
   zh: 骗徒之策略
   in:
   - many
-  - number
+  - num
   out:
   - many
   cost: 0
-  desc: 根据所给数字代码重排栈顶若干元素。
+  desc: |-
+    根据所给数字代码重排栈顶若干元素。
+    数字代码与重排操作的对应关系可搜索“Lehmer Code”查阅。
 tan:
   en: Tangent Purification
   zh: 正切之纯化
@@ -1283,14 +1325,16 @@ teleport/great:
   zh: 卓越传送
   in:
   - entity
-  - vector
+  - vec
   cost: 0
-  desc: 此法术比闪现更加强大，能将实体传送到世界上几乎任何一处！没有距离限制，它似乎需要消耗大约 10 个充能紫水晶。
+  desc: |-
+    此法术比闪现更加强大，能将实体传送到世界上几乎任何一处！没有距离限制，它似乎需要消耗大约 10 个充能紫水晶。
+    所给向量代表偏差值，而非世界中的绝对位置；比如，使用 (1, 0, 0) 时，目标实体会被传送到原有位置恰好 1 格以东处。在传送我自己时，我难以保持十足的专注，这可能会导致我身上的部分物品散落在目的地周围。传送的实体将会被强制从其所乘坐的无生命载具中卸下。
 thanatos:
   en: Thanatos' Reflection
   zh: 塔纳托斯之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 将咒术仍能运行的图案数压入列表。每运行一个图案，所得数即减少 1。
 tuck:
@@ -1379,8 +1423,8 @@ zone_entity:
   en: 'Zone Distillation: Any'
   zh: 区域之馏化：任意
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1389,8 +1433,8 @@ zone_entity/animal:
   en: 'Zone Distillation: Animal'
   zh: 区域之馏化：动物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1399,8 +1443,8 @@ zone_entity/item:
   en: 'Zone Distillation: Item'
   zh: 区域之馏化：物品
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1409,8 +1453,8 @@ zone_entity/living:
   en: 'Zone Distillation: Living'
   zh: 区域之馏化：生物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1419,8 +1463,8 @@ zone_entity/monster:
   en: 'Zone Distillation: Monster'
   zh: 区域之馏化：怪物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1429,8 +1473,8 @@ zone_entity/not_animal:
   en: 'Zone Distillation: Non-Animal'
   zh: 区域之馏化：非动物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1439,8 +1483,8 @@ zone_entity/not_item:
   en: 'Zone Distillation: Non-Item'
   zh: 区域之馏化：非物品
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1449,8 +1493,8 @@ zone_entity/not_living:
   en: 'Zone Distillation: Non-Living'
   zh: 区域之馏化：非生物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1459,8 +1503,8 @@ zone_entity/not_monster:
   en: 'Zone Distillation: Non-Monster'
   zh: 区域之馏化：非怪物
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1469,8 +1513,8 @@ zone_entity/not_player:
   en: 'Zone Distillation: Non-Player'
   zh: 区域之馏化：非玩家
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0
@@ -1479,8 +1523,8 @@ zone_entity/player:
   en: 'Zone Distillation: Player'
   zh: 区域之馏化：玩家
   in:
-  - vector
-  - number
+  - vec
+  - num
   out:
   - list
   cost: 0

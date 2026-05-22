@@ -1,1129 +1,1124 @@
 absorb_arm:
-  en: Appendage
-  zh: 附肢
-  in:
-  - vector
   cost: 0
   desc: 将法术环连接至影响范围内的支座，以将其视作另一只手。适合需要另一只手中持有物品的法术。也可用作魔袋。
-amber_seal:
-  en: Amber Seal
-  zh: 琥珀封印
+  en: Appendage
   in:
-  - vector
+  - vec
+  zh: 附肢
+amber_seal:
   cost: 0
   desc: 以紫水晶封印所给位置处的方块。消耗大约 1 个充能紫水晶。
+  en: Amber Seal
+  in:
+  - vec
+  zh: 琥珀封印
 autograph:
-  en: Autograph
-  zh: 签名
   cost: 0
   desc: 为副手中的物品永久签上我的名字，以我的染色剂为颜色。对我已签过名的物品再次签名，会将我的签名移至首位。
+  en: Autograph
+  zh: 签名
 blast:
-  en: Blast
-  zh: 高炉烧炼
-  in:
-  - item entity
   cost: 0
   desc: 特种化的烧炼，会模拟高炉。它只能处理矿石，但速度更快，变相降低消耗。
-break_fortune:
-  en: Extract Block
-  zh: 提取方块
-  in:
-  - vector
-  - number
-  cost: 0
-  desc: 瞄准方块结构中的弱电，从而提供产量。强度参数为 0、1、2 时相应消耗大约 1、3、5 个紫水晶粉。
-break_silk:
-  en: Collect Block
-  zh: 采集方块
-  in:
-  - vector
-  cost: 0
-  desc: 轻柔地破坏方块，从而更好地保留方块构造。消耗大约 1/2 个紫水晶粉。
-charm:
-  en: Charm
-  zh: 咒符
-  in:
-  - list
-  - num
-  - list
-  - list
-  - any
-  cost: 0
-  desc: 施加咒符。接受一个咒术和以紫水晶粉计的存入媒质量。消耗相应存入媒质量和额外 3 个充能紫水晶。
-clear_shelf:
-  en: Librarian's Gambit II
-  zh: 图书管理员之策略，第二型
-  in:
-  - vector
-  cost: 0
-  desc: 清除给定的阿卡夏书架。
-confetti:
-  en: Confetti
-  zh: 彩花
-  in:
-  - vector
-  - number/vector
-  cost: 0
-  desc: 在给定位置以给定方向、速率、速度制造一阵类似烟花的响声及一簇色彩鲜艳的粒子。消耗极少量媒质。
-congruent:
-  en: Congruence Distillation
-  zh: 全等之馏化
-  in:
-  - pattern
-  - pattern
-  out:
-  - boolean
-  cost: 0
-  desc: 检验两个图案的外形、笔顺、方向是否相同。
-conjure_firework:
-  en: Conjure Firework
-  zh: 构筑烟花
-  in:
-  - vec
-  - vec
-  - num
-  - num
-  - list of vec
-  - list of vec
-  - bool
-  - bool
-  cost: 0
-  desc: 根据我详细给定的参数构筑一道烟花。消耗大约 1 个紫水晶碎片。
-conjure_flora:
-  en: Conjure Flora
-  zh: 构筑植物
-  in:
-  - vector
-  - identifier
-  cost: 0
-  desc: 在给定位置构筑一株花，品种任选。消耗随品种不同而变。
-conjure_gummy:
-  en: Conjure Hex Gummy
-  zh: 构筑咒术软糖
-  in:
-  - vector
-  cost: 0
-  desc: 构筑一个咒术软糖：一种小零食，能提供大约 1/10 个紫水晶粉的媒质。消耗大约 1 个紫水晶粉。
-conjure_hexburst:
-  en: Conjure Hexburst
-  zh: 构筑咒术星爆糖
-  in:
-  - vector
-  - any
-  cost: 0
-  desc: 使用所给 iota 在给定位置构筑一枚咒术星爆糖。消耗大约 1/2 个紫水晶粉。可能招致“违犯他人”事故。
-conjure_hextito:
-  en: Conjure Hextito
-  zh: 构筑咒力多滋
-  in:
-  - vector
-  - list of patterns
-  cost: 0
-  desc: 在给定位置构筑一片咒力多滋。消耗大约 1/2 个紫水晶粉。可能招致“违犯他人”事故。
-conjure_mage_block:
-  en: Conjure Mage Block
-  zh: 构筑术师方块
-  in:
-  - vector
-  cost: 0
-  desc: |-
-    在所给位置构筑一个术师方块。消耗 3 个紫水晶粉。
-
-    我可以凭空造出一座城市，也可令其沉没于火山熔岩之中。
-conjure_mesh:
-  en: Conjure Mesh
-  zh: 构筑网斑
-  in:
-  - vector
-  out:
-  - entity
-  cost: 0
-  desc: 在所给位置构筑一个网斑，并压入该网斑实体。消耗大约 1 个紫水晶粉。
-conjure_speck:
-  en: Conjure Speck
-  zh: 构筑视斑
-  in:
-  - any
-  - vector
-  - vector
-  out:
-  - entity
-  cost: 0
-  desc: 在所给位置以所给朝向构筑所给 iota 的视斑。消耗极少量媒质。将视斑实体压栈。
-conjure_strand:
-  en: Conjure Strand
-  zh: 构筑线斑
-  in:
-  - vector
-  out:
-  - entity
-  cost: 0
-  desc: 在所给位置构筑一个线斑，返回其实体。消耗大约 1/4 个紫水晶粉。
-dda:
-  en: Spelunking Gambit
-  zh: 探洞之策略
-  in:
-  - vec
-  - vec
-  - num
-  out:
-  - list
-  - list
-  cost: 0
-  desc: 使用纯数学方法，推导出与射线相交的各方块的位置，以及射线相交时进入的面。
-deserialize_pattern:
-  en: Calligrapher's Purification
-  zh: 书法师之纯化
-  in:
-  - list of patterns
-  out:
-  - pattern
-  cost: 0
-  desc: 将数列表转换回图案，以供检视与运行。是笔迹师之纯化的逆法术。
-discharm:
-  en: Discharm
-  zh: 解除咒符
-  in:
-  - entity
-  cost: 0
-  desc: 解除咒符而不影响其他属性。消耗大约 1 个紫水晶粉。
-dispense:
-  en: Dispense
-  zh: 发射
+  en: Blast
   in:
   - item entity
-  - vector
-  - vector
+  zh: 高炉烧炼
+break_fortune:
+  cost: 0
+  desc: 瞄准方块结构中的弱电，从而提供产量。强度参数为 0、1、2 时相应消耗大约 1、3、5 个紫水晶粉。
+  en: Extract Block
+  in:
+  - vec
+  - num
+  zh: 提取方块
+break_silk:
+  cost: 0
+  desc: 轻柔地破坏方块，从而更好地保留方块构造。消耗大约 1/2 个紫水晶粉。
+  en: Collect Block
+  in:
+  - vec
+  zh: 采集方块
+charm:
+  cost: 0
+  desc: 施加咒符。接受一个咒术和以紫水晶粉计的存入媒质量。消耗相应存入媒质量和额外 3 个充能紫水晶。
+  en: Charm
+  in:
+  - list
+  - num
+  - list
+  - list
+  - any
+  zh: 咒符
+clear_shelf:
+  cost: 0
+  desc: 清除给定的阿卡夏书架。
+  en: Librarian's Gambit II
+  in:
+  - vec
+  zh: 图书管理员之策略，第二型
+confetti:
+  cost: 0
+  desc: 在给定位置以给定方向、速率、速度制造一阵类似烟花的响声及一簇色彩鲜艳的粒子。消耗极少量媒质。
+  en: Confetti
+  in:
+  - vec
+  - num/vec
+  zh: 彩花
+congruent:
+  cost: 0
+  desc: 检验两个图案的外形、笔顺、方向是否相同。
+  en: Congruence Distillation
+  in:
+  - pattern
+  - pattern
+  out:
+  - bool
+  zh: 全等之馏化
+conjure_firework:
+  cost: 0
+  desc: 根据我详细给定的参数构筑一道烟花。消耗大约 1 个紫水晶碎片。
+  en: Conjure Firework
+  in:
+  - vec
+  - vec
+  - num
+  - num
+  - list of vec
+  - list of vec
+  - bool
+  - bool
+  zh: 构筑烟花
+conjure_flora:
+  cost: 0
+  desc: 在给定位置构筑一株花，品种任选。消耗随品种不同而变。
+  en: Conjure Flora
+  in:
+  - vec
+  - identifier
+  zh: 构筑植物
+conjure_gummy:
+  cost: 0
+  desc: 构筑一个咒术软糖：一种小零食，能提供大约 1/10 个紫水晶粉的媒质。消耗大约 1 个紫水晶粉。
+  en: Conjure Hex Gummy
+  in:
+  - vec
+  zh: 构筑咒术软糖
+conjure_hexburst:
+  cost: 0
+  desc: 使用所给 iota 在给定位置构筑一枚咒术星爆糖。消耗大约 1/2 个紫水晶粉。可能招致“违犯他人”事故。
+  en: Conjure Hexburst
+  in:
+  - vec
+  - any
+  zh: 构筑咒术星爆糖
+conjure_hextito:
+  cost: 0
+  desc: 在给定位置构筑一片咒力多滋。消耗大约 1/2 个紫水晶粉。可能招致“违犯他人”事故。
+  en: Conjure Hextito
+  in:
+  - vec
+  - list of patterns
+  zh: 构筑咒力多滋
+conjure_mage_block:
+  cost: 0
+  desc: '在所给位置构筑一个术师方块。消耗 3 个紫水晶粉。
+
+
+    我可以凭空造出一座城市，也可令其沉没于火山熔岩之中。'
+  en: Conjure Mage Block
+  in:
+  - vec
+  zh: 构筑术师方块
+conjure_mesh:
+  cost: 0
+  desc: 在所给位置构筑一个网斑，并压入该网斑实体。消耗大约 1 个紫水晶粉。
+  en: Conjure Mesh
+  in:
+  - vec
+  out:
+  - entity
+  zh: 构筑网斑
+conjure_speck:
+  cost: 0
+  desc: 在所给位置以所给朝向构筑所给 iota 的视斑。消耗极少量媒质。将视斑实体压栈。
+  en: Conjure Speck
+  in:
+  - any
+  - vec
+  - vec
+  out:
+  - entity
+  zh: 构筑视斑
+conjure_strand:
+  cost: 0
+  desc: 在所给位置构筑一个线斑，返回其实体。消耗大约 1/4 个紫水晶粉。
+  en: Conjure Strand
+  in:
+  - vec
+  out:
+  - entity
+  zh: 构筑线斑
+dda:
+  cost: 0
+  desc: 使用纯数学方法，推导出与射线相交的各方块的位置，以及射线相交时进入的面。
+  en: Spelunking Gambit
+  in:
+  - vec
+  - vec
+  - num
+  out:
+  - list
+  - list
+  zh: 探洞之策略
+deserialize_pattern:
+  cost: 0
+  desc: 将数列表转换回图案，以供检视与运行。是笔迹师之纯化的逆法术。
+  en: Calligrapher's Purification
+  in:
+  - list of patterns
+  out:
+  - pattern
+  zh: 书法师之纯化
+discharm:
+  cost: 0
+  desc: 解除咒符而不影响其他属性。消耗大约 1 个紫水晶粉。
+  en: Discharm
+  in:
+  - entity
+  zh: 解除咒符
+dispense:
   cost: 0
   desc: 接受一个物品实体、一个位置、一个轴向向量，并依此发射物品。对大多数使用场景而言，消耗大约 1/2 个紫水晶粉。
-displace:
-  en: Displace
-  zh: 转移
+  en: Dispense
   in:
-  - entity
-  - vector
+  - item entity
+  - vec
+  - vec
+  zh: 发射
+displace:
   cost: 0
   desc: 无需任何媒质，就可将环中实体传送至同一法术环中任意一处。与卓越传送不同在于，此法术接受的是绝对坐标。消耗大约 1/2 个紫水晶粉。
-draw_pattern:
-  en: Handwriting Purification
-  zh: 手写之纯化
+  en: Displace
   in:
-  - pattern
-  out:
-  - list of vectors
+  - entity
+  - vec
+  zh: 转移
+draw_pattern:
   cost: 0
   desc: 接受一个图案，返回绘制其所需的单位向量列表，很适合用来创建线斑。
-dye:
-  en: Dye
-  zh: 染色
-  in:
-  - vector/entity
-  - dye
-  cost: 0
-  desc: 为可染色的方块或实体染色。消耗大约 1/8 个紫水晶粉。
-egg:
-  en: Conjure Egg
-  zh: 构筑蛋
-  in:
-  - vector
-  out:
-  - entity
-  cost: 0
-  desc: 构筑一枚蛋。可能可以孵出小鸡。消耗大约 2 个紫水晶粉。
-erase_grimoire:
-  en: Erase Grimoire
-  zh: 擦除咒典
+  en: Handwriting Purification
   in:
   - pattern
-  cost: 0
-  desc: 若副手持有咒典，擦除其中相应的图案列表绑定。
-exorcise_sentinel:
-  en: Exorcise Sentinel
-  zh: 剔除哨卫
-  in:
-  - vector
-  cost: 0
-  desc: 摧毁所给位置周围 1/10 格内最近的卓越哨卫。无论有无哨卫都消耗大约 3 个充能紫水晶。
-gasp:
-  en: Gasp
-  zh: 喘息
-  in:
-  - entity
-  cost: 0
-  desc: 立即填满生物的氧气条，消耗大约 1 个紫水晶粉。
-get_dye:
-  en: Chromatic Purification
-  zh: 色彩之纯化
-  in:
-  - id/vector/entity
-  out:
-  - dye/null
-  cost: 0
-  desc: 获取方块、实体、方块标识、物品标识的染料。
-get_evocation:
-  en: Evocation Reflection
-  zh: 唤咒之精思
-  out:
-  - list of patterns
-  cost: 0
-  desc: 返回刻入我意识的咒术。
-get_hotbar:
-  en: Handy Reflection
-  zh: 趁手之精思
-  out:
-  - number
-  cost: 0
-  desc: 将我当前持有物品的组别返回为数。
-get_lamp_media:
-  en: 'Genie Reflection: Media'
-  zh: 精灵之精思：媒质型
-  out:
-  - number
-  cost: 0
-  desc: 将神灯中剩余的媒质量压入栈顶，以紫水晶粉计。
-get_lamp_position:
-  en: 'Genie Reflection: Spatial'
-  zh: 精灵之精思：空间型
-  out:
-  - vector
-  cost: 0
-  desc: 将我开始使用神灯时的位置压入栈顶。
-get_lamp_rotation:
-  en: 'Genie Reflection: Rotational'
-  zh: 精灵之精思：旋转型
-  out:
-  - vector
-  cost: 0
-  desc: 将我开始使用神灯时的朝向压入栈顶。
-get_lamp_storage:
-  en: 'Genie Reflection: Memory'
-  zh: 精灵之精思：记忆型
-  out:
-  - any
-  cost: 0
-  desc: 请求精灵为我记忆一个 iota。奇特的是，这个图案不会招致“违犯他人”事故，也许是因为使用神灯时需要我维持注意力集中吧。
-get_lamp_use_time:
-  en: 'Genie Reflection: Temporal'
-  zh: 精灵之精思：时间型
-  out:
-  - number
-  cost: 0
-  desc: 将神灯开始使用后经过的时间压入栈顶。该数除以 20 即为秒数。
-get_lamp_velocity:
-  en: 'Genie Reflection: Kinetic'
-  zh: 精灵之精思：运动型
-  out:
-  - vector
-  cost: 0
-  desc: 将我开始使用神灯时的速度压入栈顶。
-get_lesser_sentinels:
-  en: Infiltration Reflection
-  zh: 渗透之精思
   out:
   - list of vectors
+  zh: 手写之纯化
+dye:
   cost: 0
-  desc: 返回我所有全部初等哨卫的位置列表。
-get_telepathy:
-  en: Telepathic Reflection
-  zh: 心灵感应之精思
-  out:
-  - number
-  cost: 0
-  desc: 对某种影像保持注意力，就可通过此图案探测到注意力的强度。压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
-ghast_fireball:
-  en: Conjure Fireball
-  zh: 构筑火球
+  desc: 为可染色的方块或实体染色。消耗大约 1/8 个紫水晶粉。
+  en: Dye
   in:
-  - vector
+  - vec/entity
+  - dye
+  zh: 染色
+egg:
+  cost: 0
+  desc: 构筑一枚蛋。可能可以孵出小鸡。消耗大约 2 个紫水晶粉。
+  en: Conjure Egg
+  in:
+  - vec
   out:
   - entity
+  zh: 构筑蛋
+erase_grimoire:
+  cost: 0
+  desc: 若副手持有咒典，擦除其中相应的图案列表绑定。
+  en: Erase Grimoire
+  in:
+  - pattern
+  zh: 擦除咒典
+exorcise_sentinel:
+  cost: 0
+  desc: 摧毁所给位置周围 1/10 格内最近的卓越哨卫。无论有无哨卫都消耗大约 3 个充能紫水晶。
+  en: Exorcise Sentinel
+  in:
+  - vec
+  zh: 剔除哨卫
+gasp:
+  cost: 0
+  desc: 立即填满生物的氧气条，消耗大约 1 个紫水晶粉。
+  en: Gasp
+  in:
+  - entity
+  zh: 喘息
+get_dye:
+  cost: 0
+  desc: 获取方块、实体、方块标识、物品标识的染料。
+  en: Chromatic Purification
+  in:
+  - id/vec/entity
+  out:
+  - dye/null
+  zh: 色彩之纯化
+get_evocation:
+  cost: 0
+  desc: 返回刻入我意识的咒术。
+  en: Evocation Reflection
+  out:
+  - list of patterns
+  zh: 唤咒之精思
+get_hotbar:
+  cost: 0
+  desc: 将我当前持有物品的组别返回为数。
+  en: Handy Reflection
+  out:
+  - num
+  zh: 趁手之精思
+get_lamp_media:
+  cost: 0
+  desc: 将神灯中剩余的媒质量压入栈顶，以紫水晶粉计。
+  en: 'Genie Reflection: Media'
+  out:
+  - num
+  zh: 精灵之精思：媒质型
+get_lamp_position:
+  cost: 0
+  desc: 将我开始使用神灯时的位置压入栈顶。
+  en: 'Genie Reflection: Spatial'
+  out:
+  - vec
+  zh: 精灵之精思：空间型
+get_lamp_rotation:
+  cost: 0
+  desc: 将我开始使用神灯时的朝向压入栈顶。
+  en: 'Genie Reflection: Rotational'
+  out:
+  - vec
+  zh: 精灵之精思：旋转型
+get_lamp_storage:
+  cost: 0
+  desc: 取出手持式神灯内部存储的 iota 压入栈顶。先前若未进行保存，则返回 Null。
+  en: 'Genie Reflection: Memory'
+  out:
+  - any
+  zh: 精灵之精思：记忆型
+get_lamp_use_time:
+  cost: 0
+  desc: 将神灯开始使用后经过的时间压入栈顶。该数除以 20 即为秒数。
+  en: 'Genie Reflection: Temporal'
+  out:
+  - num
+  zh: 精灵之精思：时间型
+get_lamp_velocity:
+  cost: 0
+  desc: 将我开始使用神灯时的速度压入栈顶。
+  en: 'Genie Reflection: Kinetic'
+  out:
+  - vec
+  zh: 精灵之精思：运动型
+get_lesser_sentinels:
+  cost: 0
+  desc: 返回我所有全部初等哨卫的位置列表。
+  en: Infiltration Reflection
+  out:
+  - list of vectors
+  zh: 渗透之精思
+get_telepathy:
+  cost: 0
+  desc: 对某种影像保持注意力，就可通过此图案探测到注意力的强度。压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Telepathic Reflection
+  out:
+  - num
+  zh: 心灵感应之精思
+ghast_fireball:
   cost: 0
   desc: 构筑一个易爆的火球，敲击可发射。消耗大约 3 个紫水晶粉。
-greater_blink:
-  en: Greater Blink
-  zh: 卓越闪现
+  en: Conjure Fireball
   in:
-  - vector
+  - vec
+  out:
+  - entity
+  zh: 构筑火球
+greater_blink:
   cost: 0
   desc: 将我传送最多 128 格，传送目的以我的位置和朝向为参照。消耗大约 2 个紫水晶粉。
+  en: Greater Blink
+  in:
+  - vec
+  zh: 卓越闪现
 grok_get_parenthesized:
-  en: Grok Reflection II
-  zh: 意会感知之精思，第二型
-  out:
-  - list
   cost: 0
   desc: 返回未闭合内省中的列表。代表其他咒术师的 iota 会变成 Null。
-grok_get_stack:
-  en: Grok Reflection
-  zh: 意会感知之精思
+  en: Grok Reflection II
   out:
   - list
+  zh: 意会感知之精思，第二型
+grok_get_stack:
   cost: 0
   desc: 将我法杖中的栈返回为列表。代表其他咒术师的 iota 会变成 Null。
-grok_set_parenthesized:
-  en: Grok Gambit II
-  zh: 意会感知之策略，第二型
-  in:
+  en: Grok Reflection
+  out:
   - list
+  zh: 意会感知之精思
+grok_set_parenthesized:
   cost: 0
   desc: 将未完成的构建列表设为所给列表。代表其他咒术师的 iota 会变成 Null。
-grok_set_stack:
-  en: Grok Gambit
-  zh: 意会感知之策略
+  en: Grok Gambit II
   in:
   - list
+  zh: 意会感知之策略，第二型
+grok_set_stack:
   cost: 0
   desc: 将我的法杖栈设置为所给列表。代表其他咒术师的 iota 会变成 Null。
+  en: Grok Gambit
+  in:
+  - list
+  zh: 意会感知之策略
 has_autograph:
+  cost: 0
+  desc: 检验该人是否为所给物品组签过名。
   en: Authenticator's Distillation
-  zh: 验证器之馏化
   in:
   - item stack
   - entity
   out:
-  - boolean
-  cost: 0
-  desc: 检验该人是否为所给物品组签过名。
+  - bool
+  zh: 验证器之馏化
 hopper:
+  cost: 0
+  desc: 立即将所有物品从来源传输到目标。消耗量取决于所传输物质的量，每组 64 个物品消耗大约 3 个紫水晶粉。数可选，详情见后页。
   en: Hopper
-  zh: 漏斗
   in:
   - source
   - num?
   - dest.
   - num?
-  cost: 0
-  desc: 立即将所有物品从来源传输到目标。消耗量取决于所传输物质的量，每组 64 个物品消耗大约 3 个紫水晶粉。数可选，详情见后页。
+  zh: 漏斗
 horrible:
-  en: Horrible
-  zh: 召唤？
-  in:
-  - vector
   cost: 0
   desc: 从图案的参数签名来看，我只能猜它是会影响某个位置？
-hunt_sentinel:
-  en: Vigilance Purification
-  zh: 警觉之纯化
+  en: Horrible
   in:
-  - vector
-  out:
-  - vector/null
+  - vec
+  zh: 召唤？
+hunt_sentinel:
   cost: 100
   desc: 返回从所给位置指向 16 格内最近卓越哨卫的单位向量，若无则返回 Null。消耗极少量媒质。
-index_grimoire:
-  en: Archivist Reflection
-  zh: 档案员之精思
+  en: Vigilance Purification
+  in:
+  - vec
   out:
-  - list of patterns
+  - vec/null
+  zh: 警觉之纯化
+index_grimoire:
   cost: 0
   desc: 获取副手咒典中所有图案的列表。
+  en: Archivist Reflection
+  out:
+  - list of patterns
+  zh: 档案员之精思
 index_hopper:
+  cost: 0
+  desc: 适用于支持槽位的来源，也即常见的物品存储空间。返回其中所有物品组组成的列表，列表索引即为其槽位数。
   en: Hopper Purification
-  zh: 漏斗之纯化
   in:
   - source
   out:
   - list
-  cost: 0
-  desc: 适用于支持槽位的来源，也即常见的物品存储空间。返回其中所有物品组组成的列表，列表索引即为其槽位数。
+  zh: 漏斗之纯化
 is_evoking:
-  en: Evoker Reflection
-  zh: 唤魔者之精思
-  out:
-  - number
   cost: 0
   desc: 压入我在唤咒状态下经过的时间，未在唤咒则为 -1。
-is_mute:
-  en: Censorship Purification
-  zh: 屏蔽之纯化
-  in:
-  - entity
+  en: Evoker Reflection
   out:
-  - boolean
+  - num
+  zh: 唤魔者之精思
+is_mute:
   cost: 0
   desc: 检验实体是否被魔法手段静音。
+  en: Censorship Purification
+  in:
+  - entity
+  out:
+  - bool
+  zh: 屏蔽之纯化
 jailbreak:
-  en: Crack Device
-  zh: 破解设备
   cost: 0
   desc: 破解副手中未经编程的施法物品或饰品。经破解的施法物品会自豪地展现它们的咒术。消耗大约 1 个充能紫水晶。
+  en: Crack Device
+  zh: 破解设备
 jumping:
-  en: Leaping Reflection
-  zh: 腾跃之精思
-  out:
-  - number
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Leaping Reflection
+  out:
+  - num
+  zh: 腾跃之精思
 jumping_other:
+  cost: 1000
+  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
   en: Leaping Purification
-  zh: 腾跃之纯化
   in:
   - entity
   out:
-  - number
-  cost: 1000
-  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  - num
+  zh: 腾跃之纯化
 key_shelf:
-  en: Librarian's Purification
-  zh: 图书管理员之纯化
-  in:
-  - vector
-  out:
-  - pattern/null
   cost: 0
   desc: 读取阿卡夏书架的键。
-kill_specklike:
-  en: Dismiss Specklike
-  zh: 驱散类视斑
+  en: Librarian's Purification
   in:
-  - entity
+  - vec
+  out:
+  - pattern/null
+  zh: 图书管理员之纯化
+kill_specklike:
   cost: 0
   desc: 立刻令类视斑解体，将其拆入环境媒质。
+  en: Dismiss Specklike
+  in:
+  - entity
+  zh: 驱散类视斑
 lamp_finale:
-  en: Finale Reflection
-  zh: 终局之精思
-  out:
-  - boolean
   cost: 0
   desc: 神灯施法结束时会额外施法一次。此图案可用于判断当前施法是否是这最后一次，并相应作出回应。
-left_click:
-  en: Offensive Reflection
-  zh: 进攻之精思
+  en: Finale Reflection
   out:
-  - number
+  - bool
+  zh: 终局之精思
+left_click:
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
-left_click_other:
-  en: Offensive Purification
-  zh: 进攻之纯化
-  in:
-  - entity
+  en: Offensive Reflection
   out:
-  - number
+  - num
+  zh: 进攻之精思
+left_click_other:
   cost: 1000
   desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
-lifetime_specklike:
-  en: Execute Specklike
-  zh: 处决类视斑
+  en: Offensive Purification
   in:
   - entity
-  - number
+  out:
+  - num
+  zh: 进攻之纯化
+lifetime_specklike:
   cost: 0
   desc: 设置类视斑解体的时限，以 1/20 秒计。此时间后类视斑即会解体。
-light:
-  en: Illuminate
-  zh: 荧亮
+  en: Execute Specklike
   in:
-  - vector
-  - number
+  - entity
+  - num
+  zh: 处决类视斑
+light:
   cost: 0
   desc: 在给定位置构筑一个给定光照强度的隐形光源。消耗大约 1/4 个紫水晶粉。
-llama_spit:
-  en: Conjure Spit
-  zh: 构筑唾沫
+  en: Illuminate
   in:
-  - vector
-  out:
-  - entity
+  - vec
+  - num
+  zh: 荧亮
+llama_spit:
   cost: 0
   desc: 构筑一个能造成少量伤害的黏性弹射物。消耗大约 1/4 个紫水晶粉。
+  en: Conjure Spit
+  in:
+  - vec
+  out:
+  - entity
+  zh: 构筑唾沫
 mage_hand:
+  cost: 0
+  desc: 借助魔法力量，以魔法方式与世界中的物品交互。消耗大约 1 个紫水晶粉。
   en: Mage Hand
-  zh: 法师之手
   in:
   - ent/vec
   - ent/null
   - bool
-  cost: 0
-  desc: 借助魔法力量，以魔法方式与世界中的物品交互。消耗大约 1 个紫水晶粉。
+  zh: 法师之手
 mage_mouth:
-  en: Mage Mouth
-  zh: 法师之口
-  in:
-  - entity
   cost: 0
   desc: 让我吃下物品，填饱我的肚子，或是给予我药水效果。消耗大约 1 个紫水晶粉，若物品无法食用则招致事故。
-magic_missile:
-  en: Magic Missile
-  zh: 魔法飞弹
+  en: Mage Mouth
   in:
-  - vector
-  - vector
+  - entity
+  zh: 法师之口
+magic_missile:
   cost: 0
   desc: 构筑一小片紫水晶，对命中目标固定造成 1 颗心的伤害，同时强令目标退后。消耗大约 1 个紫水晶粉。
-media_color_charmed:
-  en: LED Gambit
-  zh: LED之策略
+  en: Magic Missile
   in:
-  - vector/null
+  - vec
+  - vec
+  zh: 魔法飞弹
+media_color_charmed:
   cost: 0
   desc: 设置物品上媒质条的颜色，用于标记模式。传入 Null 则会恢复至常规颜色。
-modify_block_bouncy:
-  en: 'Modify Block: Bouncy'
-  zh: 改进方块：弹性
+  en: LED Gambit
   in:
-  - vector
+  - vec/null
+  zh: LED之策略
+modify_block_bouncy:
   cost: 0
   desc: 让方块和黏液块一样弹性十足。无论我是否潜行都会把我弹起来。很有趣！
-modify_block_energized:
-  en: 'Modify Block: Energized'
-  zh: 改进方块：激能
+  en: 'Modify Block: Bouncy'
   in:
-  - vector
-  - number
+  - vec
+  zh: 改进方块：弹性
+modify_block_energized:
   cost: 0
   desc: 设置术师方块所发出的红石信号的强度。
-modify_block_ephemeral:
-  en: 'Modify Block: Ephemeral'
-  zh: 改进方块：消逝
+  en: 'Modify Block: Energized'
   in:
-  - vector
-  - number
+  - vec
+  - num
+  zh: 改进方块：激能
+modify_block_ephemeral:
   cost: 0
   desc: 设置术师方块在消失前能持续存在的时间。
-modify_block_volatile:
-  en: 'Modify Block: Volatile'
-  zh: 改进方块：失稳
+  en: 'Modify Block: Ephemeral'
   in:
-  - vector
+  - vec
+  - num
+  zh: 改进方块：消逝
+modify_block_volatile:
   cost: 0
   desc: 破坏失稳的术师方块会连带破坏与其相连的术师方块。这种效果能逐块传播，一发即可破坏所有相连的失稳方块。
-move_specklike:
-  en: Move Specklike
-  zh: 移动类视斑
+  en: 'Modify Block: Volatile'
   in:
-  - entity
-  - vector
+  - vec
+  zh: 改进方块：失稳
+move_specklike:
   cost: 0
   desc: 将类视斑传送至影响范围内的所给位置处。
+  en: Move Specklike
+  in:
+  - entity
+  - vec
+  zh: 移动类视斑
 moving_down:
-  en: Retreat Reflection
-  zh: 后撤之精思
-  out:
-  - number
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Retreat Reflection
+  out:
+  - num
+  zh: 后撤之精思
 moving_down_other:
+  cost: 1000
+  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
   en: Retreat Purification
-  zh: 后撤之纯化
   in:
   - entity
   out:
-  - number
-  cost: 1000
-  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  - num
+  zh: 后撤之纯化
 moving_left:
-  en: Dodge Reflection
-  zh: 左躲之精思
-  out:
-  - number
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。很容易和右避之精思区分，因为左躲之精思名字里有个“左”。
-moving_left_other:
-  en: Dodge Purification
-  zh: 左躲之纯化
-  in:
-  - entity
+  en: Dodge Reflection
   out:
-  - number
+  - num
+  zh: 左躲之精思
+moving_left_other:
   cost: 1000
   desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。很容易和右避之纯化区分，因为左躲之纯化名字里有个“左”。
-moving_right:
-  en: Evade Reflection
-  zh: 右避之精思
+  en: Dodge Purification
+  in:
+  - entity
   out:
-  - number
+  - num
+  zh: 左躲之纯化
+moving_right:
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。很容易和左躲之精思区分，因为右避之精思名字里有个“右”。
-moving_right_other:
-  en: Evade Purification
-  zh: 右避之纯化
-  in:
-  - entity
+  en: Evade Reflection
   out:
-  - number
+  - num
+  zh: 右避之精思
+moving_right_other:
   cost: 1000
   desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。很容易和左躲之纯化区分，因为右避之纯化名字里有个“右”。
-moving_up:
-  en: Charge Reflection
-  zh: 突进之精思
+  en: Evade Purification
+  in:
+  - entity
   out:
-  - number
+  - num
+  zh: 右避之纯化
+moving_up:
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Charge Reflection
+  out:
+  - num
+  zh: 突进之精思
 moving_up_other:
+  cost: 1000
+  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
   en: Charge Purification
-  zh: 突进之纯化
   in:
   - entity
   out:
-  - number
-  cost: 1000
-  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  - num
+  zh: 突进之纯化
 mute:
-  en: Silence
-  zh: 失声
-  in:
-  - entity
   cost: 0
   desc: 向实体降下失声诅咒，或是祛除诅咒。降下诅咒需消耗大约 1 个充能紫水晶，祛除则无需消耗媒质。
-parrot:
-  en: Squawk
-  zh: 啼鸣
-  in:
-  - vector
-  - identifier
-  cost: 0
-  desc: 在某位置附近发出一阵与某生物有关的声音，就好像鹦鹉模仿了那个生物的声音一样。消耗大约 1/2 个紫水晶粉。
-periwinkle:
-  en: Induce Digging
-  zh: 引发挖掘
+  en: Silence
   in:
   - entity
+  zh: 失声
+parrot:
+  cost: 0
+  desc: 在某位置附近发出一阵与某生物有关的声音，就好像鹦鹉模仿了那个生物的声音一样。消耗大约 1/2 个紫水晶粉。
+  en: Squawk
+  in:
+  - vec
+  - identifier
+  zh: 啼鸣
+periwinkle:
   cost: 0
   desc: 好在，咒法学是门适用面很广的技艺，有寻回几乎任何事物的能力。
+  en: Induce Digging
+  in:
+  - entity
+  zh: 引发挖掘
 pigment_specklike:
+  cost: 0
+  desc: 将图斑的染色剂修改为所给染色剂。
   en: Color Speck
-  zh: 着色视斑
   in:
   - entity
   - pigment
-  cost: 0
-  desc: 将图斑的染色剂修改为所给染色剂。
+  zh: 着色视斑
 piston:
-  en: Push
-  zh: 推动
-  in:
-  - vector
-  - vector
   cost: 0
   desc: 接受一个位置和一个轴向向量，然后沿该向量推动位置处的方块。消耗 1/8 个紫水晶粉。
-prestidigitation:
-  en: Prestidigitation
-  zh: 戏法
+  en: Push
   in:
-  - entity/vector
+  - vec
+  - vec
+  zh: 推动
+prestidigitation:
   cost: 0
   desc: 产生一类小型魔法效果，这种效果与目标的性质和功能基本一致。消耗大约 1/10 个紫水晶粉。
+  en: Prestidigitation
+  in:
+  - entity/vec
+  zh: 戏法
 program_driver:
+  cost: 0
+  desc: 将我副手中的驱术珠调谐至所给图案和咒术。无需消耗媒质。下界合金驱术珠的匹配对象不限于所给图案。
   en: Program Driver
-  zh: 编程驱术珠
   in:
   - pattern
   - list
-  cost: 0
-  desc: 将我副手中的驱术珠调谐至所给图案和咒术。无需消耗媒质。下界合金驱术珠的匹配对象不限于所给图案。
+  zh: 编程驱术珠
 read_charmed:
-  en: Charmed Reflection
-  zh: 咒符之精思
-  out:
-  - any
   cost: 0
   desc: 将咒符物品内部存有的 iota 压入栈顶。
-read_charmed_proxy:
-  en: Charmed Reflection II
-  zh: 咒符之精思，第二型
+  en: Charmed Reflection
   out:
   - any
+  zh: 咒符之精思
+read_charmed_proxy:
   cost: 0
   desc: 如果咒符物品本身就可以存储 iota（如核心），则从该存储空间读取 iota。
-read_shelf:
-  en: Librarian's Purification II
-  zh: 图书管理员之纯化，第二型
-  in:
-  - vector
+  en: Charmed Reflection II
   out:
   - any
+  zh: 咒符之精思，第二型
+read_shelf:
   cost: 0
   desc: 读取阿卡夏书架的 iota。
-reset_mage_block:
-  en: Reset Mage Block
-  zh: 重置术师方块
+  en: Librarian's Purification II
   in:
-  - vector
-  cost: 0
-  desc: |-
-    在所给位置构筑一个术师方块。消耗 3 个紫水晶粉。
-
-    我可以凭空造出一座城市，也可令其沉没于火山熔岩之中。
-right_click:
-  en: Manipulative Reflection
-  zh: 操纵之精思
+  - vec
   out:
-  - number
+  - any
+  zh: 图书管理员之纯化，第二型
+reset_mage_block:
+  cost: 0
+  desc: '在所给位置构筑一个术师方块。消耗 3 个紫水晶粉。
+
+
+    我可以凭空造出一座城市，也可令其沉没于火山熔岩之中。'
+  en: Reset Mage Block
+  in:
+  - vec
+  zh: 重置术师方块
+right_click:
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Manipulative Reflection
+  out:
+  - num
+  zh: 操纵之精思
 right_click_other:
+  cost: 1000
+  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
   en: Manipulative Purification
-  zh: 操纵之纯化
   in:
   - entity
   out:
-  - number
-  cost: 1000
-  desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  - num
+  zh: 操纵之纯化
 roast:
-  en: Roast
-  zh: 烤制
-  in:
-  - item entity
   cost: 0
   desc: 特种化的烧炼，会模拟营火。它的适用范围较窄，大概是永远都用不上了。
-roll_specklike:
-  en: Roll Speck
-  zh: 滚转视斑
+  en: Roast
   in:
-  - entity
-  - number
+  - item entity
+  zh: 烤制
+roll_specklike:
   cost: 0
   desc: 接受旋转量占完整转体一圈的比例，并以类视斑朝向为轴旋转类视斑。
-rotate_block:
-  en: Rotate Block
-  zh: 旋转方块
+  en: Roll Speck
   in:
-  - vector
-  - vector
+  - entity
+  - num
+  zh: 滚转视斑
+rotate_block:
   cost: 0
   desc: 将方块旋转为朝向给定向量。需方块可旋转。消耗大约 1/8 个紫水晶粉。
-rotate_entity:
-  en: Rotate Entity
-  zh: 旋转实体
+  en: Rotate Block
   in:
-  - entity
-  - number
-  - number
+  - vec
+  - vec
+  zh: 旋转方块
+rotate_entity:
   cost: 0
   desc: 根据所给俯仰角和偏航角旋转实体，需以弧度为量度。
-rotate_specklike:
-  en: Rotate Specklike
-  zh: 旋转类视斑
+  en: Rotate Entity
   in:
   - entity
-  - vector
+  - num
+  - num
+  zh: 旋转实体
+rotate_specklike:
   cost: 0
   desc: 旋转类视斑，令其朝向匹配所给向量。
+  en: Rotate Specklike
+  in:
+  - entity
+  - vec
+  zh: 旋转类视斑
 sample_pigment:
+  cost: 0
+  desc: 在给定位置和时间获取染色剂颜色，返回为向量，各分量对应红、绿、蓝，取值范围为 0 到 1。
   en: Pigment Exaltation
-  zh: 染色剂之提整
   in:
   - pigment
   - vec
   - num
   out:
   - vec
-  cost: 0
-  desc: 在给定位置和时间获取染色剂颜色，返回为向量，各分量对应红、绿、蓝，取值范围为 0 到 1。
+  zh: 染色剂之提整
 scroll:
-  en: Rolling Reflection
-  zh: 滚动之精思
-  out:
-  - number
   cost: 0
   desc: 压入我在心灵感应后滚轮滚动的量。
+  en: Rolling Reflection
+  out:
+  - num
+  zh: 滚动之精思
 send_telepathy:
-  en: Send Thought
-  zh: 传递思维
-  in:
-  - any
   cost: 0
   desc: 将 iota 暂时显示在快捷栏上方。如果持续施放，则每次施放都会立刻覆盖上一次的结果。
-serialize_pattern:
-  en: Chirographer's Purification
-  zh: 笔迹师之纯化
+  en: Send Thought
   in:
-  - pattern
-  out:
-  - list of patterns
+  - any
+  zh: 传递思维
+serialize_pattern:
   cost: 0
   desc: 将图案转换为笔画列表。是书法师之纯化的逆法术。
+  en: Chirographer's Purification
+  in:
+  - pattern
+  out:
+  - list of patterns
+  zh: 笔迹师之纯化
 set_evocation:
+  cost: 0
+  desc: '刻入一份咒术，此后按住键 1 秒即可唤咒施放。消耗大约 1 个充能紫水晶。
+
+
+    但是安东尼动了动念头，结果它在草地上做了个后滚翻，然后浑身颤抖地躺着，小小的黑眼睛中闪烁的全是恐惧。'
   en: Inculcate
-  zh: 加深印象
   in:
   - list of patterns
-  cost: 0
-  desc: |-
-    刻入一份咒术，此后按住键 1 秒即可唤咒施放。消耗大约 1 个充能紫水晶。
-
-    但是安东尼动了动念头，结果它在草地上做了个后滚翻，然后浑身颤抖地躺着，小小的黑眼睛中闪烁的全是恐惧。
+  zh: 加深印象
 set_hotbar:
-  en: Switch
-  zh: 换手
-  in:
-  - number
   cost: 0
-  desc: |-
-    接受一个 0 到 8 的数，并将我当前持有的物品放至该栏位。
+  desc: '接受一个 0 到 8 的数，并将我当前持有的物品放至该栏位。
 
-    记住，换把枪比换弹夹快。
+
+    记住，换把枪比换弹夹快。'
+  en: Switch
+  in:
+  - num
+  zh: 换手
 set_lamp_storage:
+  cost: 0
+  desc: 请求精灵为我记忆一个 iota。奇特的是，这个图案不会招致"违犯他人"事故，也许是因为使用神灯时需要我维持注意力集中吧。
   en: Genie Gambit
-  zh: 精灵之策略
   in:
   - any
-  cost: 0
-  desc: 取出手持式神灯内部存储的 iota 压入栈顶。先前若未进行保存，则返回 Null。
+  zh: 精灵之策略
 set_lesser_sentinels:
-  en: Deploy Sentinels
-  zh: 部署哨卫
-  in:
-  - list of vectors
   cost: 0
   desc: 驱除已有的全部初等哨卫，再在列表中各位置处部署一个初等哨卫。
+  en: Deploy Sentinels
+  in:
+  - list of vectors
+  zh: 部署哨卫
 shader_clear:
-  en: Clear Vision
-  zh: 清空视野
   cost: 0
   desc: 终止我当前拥有的所有着色器法术。很适合在过度实验后“缓缓”眼睛。
+  en: Clear Vision
+  zh: 清空视野
 shader_lines:
-  en: Visualize Forms
-  zh: 显现形体
   cost: 0
   desc: 将世界变为黑白细线。很适合用来辨别微妙的差异。
+  en: Visualize Forms
+  zh: 显现形体
 shader_media:
-  en: Identify Importance
-  zh: 辨识重点
   cost: 0
   desc: 让我只能看见最为重要的事物……
+  en: Identify Importance
+  zh: 辨识重点
 shader_owl:
-  en: Pierce Darkness
-  zh: 穿透黑暗
   cost: 0
   desc: 大幅改善我在暗处的视野，不过光照会同时变得极为刺眼。
+  en: Pierce Darkness
+  zh: 穿透黑暗
 shader_spider:
-  en: Split Vision
-  zh: 分裂视野
   cost: 0
   desc: 将我的视野分裂为多个小块，和蜘蛛的视野大概差不多。不太清楚为什么这么做能让我看得更清晰……
+  en: Split Vision
+  zh: 分裂视野
 shader_tv:
-  en: Broadcast Vision
-  zh: 广播视野
   cost: 0
   desc: 令我的视野中出现奇怪的线条，且视野的中心“向我”突出。大概是有所致敬……
+  en: Broadcast Vision
+  zh: 广播视野
 shout_telepathy:
-  en: Shout Thought
-  zh: 喊出思维
-  in:
-  - any
   cost: 0
   desc: 在屏幕中央闪出 iota。iota 的消散需要时间，因此它无法和传递思维那样频繁施放。
-shuffle_pattern:
-  en: Glyphmaker's Distillation
-  zh: 图案制作师之馏化
+  en: Shout Thought
   in:
-  - pattern
-  - number
-  out:
-  - pattern
+  - any
+  zh: 喊出思维
+shuffle_pattern:
   cost: 0
   desc: 使用所给数打乱所给图案，返回同外形不同笔顺的图案。我找到的一些笔记中称古代的咒术师会把这些图案用在某种庞大的图书馆中。
-similar:
-  en: Similarity Distillation
-  zh: 相似之馏化
+  en: Glyphmaker's Distillation
   in:
   - pattern
-  - pattern
+  - num
   out:
-  - boolean
+  - pattern
+  zh: 图案制作师之馏化
+similar:
   cost: 0
   desc: 检验两个图案的外形是否相同，笔顺不考虑。
-size_specklike:
-  en: Resize Specklike
-  zh: 缩放类视斑
+  en: Similarity Distillation
   in:
-  - entity
-  - number
+  - pattern
+  - pattern
+  out:
+  - bool
+  zh: 相似之馏化
+size_specklike:
   cost: 0
   desc: 缩放类视斑，可为原尺寸的 0 到 10 倍。
-sleight:
-  en: Sleight
-  zh: 花招
+  en: Resize Specklike
   in:
-  - item entity/vector
+  - entity
+  - num
+  zh: 缩放类视斑
+sleight:
   cost: 0
   desc: 表演一次魔法花招，将物品偷来放入魔袋，或是将魔袋中的物品扔出来。消耗大约 1/4 个紫水晶粉。
-smelt:
-  en: Cook
-  zh: 烧炼
+  en: Sleight
   in:
-  - item entity
+  - item entity/vec
+  zh: 花招
+smelt:
   cost: 0
   desc: 接受一个物品实体，并像熔炉一样烧炼它。熔炉每需烧炼 10 秒消耗大约 1 个紫水晶粉。
-smoke:
-  en: Smoke
-  zh: 烟熏
+  en: Cook
   in:
   - item entity
+  zh: 烧炼
+smoke:
   cost: 0
   desc: 特种化的烧炼，会模拟烟熏炉。它只能处理食物，但速度更快，变相降低消耗。
+  en: Smoke
+  in:
+  - item entity
+  zh: 烟熏
 sneaking:
-  en: Stealthy Reflection
-  zh: 潜行之精思
-  out:
-  - number
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
-sneaking_other:
-  en: Stealthy Purification
-  zh: 潜行之纯化
-  in:
-  - entity
+  en: Stealthy Reflection
   out:
-  - number
+  - num
+  zh: 潜行之精思
+sneaking_other:
   cost: 1000
   desc: 压入该人按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
-snowball:
-  en: Conjure Snowball
-  zh: 构筑雪球
+  en: Stealthy Purification
   in:
-  - vector
-  out:
   - entity
+  out:
+  - num
+  zh: 潜行之纯化
+snowball:
   cost: 0
   desc: 构筑一个不会造成伤害的雪球。消耗大约 1/2 个紫水晶粉。
-sparkle:
-  en: Sparkle
-  zh: 烁星
+  en: Conjure Snowball
   in:
-  - vector
-  - vector
-  - number
+  - vec
+  out:
+  - entity
+  zh: 构筑雪球
+sparkle:
   cost: 0
   desc: 在给定位置以给定颜色和持续时间制造一颗闪光的小粒子。消耗极少量媒质。
-spike:
-  en: Conjure Spike
-  zh: 构筑尖刺
+  en: Sparkle
   in:
-  - vector
-  - vector
-  - number
+  - vec
+  - vec
+  - num
+  zh: 烁星
+spike:
   cost: 0
   desc: 接受一个非空气位置，一个轴向向量，按秒延迟最长 10 秒后，在给定位置构筑一个尖刺。消耗大约 1 个紫水晶粉。
+  en: Conjure Spike
+  in:
+  - vec
+  - vec
+  - num
+  zh: 构筑尖刺
 sprinting:
-  en: Fleeing Reflection
-  zh: 奔逃之精思
-  out:
-  - number
   cost: 0
   desc: 压入我按下键的时间，以 1/20 秒计，如果未按下则返回 -1。
+  en: Fleeing Reflection
+  out:
+  - num
+  zh: 奔逃之精思
 stonecut:
+  cost: 0
+  desc: 接受一个物品实体，将所给物品实体切制为目标物品的形状。消耗大约 1/8 个紫水晶粉。
   en: Cut Stone
-  zh: 切石
   in:
   - item entity
   - identifier
-  cost: 0
-  desc: 接受一个物品实体，将所给物品实体切制为目标物品的形状。消耗大约 1/8 个紫水晶粉。
+  zh: 切石
 take_on_pigment:
-  en: Internalize Pigment II
-  zh: 内化染色剂，第二型
-  in:
-  - pigment
   cost: 0
   desc: 接受一个染色剂 iota 并内化它。
-thickness_specklike:
-  en: Thicken Speck
-  zh: 增粗视斑
+  en: Internalize Pigment II
   in:
-  - entity
-  - number
+  - pigment
+  zh: 内化染色剂，第二型
+thickness_specklike:
   cost: 0
   desc: 以 1 到 10 的数设置图斑的粗细，以 1/20 格计。此操作效果随图斑种类不同而变，但大体上还是符合直觉的。
+  en: Thicken Speck
+  in:
+  - entity
+  - num
+  zh: 增粗视斑
 to_pigment:
+  cost: 0
+  desc: 接受一个有色染料 iota，并转换为染色剂；接受一个人类并返回其染色剂；或是接受一个内含染色剂的物品，并返回其染色剂。
   en: Pigment Purification
-  zh: 染色剂之纯化
   in:
   - dye/entity
   out:
   - pigment
-  cost: 0
-  desc: 接受一个有色染料 iota，并转换为染色剂；接受一个人类并返回其染色剂；或是接受一个内含染色剂的物品，并返回其染色剂。
+  zh: 染色剂之纯化
 toast:
+  cost: 0
+  desc: 向目标的意识发出一条不算紧急但极其具体的思维。向我自己发送时无需消耗媒质；否则消耗大约 1 个紫水晶碎片。
   en: Toast
-  zh: 弹窗
   in:
   - player
   - any
   - any
   - item
-  cost: 0
-  desc: 向目标的意识发出一条不算紧急但极其具体的思维。向我自己发送时无需消耗媒质；否则消耗大约 1 个紫水晶碎片。
-translate_dye:
-  en: Vision Purification
-  zh: 视色之纯化
-  cost: 0
-  desc: ''
+  zh: 弹窗
 unautograph:
-  en: Unautograph
-  zh: 撤回签名
   cost: 0
   desc: 更暴力的清除物品，甚至能抹掉签名。消耗大约 1 个紫水晶粉，与清除物品类似。
+  en: Unautograph
+  zh: 撤回签名
 vibration:
-  en: Vibrate
-  zh: 振动
-  in:
-  - vector
-  - entity/vector
-  - number
   cost: 0
   desc: 产生一道可视的振动波，其会从一个位置向量处到一个实体或另一个位置向量处飞行，总计所给数秒。消耗极少量媒质。
-wish:
-  en: Wish
-  zh: 许愿
+  en: Vibrate
   in:
-  - list
-  - number
+  - vec
+  - entity/vec
+  - num
+  zh: 振动
+wish:
   cost: 0
   desc: 向我副手中的精灵许愿，让其为我施放咒术，并从我的物品栏中取出所给数个紫水晶粉注入神灯。
+  en: Wish
+  in:
+  - list
+  - num
+  zh: 许愿
 wristpocket:
-  en: Wristpocket
-  zh: 藏入魔袋
   cost: 0
   desc: 此法术会令另一只手中的物品组消失；也可重新让其出现，如果手中已经持有物品则会交换。消耗大约 1/8 个紫水晶粉。
+  en: Wristpocket
+  zh: 藏入魔袋
 wristpocket_item:
-  en: Wristpocket Reflection
-  zh: 魔袋之精思
-  out:
-  - item
   cost: 0
   desc: 返回魔袋中的物品，如果魔袋为空则返回 Null。
+  en: Wristpocket Reflection
+  out:
+  - item
+  zh: 魔袋之精思
 write_charmed:
-  en: Charmed Gambit
-  zh: 咒符之策略
-  in:
-  - any
   cost: 0
   desc: 向咒符物品内部的存储空间写入 iota。可能会招致“违犯他人”事故。
-write_charmed_proxy:
-  en: Charmed Gambit II
-  zh: 咒符之策略，第二型
+  en: Charmed Gambit
   in:
   - any
+  zh: 咒符之策略
+write_charmed_proxy:
   cost: 0
   desc: 如果咒符物品本身就可以存储 iota（如核心），则向该存储空间写入 iota。
+  en: Charmed Gambit II
+  in:
+  - any
+  zh: 咒符之策略，第二型
 write_grimoire:
+  cost: 0
+  desc: 向副手咒典写入一个图案至图案列表的绑定关系。
   en: Write Grimoire
-  zh: 写入咒典
   in:
   - pattern
   - list
-  cost: 0
-  desc: 向副手咒典写入一个图案至图案列表的绑定关系。
+  zh: 写入咒典
 write_shelf:
-  en: Librarian's Gambit
-  zh: 图书管理员之策略
-  in:
-  - vector
-  - pattern
-  - any
   cost: 0
   desc: 以图案键向阿卡夏书架写入 iota。
-zap:
-  en: Zap
-  zh: 触能
+  en: Librarian's Gambit
   in:
-  - vector
-  - number
-  - number
+  - vec
+  - pattern
+  - any
+  zh: 图书管理员之策略
+zap:
   cost: 0
   desc: 将某方块处的红石信号强度强制修改为我指定的值，持续所给数个 1/20 秒。消耗极少量媒质。
+  en: Zap
+  in:
+  - vec
+  - num
+  - num
+  zh: 触能

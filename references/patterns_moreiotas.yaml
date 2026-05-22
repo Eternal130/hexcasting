@@ -1,8 +1,13 @@
 altadd:
   en: Additive Distillation II
   zh: 加法之馏化，第二型
+  in:
+  - mat
+  - mat
+  out:
+  - mat
   cost: 0
-  desc: ''
+  desc: 将第一个 n×m 矩阵中各元素与另一个 n×m 矩阵中相应元素相加。
 altdiv:
   en: Division Distillation II
   zh: 除法之馏化，第二型
@@ -47,8 +52,8 @@ item/inventory/items:
   en: Collector's Distillation
   zh: 收集者之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
   - list
   cost: 0
@@ -57,8 +62,8 @@ item/inventory/stacks:
   en: Hoarder's Distillation
   zh: 囤积者之馏化
   in:
-  - vector
-  - vector
+  - vec
+  - vec
   out:
   - list
   cost: 0
@@ -146,7 +151,7 @@ matrix/make:
   out:
   - mat
   cost: 0
-  desc: 将栈顶元素转换为矩阵。接受数、向量和列表。
+  desc: 将栈顶元素转换为矩阵。接受数、向量和列表。若该 iota 为数，其将变为 1×1 的矩阵。若该 iota 为向量，其将变为 3×1 的矩阵。若该 iota 为列表，则其需为一完全由数组成，或完全由向量组成，或完全由仅含数的列表（所有列表需等长）组成的列表。若组成元素为数，其将变为 1×n 的矩阵；若组成元素为向量，其将变为 3×n 的矩阵；若组成元素为列表，则变为 n×m 的矩阵，其中 n 为内层列表长度，m 为外层列表长度。
 matrix/rotation:
   en: Rotation Distillation
   zh: 旋转阵之馏化
@@ -187,7 +192,7 @@ matrix/unmake:
   out:
   - num | vec | list
   cost: 0
-  desc: 将栈顶矩阵依其长宽转换为数、向量或列表。
+  desc: 将栈顶矩阵依其长宽转换为数、向量或列表。1×1 矩阵会变成数。1×3 或 3×1 矩阵会变成向量。3×n 或 n×3 矩阵会变成由向量组成的列表。所有其余矩阵会变成由仅含数的列表组成的列表，内层列表长度为矩阵列数。
 matrix/unmake/direct:
   en: Restoration Purification II
   zh: 解阵之纯化，第二型

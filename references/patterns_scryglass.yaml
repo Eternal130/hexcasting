@@ -3,9 +3,9 @@ draw_line:
   zh: 绘制线段
   in:
   - index
-  - vector
-  - vector
-  - vector
+  - vec
+  - vec
+  - vec
   cost: 0
   desc: 接受一个索引、两个位置、一个颜色。构筑连接两点的细线像图。
 draw_rect:
@@ -13,9 +13,9 @@ draw_rect:
   zh: 绘制长方形
   in:
   - index
-  - vector
-  - vector
-  - vector
+  - vec
+  - vec
+  - vec
   cost: 0
   desc: 接受一个索引、一个位置、一个尺寸、一个颜色。构筑一个显示所定义长方形的像图。
 draw_text:
@@ -23,11 +23,13 @@ draw_text:
   zh: 绘制文本
   in:
   - index
-  - vector
-  - number
+  - vec
+  - num
   - any
   cost: 0
-  desc: 接受一个索引、一个位置、一个数、一个任意 iota。将该 iota 构筑显示为像图。
+  desc: |-
+    接受一个索引、一个位置、一个数、一个任意 iota。将该 iota 构筑显示为像图。
+    提供的数用于对齐文本。0 为居中至给定位置，1 为左对齐至给定位置，2 为右对齐。
 get_icons:
   en: Icons Reflection
   zh: 像图之精思
@@ -39,7 +41,7 @@ get_window_size:
   en: Periphery Reflection
   zh: 边缘之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 以向量返回我视野的全宽和全高。
 remove_icon:
@@ -54,7 +56,7 @@ rotate_icon:
   zh: 旋转像图
   in:
   - index
-  - number
+  - num
   cost: 0
   desc: 接受一个索引，和一个代表逆时针旋转量的数，以整圆计。旋转像图。
 scale_icon:
@@ -62,6 +64,6 @@ scale_icon:
   zh: 缩放像图
   in:
   - index
-  - number
+  - num
   cost: 0
   desc: 接受一个索引、一个缩放因数。缩放像图。

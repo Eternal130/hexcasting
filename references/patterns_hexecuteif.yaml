@@ -2,7 +2,7 @@ can_break_block:
   en: Can Break Block
   zh: ''
   in:
-  - vector
+  - vec
   out:
   - bool
   cost: 0
@@ -11,7 +11,7 @@ can_place_block:
   en: Can Place Block
   zh: ''
   in:
-  - vector
+  - vec
   - bool
   out:
   - bool
@@ -28,7 +28,9 @@ eval_if:
   - many
   cost: 0
   desc: This spell will assess the current magical environment and selectively execute
-    further spells if and only if the preconditions set by the caster are met.
+    further spells if and only if the preconditions set by the caster are met. This
+    adaptation of Hermes' Gambit allows the caster to perform complex spells with a
+    conditional gateway, ensuring they are only cast when beneficial or safe.
 halt_if:
   en: Charon's Caution
   zh: ''
@@ -46,6 +48,9 @@ inv_drop_item:
   - num
   cost: 0
   desc: This spell accepts an Inventory Holder, a slot index, and a number as parameters.
+    It removes the specified number of items from the given slot in the inventory.
+    The slot must contain items, ensuring that the spell does not attempt to remove
+    items from an empty slot.
 inv_occupied_slots:
   en: Occupied Slots
   zh: ''
@@ -91,4 +96,8 @@ inv_transfer_item:
   - num
   cost: 0
   desc: This spell requires a source Inventory Holder, a source slot index, a target
-    Inventory Holder, a target slot index, and a number as parameters.
+    Inventory Holder, a target slot index, and a number as parameters. It transfers
+    the specified number of items from the source slot in the source inventory to
+    the target slot in the target inventory. The source slot must not be empty, and
+    the target slot must be empty. Additionally, the number of items to be moved must
+    be at least 1 and no more than the total number of items in the source slot.

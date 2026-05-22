@@ -2,7 +2,7 @@ hextra_conjurearrow:
   en: Conjure Arrow
   zh: 构筑箭
   in:
-  - vector
+  - vec
   out:
   - entity
   cost: 0

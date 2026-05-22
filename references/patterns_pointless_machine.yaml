@@ -2,7 +2,7 @@ concrete_drier:
   en: Concrete Drier
   zh: 混凝土干燥器
   in:
-  - vector
+  - vec
   cost: 0
   desc: 从目标混凝土块中提取水分，将其还原成混凝土粉末。如果目标不是混凝土，则会发生意外。需要十分之一撮紫水晶粉末。
 enlightener:
@@ -23,7 +23,7 @@ get_origin:
   en: Originality's Reflection
   zh: 原创性之精思
   out:
-  - vector
+  - vec
   cost: 0
   desc: 返回我施放此法术的世界的起源。免费。
 get_self:

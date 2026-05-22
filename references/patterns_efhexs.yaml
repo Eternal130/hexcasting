@@ -16,7 +16,8 @@ play_block_particle:
   en: Conjure Debris
   zh: 构筑残屑
   in:
-  - '...'
+  - vec
+  - vec
   - identifier
   cost: 0
   desc: 构筑可视的残屑，与破坏方块时产生的粒子类似。需要接受方块标识。
@@ -24,26 +25,29 @@ play_dust_particle:
   en: Conjure Dust
   zh: 构筑尘埃
   in:
-  - '...'
-  - vector
-  - number
+  - vec
+  - vec
+  - vec
+  - num
   cost: 0
   desc: 构筑给定颜色的尘埃。参数中的数大致对应量级和持续时间。
 play_dust_transition_particle:
   en: Conjure Sparkly Dust
   zh: 构筑闪亮尘埃
   in:
-  - '...'
-  - vector
-  - vector
-  - number
+  - vec
+  - vec
+  - vec
+  - vec
+  - num
   cost: 0
   desc: 构筑渐变色的尘埃，它会在给定秒数内在两种颜色间平滑过渡。
 play_falling_dust_particle:
   en: Conjure Sediment
   zh: 构筑积尘
   in:
-  - '...'
+  - vec
+  - vec
   - identifier
   cost: 0
   desc: 构筑积尘粒子，这些粒子与受重力影响但悬浮的方块所产生的类似。需要接受方块标识。
@@ -51,15 +55,17 @@ play_hex_particle:
   en: Conjure Media
   zh: 构筑媒质
   in:
-  - '...'
-  - vector
+  - vec
+  - vec
+  - vec
   cost: 0
   desc: 构筑一团可视的媒质，和我的咒术出的纰漏类似。需要一个颜色。
 play_item_particle:
   en: Conjure Fragments
   zh: 构筑碎屑
   in:
-  - '...'
+  - vec
+  - vec
   - item
   cost: 0
   desc: 构筑可视的碎屑，与工具损毁时产生的粒子类似。需要一个物品 iota。
@@ -68,8 +74,8 @@ play_particle:
   zh: 构筑粒子
   in:
   - identifier
-  - vector
-  - vector
+  - vec
+  - vec
   cost: 0
   desc: 在给定位置以给定速度（格每 1/20 秒）构筑特定粒子。消耗大约 1/32 个紫水晶粉。
 play_sound:

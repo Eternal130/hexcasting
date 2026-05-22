@@ -14,7 +14,10 @@ const/cognitohazard:
   out:
   - cognitohazard
   cost: 0
-  desc: 向栈顶压入一个认知危害。
+  desc: |-
+    向栈顶压入一个认知危害。
+    貌似部分调试工具在某些高等级技术中容易导致安全问题。而为解决这一问题，我设计了本图案。
+    认知危害 iota 正常运行时什么都不会发生。不过，如果它出现在调试杖执行的咒术里，那该咒术便会立即终止——甚至要先于认知危害的执行。
 const/debugging:
   en: Debugger's Reflection
   zh: 调试杖之精思
@@ -30,7 +33,7 @@ craft/debugger:
   - '[pattern]'
   cost: 0
   desc: |-
-    制作一支能施放咒术的调试杖。这个图案和我之前用过的某些图案有些相似。
+    制作一支能施放咒术的调试杖。需提供两个参数：需运行的图案和一个用作储库的紫水晶物品实体。这个图案和我之前用过的某些图案有些相似。
 
     消耗大约 10 个充能紫水晶。
 craft/quenched_debugger:
@@ -41,7 +44,7 @@ craft/quenched_debugger:
   - '[pattern]'
   cost: 0
   desc: |-
-    制作一支能施放咒术的淬灵调试杖。这个图案和我之前用过的某些图案有些相似。
+    制作一支能施放咒术的淬灵调试杖。需提供两个参数：需运行的图案和一个用作储库的紫水晶物品实体。这个图案和我之前用过的某些图案有些相似。
 
     消耗大约 10 个充能紫水晶。
 splicing/clipboard/read:
@@ -115,7 +118,9 @@ splicing/enlightened/hex/read:
   out:
   - list | null
   cost: 0
-  desc: 移除栈顶向量，返回该处制念台当前融注的咒术，若尚未融注则返回 Null。
+  desc: |-
+    移除栈顶向量，返回该处制念台当前融注的咒术，若尚未融注则返回 Null。
+    在此之外，我还可以在制念台中施放指路石之精思和磁石之精思。不过，若是试图用法杖施放，或是在制念台中试图施放其他仅限法术环的图案，则仍然会招致可怖的事故。
 splicing/enlightened/hex/write:
   en: Imbue Mindsplice Table
   zh: 融注制念台
@@ -161,7 +166,9 @@ splicing/selection/read:
   - num | null
   - num | null
   cost: 0
-  desc: 移除栈顶向量，返回代表该处剪接台当前选中区域的两个值。
+  desc: |-
+    移除栈顶向量，返回代表该处剪接台当前选中区域的两个值。
+    若选中一定范围的 iota，则返回两个数，分别对应起始（包含）和结束（不包含）位置。如果选中了两 iota 间的边沿，则返回边沿右侧 iota 的索引下标，同时再返回一个 Null。如果未选中任何东西，则返回两个 Null。
 splicing/selection/write:
   en: Splicer's Gambit
   zh: 剪接器之策略

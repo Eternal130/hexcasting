@@ -96,8 +96,8 @@ evokegraspingvines:
   zh: 唤出擒困藤
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
   desc: 给予一个效果，基本相当于困住目标。若目标移动，此效果即会造成伤害并令其缓慢。
 evokeleechingvines:
@@ -105,8 +105,8 @@ evokeleechingvines:
   zh: 唤出汲血藤
   in:
   - entity
-  - number
-  - number
+  - num
+  - num
   cost: 0
   desc: 给予不断造成伤害的效果，和凋零效果类似。不过和让生命力凋零不同的是，这个法术会释放生命力（也许能在其他地方用到）。
 feet/read:
@@ -259,7 +259,7 @@ randomizelist:
   zh: 意识蒙雾
   in:
   - list
-  - optional number
+  - optional num
   out:
   - list
   cost: 0
@@ -291,17 +291,17 @@ thoughtclear:
   zh: ''
   in:
   - list
-  - number
+  - num
   out:
   - list
   cost: 0
-  desc: 接受一个列表和一个正数，然后返回一个移除了每第 n 个元素的列表。
+  desc: 接受一个列表和一个正数，然后返回一个移除了第 n 个元素的列表。
 thoughtclutter:
   en: Thought Clutter
   zh: 思维混杂
   in:
   - list
-  - number
+  - num
   - pattern/list
   out:
   - list

@@ -48,14 +48,18 @@ make_attack_trigger:
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我击中其他实体时激活的触发条件。
+  desc: |-
+    创建一个在我击中其他实体时激活的触发条件。
+    激活时初始施法栈以击中的实体起始。
 make_break_trigger:
   en: 'Trigger Reflection: Break'
   zh: 触发之精思：破坏
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我破坏方块时激活的触发条件。
+  desc: |-
+    创建一个在我破坏方块时激活的触发条件。
+    激活时初始施法栈以破坏处的位置起始。
 make_breath_trigger:
   en: 'Trigger Purification: Breath'
   zh: 触发之纯化：气息
@@ -71,21 +75,27 @@ make_damage_trigger:
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我受到伤害时激活的触发条件。为避免产生致命的链式反应，由过度施法造成的伤害不会激活此类触发条件。
+  desc: |-
+    创建一个在我受到伤害时激活的触发条件。为避免产生致命的链式反应，由过度施法造成的伤害不会激活此类触发条件。
+    激活时初始施法栈以所受伤害的量起始。
 make_damage_type_trigger:
   en: 'Trigger Reflection: Damage Type'
   zh: 触发之精思：伤害类型
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我受到伤害时激活的触发条件，且伤害必须为特定类型。使用我最后一次所受伤害的类型。
+  desc: |-
+    创建一个在我受到伤害时激活的触发条件，且伤害必须为特定类型。使用我最后一次所受伤害的类型。
+    激活时初始施法栈以所受伤害的量起始。
 make_drop_trigger:
   en: 'Trigger Reflection: Drop'
   zh: 触发之精思：丢弃
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我丢下物品时激活的触发条件。非主动的丢弃，如死亡或使用卓越传送导致的物品散落等，不会激活此类触发条件。
+  desc: |-
+    创建一个在我丢下物品时激活的触发条件。非主动的丢弃，如死亡或使用卓越传送导致的物品散落等，不会激活此类触发条件。
+    激活时初始施法栈以丢出的物品实体起始。
 make_fall_trigger:
   en: 'Trigger Purification: Fall'
   zh: 触发之纯化：摔落
@@ -126,7 +136,9 @@ make_teleport_trigger:
   out:
   - trigger
   cost: 0
-  desc: 创建一个在我传送时激活的触发条件。因为我无法指明的原因，此类触发条件检测不到距离在 1.5 格以下的传送。
+  desc: |-
+    创建一个在我传送时激活的触发条件。因为我无法指明的原因，此类触发条件检测不到距离在 1.5 格以下的传送。
+    激活时初始施法栈以偏移向量起始。
 make_velocity_trigger:
   en: 'Trigger Purification: Velocity'
   zh: 触发之纯化：速度
@@ -171,4 +183,6 @@ villager_sleep:
   in:
   - villager
   cost: 0
-  desc: 让村民前去其床铺小睡一番。如果没有床铺空着即无效。消耗 1 个充能紫水晶。
+  desc: |-
+    让村民前去其床铺小睡一番。如果没有床铺空着即无效。消耗 1 个充能紫水晶。
+    进一步研究发现，由于意识内编织有村民的意识，这条法术现在也能影响到我。法术效力不算强，不足以在白天入睡；但如果晚上在外还没有带床，它就变成了睡觉的好方法。

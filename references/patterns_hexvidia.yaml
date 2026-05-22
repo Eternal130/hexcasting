@@ -3,7 +3,7 @@ hexxy_intelligence_hallucinations:
   zh: Hexxy 生成
   in:
   - any
-  - vector
+  - vec
   out:
   - pattern
   cost: 0

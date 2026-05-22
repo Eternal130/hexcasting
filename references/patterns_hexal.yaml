@@ -20,7 +20,7 @@ current_tick:
   en: Timekeeper's Reflection
   zh: 计时员之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 返回一个数，这个数似乎与自然记录时间的方式有关。如果先绘制一遍此图案，在 1 秒后再绘制一遍，返回的数会增加 20。
 everbook/delete:
@@ -34,7 +34,7 @@ everbook/read:
   en: Mnemosyne's Gambit
   zh: 谟涅摩叙涅之策略
   in:
-  - vector
+  - vec
   - pattern
   cost: 0
   desc: 接受指向阿卡夏记录的位置向量，与一个作为键的图案，并返回永恒之书中对应键处的 iota，若能存储则同时会将其存至给定的阿卡夏记录中。
@@ -44,12 +44,12 @@ everbook/toggle_macro:
   in:
   - pattern
   cost: 0
-  desc: 接受一个图案，并以该图案标记永恒之书中对应条目，使得绘制该图案所产生的效果和自然创造的其他图案相仿。
+  desc: 接受一个图案，并以该图案标记永恒之书中对应条目，使得绘制该图案所产生的效果和自然创造的其他图案相仿。当绘制被标记的永恒之书条目所对应的图案时，如果对应条目存有一个列表，则自然会如同赫尔墨斯之策略一样依次执行列表中各元素，但不会消耗递归层数。试图将不存在的条目或是会无限递归的条目标记为图案则会失败。
 everbook/write:
   en: Elysium's Gambit
   zh: 极乐园之策略
   in:
-  - vector
+  - vec
   - pattern
   cost: 0
   desc: 接受指向阿卡夏记录的位置向量，与一个作为键的图案，并将阿卡夏记录中该图案对应的 iota 以同一图案存至永恒之书中。
@@ -462,14 +462,14 @@ smelt:
   in:
   - vec | entity | mote
   cost: 0
-  desc: 移除栈顶位置向量、物品实体或物元，然后烧炼该处方块，或烧炼物品实体中所有物品，或烧炼物元中所有物品。
+  desc: 移除栈顶位置向量、物品实体或物元，然后烧炼该处方块，或烧炼物品实体中所有物品，或烧炼物元中所有物品。每烧炼一个物品消耗 3/4 个紫水晶粉。
 tick:
   en: Accelerate
   zh: 加速
   in:
   - vec
   cost: 0
-  desc: 在法术运行的那一刻，加速所给位置处方块的运作。
+  desc: 在法术运行的那一刻，加速所给位置处方块的运作。施放此法术要消耗 1/10 个紫水晶粉，在整个咒术内，每对同一方块加速一次，额外消耗 1/1000 个紫水晶粉。
 toughness:
   en: Boxer's Purification
   zh: 拳击手之纯化
@@ -485,7 +485,7 @@ wisp/consume:
   in:
   - entity
   cost: 0
-  desc: 移除栈顶咒灵实体，并拆解该咒灵。咒灵携带的图案不可追回，但是如果此法术是由其他咒灵施放的，那么被拆解咒灵所剩的媒质还可再加利用。
+  desc: 移除栈顶咒灵实体，并拆解该咒灵。咒灵携带的图案不可追回，但是如果此法术是由其他咒灵施放的，那么被拆解咒灵所剩的媒质还可再加利用。若咒灵的所有者是我，或其被允许与施法者或其所有者转送，消耗 1 个紫水晶碎片；若咒灵的所有者是他人且未被允许转送，则消耗该咒灵所拥有的媒质量的一半。媒质的再利用效率不算特别高，会在传输过程中损耗掉被拆解咒灵媒质库容量的 1/20。此外，咒灵还可拆解自身，此时不消耗媒质。
 wisp/hex:
   en: Manager's Purification
   zh: 经理之纯化
@@ -569,7 +569,7 @@ wisp/summon/projectile:
   - '[pattern]'
   - vec
   - vec
-  - number
+  - num
   cost: 0
   desc: 这种咒灵被召唤时会像箭一样被弹射出去，而后会在其击中的事物上施放咒术。其初始栈包含一个代表其自身的 iota 和一个代表所击中事物的 iota。
 wisp/summon/ticking:
@@ -578,7 +578,7 @@ wisp/summon/ticking:
   in:
   - '[pattern]'
   - vec
-  - number
+  - num
   cost: 0
   desc: 此法术与召唤弹射式咒灵类似，但只会接受一个代表召唤位置的向量。循环式咒灵一经召唤就不再移动，并会以每秒 20 次的频率施法。
 wisp/transfer/allow:
@@ -625,7 +625,7 @@ wisp/trigger/tick:
   en: Delay Wisp
   zh: 延迟咒灵
   in:
-  - number
+  - num
   cost: 0
   desc: 移除栈顶数，然后将咒灵下一次施法时刻更改为延迟所给数个 1/20 秒。所有可用于延迟咒灵施法的操作均能使咒灵的常态消耗减半，直到下一次施法为止。
 zone_entity/not_wisp:

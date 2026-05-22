@@ -17,7 +17,7 @@ enqueue:
   zh: 入队列
   in:
   - list
-  - number
+  - num
   out:
   - text
   cost: 0
@@ -28,7 +28,7 @@ foretell:
   in:
   - text
   out:
-  - null/number
+  - null/num
   cost: 0
   desc: 返回所给标签对应的磁带会在多少个 1/20 秒后施放；若无此类磁带，返回 Null。
 inspect:
@@ -38,7 +38,7 @@ inspect:
   - player
   - text
   out:
-  - boolean
+  - bool
   cost: 0
   desc: 检验所给玩家是否拥有以所给标签的磁带。
 killall:
@@ -57,6 +57,6 @@ specs:
   en: Threading Reflection
   zh: 线程之精思
   out:
-  - number
+  - num
   cost: 0
   desc: 返回我意识中当前的磁带总数。

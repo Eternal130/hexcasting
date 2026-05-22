@@ -4,7 +4,7 @@ bounding_box:
   in:
   - structure
   out:
-  - '[number]'
+  - '[num]'
   cost: 0
   desc: 移除栈顶结构，返回其尺寸，格式为 [x, y, z]。
 display_structure:
@@ -125,6 +125,6 @@ transformations:
   in:
   - structure
   out:
-  - '[number]'
+  - '[num]'
   cost: 0
   desc: 移除栈顶结构，返回其经历的变换，格式为 [镜像, 垂直镜像, X轴旋转, Y轴旋转, Z轴旋转]。

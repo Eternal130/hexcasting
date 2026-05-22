@@ -4,7 +4,10 @@ create_property:
   out:
   - property
   cost: 0
-  desc: 创造一个指向随机质性的质性 iota。向宇宙蚀刻这道法则需消耗大约 5 个充能紫水晶。
+  desc: |-
+    创造一个指向随机质性的质性 iota。向宇宙蚀刻这道法则需消耗大约 5 个充能紫水晶。
+    创建的质性只可由随之创造的质性 iota 及其副本引用。为保险起见，创建后应当立刻存下一份副本；一旦丢失就无法交互了。
+    虽然制造此类 iota 的消耗很大，但制造后即会与该质性建立简单易达的链接，此后无需过多消耗就能读写。
 observe_property:
   en: Observation Purification
   zh: 观测之纯化
@@ -22,7 +25,9 @@ readonly_property:
   out:
   - property
   cost: 0
-  desc: 以给定质性 iota 对应的质性为基础制造一个只读副本。
+  desc: |-
+    以给定质性 iota 对应的质性为基础制造一个只读副本。
+    只读副本仍可由观测之纯化读取，且也会指向对应的质性，但薛定谔之策略无法向其写入。为方便区分，只读质性 iota 会加粗显示。
 set_property:
   en: Schrödinger's Gambit
   zh: 薛定谔之策略
