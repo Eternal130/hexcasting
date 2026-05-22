@@ -19,10 +19,27 @@ description: "Generate HexParse spell code from natural language. Triggers on he
 | `references/hexparse_syntax.md` | HexParse 完整语法参考 + 配置说明 | 确认语法格式、常量写法、附属 Iota 语法 |
 | `references/stack_examples.md` | 20 个经典法术 + 栈状态追踪 | 学习法术组合模式、栈追踪写法 |
 | `references/common_recipes.md` | 常见需求的标准化写法模板 | 查找传送/攻击/方块操作等常用片段 |
-| `references/patterns_hexal.yaml` | Hexal 附属图案签名（80 个） | 用户需求涉及 Hexal 功能时查阅 |
-| `references/patterns_moreiotas.yaml` | MoreIotas 附属图案签名（45 个） | 用户需求涉及字符串/矩阵/物品类型时查阅 |
+| `references/patterns_hexal.yaml` | Hexal 附属图案签名（80 个） | 飞弹/门/微粒/远距离操作 |
+| `references/patterns_moreiotas.yaml` | MoreIotas 附属图案签名（45 个） | 字符串/矩阵/物品/方块/实体类型 |
+| `references/patterns_hexical.yaml` | Hexical 附属图案签名（含 break_fortune/break_silk 等） | 增强版方块操作/时运挖掘/精准采集/视斑/哨卫 |
+| `references/patterns_hexpose.yaml` | HexPose 附属（含物品/NBT/附魔读取等） | 物品操作/附魔查询/装备交互 |
+| `references/patterns_hexnbt.yaml` | HexNBT 附属 | NBT 数据读写 |
+| `references/patterns_hexflow.yaml` | HexFlow 附属（for_range/cube 等） | 批量区域操作/循环增强 |
+| `references/patterns_hexoverpowered.yaml` | HexOverpowered 附属 | 超能力图案 |
+| `references/patterns_hexchanting.yaml` | HexChanting 附属 | 装备融能 |
+| `references/patterns_hextra.yaml` | Hextra 附属 | 扩展图案 |
+| `references/patterns_hexcellular.yaml` | HexCellular 附属 | 属性(property)系统 |
+| `references/patterns_hexdebug.yaml` | HexDebug 附属 | 调试工具 |
+| `references/patterns_hexecuteif.yaml` | HexecuteIf 附属（eval_if 等） | 条件执行增强 |
 
-其他附属图案签名（如需要）在 `references/` 目录下，文件名格式为 `patterns_<附属名>.yaml`。
+其他附属图案签名在 `references/` 目录下，文件名格式为 `patterns_<附属名>.yaml`，共 46 个附属文件。
+
+**附属搜索规则**：当 `patterns_hexcasting.yaml`（本体）中没有能直接满足用户需求的图案时，**必须主动搜索所有附属 YAML 文件**。例如：
+- 用户要求"时运挖掘" → 本体只有 `break_block` → 搜索附属 → 在 `patterns_hexical.yaml` 中找到 `break_fortune`
+- 用户要求"精准采集" → 搜索附属 → 在 `patterns_hexical.yaml` 中找到 `break_silk`
+- 用户要求"NBT 读取" → 搜索附属 → 查阅 `patterns_hexnbt.yaml`
+
+搜索方式：用 grep 搜索 `references/patterns_*.yaml` 中与需求相关的关键词（中英文描述、功能词等）。**禁止在未搜索附属的情况下告诉用户"本体做不到"**。
 
 ## 规则
 
@@ -147,15 +164,27 @@ craft/artifact
 | add_motion | 向量模长² 个紫水晶粉 |
 | 高级法术 | 需 `Learn Great Patterns` 解锁 |
 
-### 规则 5：附属兼容性
+### 规则 5：附属兼容性与主动搜索
+
+**核心原则**：当本体图案无法满足用户需求时，**必须主动搜索附属 YAML 文件**寻找替代方案，而不是直接告诉用户"做不到"或要求用户自己提供方案。
+
+**搜索流程**：
+1. 先查阅 `patterns_hexcasting.yaml`（本体）查找匹配图案
+2. 如果本体没有直接匹配的图案 → 用 grep 搜索 `references/patterns_*.yaml` 中与需求相关的关键词
+3. 搜索关键词包括：需求的功能描述（中文/英文）、可能相关的图案 ID 片段
+4. 找到匹配图案后，在备注中说明前置附属模组
 
 生成使用附属模组功能的法术时，必须在备注中说明前置模组：
 
 - `hexal`：飞弹(wisp)、门(gate)、微粒(mote)
 - `moreiotas`：字符串、矩阵、物品/方块/实体类型
+- `hexical`：提取方块(break_fortune，时运挖掘)、采集方块(break_silk，精准采集)、视斑、哨卫、卓越闪现
 - `hexcellular`：属性(property)
 - `hex_playground`：mind_stack、mind_env/schedule
 - `hexflow`：for_range/cube、copy_mask
+- `hexpose`：物品操作、附魔查询、装备交互
+- `hexnbt`：NBT 数据读写
+- `hexecuteif`：条件执行增强（eval_if）
 
 ### 规则 6：eval 兼容性
 
